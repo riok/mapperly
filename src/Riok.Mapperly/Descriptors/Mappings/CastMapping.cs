@@ -8,12 +8,16 @@ namespace Riok.Mapperly.Descriptors.Mappings;
 /// <summary>
 /// Represents a cast mapping.
 /// </summary>
-public class CastMapping(ITypeSymbol sourceType, ITypeSymbol targetType, INewInstanceMapping? delegateMapping = null)
-    : NewInstanceMapping(sourceType, targetType)
+public class CastMapping(
+    ITypeSymbol sourceType,
+    ITypeSymbol targetType,
+    INewInstanceMapping? delegateMapping = null,
+    ITypeSymbol? castType = null
+) : NewInstanceMapping(sourceType, targetType)
 {
     public override ExpressionSyntax Build(TypeMappingBuildContext ctx)
     {
         var objToCast = delegateMapping != null ? delegateMapping.Build(ctx) : ctx.Source;
-        return CastExpression(FullyQualifiedIdentifier(TargetType), objToCast);
+        return CastExpression(FullyQualifiedIdentifier(castType ?? TargetType), objToCast);
     }
 }

@@ -31,8 +31,17 @@ public static class ExplicitCastMappingBuilder
         // since other may return an extra runtime type check or may throw InvalidCastException.
         // see c# language specification section 10.3.5 explicit reference conversions
         // https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#1035-explicit-reference-conversions
-        return conversion.IsExplicit && (!conversion.IsReference || conversion.IsUserDefined)
-            ? new CastMapping(ctx.Source, ctx.Target)
-            : null;
+        if (!conversion.IsExplicit || conversion is { IsReference: true, IsUserDefined: false })
+            return null;
+
+        return new CastMapping(ctx.Source, ctx.Target, castType: GetCastType(ctx, conversion));
     }
+
+    internal static ITypeSymbol? GetCastType(MappingBuilderContext ctx, Conversion conversion) =>
+        conversion is { IsUserDefined: true, MethodSymbol: { } method }
+        && ctx.Target.IsReferenceType
+        && !ctx.Target.IsNullable()
+        && ctx.SymbolAccessor.MayReturnNull(method, treatUnannotatedAsNullable: false)
+            ? ctx.Target.WithNullableAnnotation(NullableAnnotation.Annotated)
+            : null;
 }

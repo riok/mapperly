@@ -9,7 +9,7 @@ public static class NullableMappingBuilder
 {
     public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
-        if (!TryBuildNonNullableMappingKey(ctx, out var mappingKey))
+        if (!TryBuildNonNullableMappingKey(ctx, out var mappingKey, out var reportNullMismatch))
             return null;
 
         var delegateMapping = ctx.BuildMapping(mappingKey, MappingBuildingOptions.KeepUserSymbol | MappingBuildingOptions.EmbeddedMapping);
@@ -23,11 +23,16 @@ public static class NullableMappingBuilder
         if (
             delegateMapping is CastMapping
             && ctx.Source.IsNullable()
-            && ctx.HasNullAcceptingUserDefinedConversion(ctx.Source, ctx.Target)
+            && ctx.SymbolAccessor.HasNullAcceptingUserDefinedConversion(ctx.Source, ctx.Target)
             && (ImplicitCastMappingBuilder.TryBuildMapping(ctx) ?? ExplicitCastMappingBuilder.TryBuildMapping(ctx)) is { } castMapping
         )
         {
             return castMapping;
+        }
+
+        if (reportNullMismatch)
+        {
+            ctx.ReportDiagnostic(DiagnosticDescriptors.NullableSourceTypeToNonNullableTargetType, ctx.Source, ctx.Target);
         }
 
         return BuildNullDelegateMapping(ctx, delegateMapping);
@@ -35,31 +40,33 @@ public static class NullableMappingBuilder
 
     public static IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
     {
-        if (!TryBuildNonNullableMappingKey(ctx, out var mappingKey))
+        if (!TryBuildNonNullableMappingKey(ctx, out var mappingKey, out var reportNullMismatch))
             return null;
+
+        if (reportNullMismatch)
+        {
+            ctx.ReportDiagnostic(DiagnosticDescriptors.NullableSourceTypeToNonNullableTargetType, ctx.Source, ctx.Target);
+        }
 
         var delegateMapping = ctx.FindOrBuildExistingTargetMapping(mappingKey);
         return delegateMapping == null ? null : new NullDelegateExistingTargetMapping(ctx.Source, ctx.Target, delegateMapping);
     }
 
-    private static bool TryBuildNonNullableMappingKey(MappingBuilderContext ctx, out TypeMappingKey mappingKey)
+    private static bool TryBuildNonNullableMappingKey(MappingBuilderContext ctx, out TypeMappingKey mappingKey, out bool reportNullMismatch)
     {
         var sourceIsNullable = ctx.Source.TryGetNonNullable(out var sourceNonNullable);
         var targetIsNullable = ctx.Target.TryGetNonNullable(out var targetNonNullable);
         if (!sourceIsNullable && !targetIsNullable)
         {
             mappingKey = default;
+            reportNullMismatch = false;
             return false;
         }
 
         mappingKey = new TypeMappingKey(sourceNonNullable ?? ctx.Source, targetNonNullable ?? ctx.Target);
 
         // skip the diagnostic when null handling is ignored as the null guard is intentionally omitted.
-        if (sourceIsNullable && !targetIsNullable && !ctx.IgnoreQueryableProjectionNullHandling)
-        {
-            ctx.ReportDiagnostic(DiagnosticDescriptors.NullableSourceTypeToNonNullableTargetType, ctx.Source, ctx.Target);
-        }
-
+        reportNullMismatch = sourceIsNullable && !targetIsNullable && !ctx.IgnoreQueryableProjectionNullHandling;
         return true;
     }
 
