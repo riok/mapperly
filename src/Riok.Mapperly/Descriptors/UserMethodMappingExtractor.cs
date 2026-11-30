@@ -418,12 +418,13 @@ public static class UserMethodMappingExtractor
             );
         }
 
+        var targetType = ctx.SymbolAccessor.UpgradeNullable(methodSymbol.ReturnType);
         return new UserDefinedNewInstanceGenericTypeMapping(
             methodSymbol,
             parameters,
-            ctx.SymbolAccessor.UpgradeNullable(methodSymbol.ReturnType),
+            targetType,
             ctx.Configuration.Mapper.UseReferenceHandling,
-            GetTypeSwitchNullArm(methodSymbol, parameters),
+            GetTypeSwitchNullArm(targetType, parameters),
             ctx.Compilation.ObjectType.WithNullableAnnotation(NullableAnnotation.NotAnnotated),
             noExpressionInlining
         );
@@ -445,12 +446,13 @@ public static class UserMethodMappingExtractor
             return null;
         }
 
+        var targetType = ctx.SymbolAccessor.UpgradeNullable(methodSymbol.ReturnType);
         return new UserDefinedNewInstanceRuntimeTargetTypeParameterMapping(
             methodSymbol,
             runtimeTargetTypeParams,
             ctx.Configuration.Mapper.UseReferenceHandling,
-            ctx.SymbolAccessor.UpgradeNullable(methodSymbol.ReturnType),
-            GetTypeSwitchNullArm(methodSymbol, runtimeTargetTypeParams),
+            targetType,
+            GetTypeSwitchNullArm(targetType, runtimeTargetTypeParams),
             ctx.Compilation.ObjectType.WithNullableAnnotation(NullableAnnotation.NotAnnotated),
             noExpressionInlining
         );
@@ -501,18 +503,19 @@ public static class UserMethodMappingExtractor
     private static bool HasTargetOriginalValueParameter(SimpleMappingBuilderContext ctx, IMethodSymbol method) =>
         method.Parameters.Any(p => ctx.SymbolAccessor.HasAttribute<MappingTargetOriginalValueAttribute>(p));
 
-    private static NullFallbackValue? GetTypeSwitchNullArm(IMethodSymbol method, MappingMethodParameters parameters)
+    private static NullFallbackValue? GetTypeSwitchNullArm(ITypeSymbol targetType, MappingMethodParameters parameters)
     {
         // target is always the return type for runtime target mappings
         Debug.Assert(parameters.Target == null);
-        var targetType = method.ReturnType;
         var sourceType = parameters.Source.Type;
 
-        // no polymorphism for extension methods...
-        // for type parameters:
-        // for the target type we assume a non-nullable by default
-        // for the source type we assume a nullable by default
-        var targetCanBeNull = targetType is ITypeParameterSymbol tpsTarget ? tpsTarget.IsNullable() ?? false : targetType.IsNullable();
+        // A generic return type parameter can only accept a null/default return without a warning
+        // when the return type itself is annotated as nullable (e.g. TTarget?),
+        // not merely when its constraint allows nullable type arguments (e.g. where TTarget : class?).
+        // For the source type parameter, we assume nullable by default unless constrained non-null.
+        var targetCanBeNull = targetType is ITypeParameterSymbol tpsTarget
+            ? tpsTarget.NullableAnnotation == NullableAnnotation.Annotated
+            : targetType.IsNullable();
         var sourceCanBeNull = sourceType is ITypeParameterSymbol tpsSource ? tpsSource.IsNullable() ?? true : sourceType.IsNullable();
         return !sourceCanBeNull ? null
             : targetCanBeNull ? NullFallbackValue.Default

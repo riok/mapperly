@@ -8,7 +8,7 @@ public partial class Mapper
     {
         var target = new global::B()
         {
-            Age = FromOptional<int>(src.Age, default(int?)),
+            Age = FromOptional<int?>(src.Age, default(int?)),
         };
         return target;
     }
