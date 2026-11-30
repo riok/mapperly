@@ -9,14 +9,14 @@ public class ExpressionMappingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.Expressions.Expression<System.Func<C, D>> Map();
+            private partial System.Linq.Expressions.Expression<System.Func<C, D>> Map();
 
             [MapperNoExpressionInlining]
             [MapEnum(EnumMappingStrategy.ByName)]
-            partial D MapEnum(C source);
+            private partial D MapEnum(C source);
             """,
-            "enum C { Value1 = 1, Value2 = 2 }",
-            "enum D { Value1 = 10, Value2 = 20 }"
+            "public enum C { Value1 = 1, Value2 = 2 }",
+            "public enum D { Value1 = 10, Value2 = 20 }"
         );
 
         TestHelper
@@ -36,17 +36,17 @@ public class ExpressionMappingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.Expressions.Expression<System.Func<C, D>> Map();
+            private partial System.Linq.Expressions.Expression<System.Func<C, D>> Map();
 
             [MapEnum(EnumMappingStrategy.ByName)]
-            partial D MapEnum(C source);
+            private partial D MapEnum(C source);
             """,
             TestSourceBuilderOptions.Default with
             {
                 NoExpressionInlining = true,
             },
-            "enum C { Value1 = 1, Value2 = 2 }",
-            "enum D { Value1 = 10, Value2 = 20 }"
+            "public enum C { Value1 = 1, Value2 = 2 }",
+            "public enum D { Value1 = 10, Value2 = 20 }"
         );
 
         TestHelper
@@ -68,8 +68,8 @@ public class ExpressionMappingTest
             """
             public partial System.Linq.Expressions.Expression<System.Func<A, B>> Map();
             """,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -82,8 +82,8 @@ public class ExpressionMappingTest
             """
             public partial System.Linq.Expressions.Expression<System.Func<A, B>> Map();
             """,
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } public char CharValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public int IntValue { get; set; } public char CharValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } public char CharValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public int IntValue { get; set; } public char CharValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -96,10 +96,10 @@ public class ExpressionMappingTest
             """
             public partial System.Linq.Expressions.Expression<System.Func<A, B>> Map();
             """,
-            "class A { public string StringValue { get; set; } public C OtherValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public D OtherValue { get; set; } }",
-            "class C { public int IntValue { get; set; } }",
-            "class D { public int IntValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public C OtherValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public D OtherValue { get; set; } }",
+            "public class C { public int IntValue { get; set; } }",
+            "public class D { public int IntValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -110,12 +110,12 @@ public class ExpressionMappingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.Expressions.Expression<System.Func<A, B>> Map();
+            private partial System.Linq.Expressions.Expression<System.Func<A, B>> Map();
             [MapNestedProperties(nameof(A.Value))] private partial B MapToB(A source);
             """,
-            "class A { public C Value { get; set; } }",
-            "class B { public int Id { get; set; } }",
-            "class C { public int Id { get; set; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public int Id { get; set; } }",
+            "public class C { public int Id { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -131,12 +131,12 @@ public class ExpressionMappingTest
             [MapProperty("LongValue", "IntValue")] private partial D MapToD(C source);
             """,
             TestSourceBuilderOptions.AllConversions,
-            "class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
-            "class B { public string StringValue2 { get; set; } public D NestedValue { get; set; } }",
-            "class C { public long LongValue { get; set; } public E NestedValue { get; set; } }",
-            "class D { public int IntValue { get; set; } public F NestedValue { get; set; } }",
-            "class E { public short ShortValue { get; set; } }",
-            "class F { public short ShortValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
+            "public class B { public string StringValue2 { get; set; } public D NestedValue { get; set; } }",
+            "public class C { public long LongValue { get; set; } public E NestedValue { get; set; } }",
+            "public class D { public int IntValue { get; set; } public F NestedValue { get; set; } }",
+            "public class E { public short ShortValue { get; set; } }",
+            "public class F { public short ShortValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -151,10 +151,10 @@ public class ExpressionMappingTest
 
             private partial D Map(C source) => source.Value;
             """,
-            "record A(Guid Id, List<C> Values);",
-            "record B(string Id, List<D> Values);",
-            "record D(int IntValue);",
-            "record C(D Value);"
+            "public record A(Guid Id, List<C> Values);",
+            "public record B(string Id, List<D> Values);",
+            "public record D(int IntValue);",
+            "public record C(D Value);"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -168,10 +168,10 @@ public class ExpressionMappingTest
             """
             public partial System.Linq.Expressions.Expression<System.Func<A, B>> Map();
             """,
-            "class A { public C? Nested { get; set; } public int IntValue { get; set; } }",
-            "class B { public D? Nested { get; set; } public int IntValue { get; set; } }",
-            "class C { public int Value { get; set; } }",
-            "class D { public int Value { get; set; } }"
+            "public class A { public C? Nested { get; set; } public int IntValue { get; set; } }",
+            "public class B { public D? Nested { get; set; } public int IntValue { get; set; } }",
+            "public class C { public int Value { get; set; } }",
+            "public class D { public int Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -184,10 +184,10 @@ public class ExpressionMappingTest
             """
             public partial System.Linq.Expressions.Expression<System.Func<A, B>> Map();
             """,
-            "class A { public C? Nested { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(D? nested) {} public int IntValue { get; set; } }",
-            "class C { public int Value { get; set; } }",
-            "class D { public int Value { get; set; } }"
+            "public class A { public C? Nested { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(D? nested) {} public int IntValue { get; set; } }",
+            "public class C { public int Value { get; set; } }",
+            "public class D { public int Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -200,8 +200,8 @@ public class ExpressionMappingTest
             """
             public partial System.Linq.Expressions.Expression<System.Func<A, B>> Map();
             """,
-            "class A { public string StringValue { get; } public int IntValue { get; } }",
-            "class B { public B(string stringValue, int optionalArgument = 10, int intValue = 20) {} public B(string stringValue) {} public int IntValue { set; } }"
+            "public class A { public string StringValue { get; } public int IntValue { get; } }",
+            "public class B { public B(string stringValue, int optionalArgument = 10, int intValue = 20) {} public B(string stringValue) {} public int IntValue { set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -233,8 +233,8 @@ public class ExpressionMappingTest
 
             private B MapA(A source) => new B(10) { Value2 = 11, Value3 = "foo bar" };
             """,
-            "class A;",
-            "class B(int value) { public int Value2 { get; set; } public string Value3 { get; set; } }"
+            "public class A;",
+            "public class B(int value) { public int Value2 { get; set; } public string Value3 { get; set; } }"
         );
 
         await TestHelper.VerifyGenerator(source);
@@ -250,8 +250,8 @@ public class ExpressionMappingTest
             [MapProperty("Value", "Value", StringFormat = "C")]
             private partial B MapPrivate(A source);
             """,
-            "class A { public int Value { get; set; } }",
-            "class B { public string Value { get; init; } }"
+            "public class A { public int Value { get; set; } }",
+            "public class B { public string Value { get; init; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -268,8 +268,8 @@ public class ExpressionMappingTest
             {
                 Static = true,
             },
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);

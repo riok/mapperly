@@ -5,11 +5,11 @@
 
 [IncludeMappingConfiguration(nameof(Map))]
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial B MapOther(A a);
-^^^^^^^^^^^^^^^^^^^^^^^^
+private partial B MapOther(A a);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (15,0)-(16,24),
+ : (15,0)-(16,32),
       Message: A circular reference has been detected in included mapping configuration: Mapper.MapOther(A),
       Severity: Error,
       Descriptor: {

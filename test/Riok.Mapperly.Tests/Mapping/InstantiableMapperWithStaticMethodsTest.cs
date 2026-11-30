@@ -11,13 +11,13 @@ public class InstantiableMapperWithStaticMethodsTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record A(int Value);
-            record B(int Value);
+            public record A(int Value);
+            public record B(int Value);
 
             [Mapper]
             public partial class Mapper
             {
-                static partial B Map(A source);
+                private static partial B Map(A source);
             }
             """
         );
@@ -39,7 +39,7 @@ public class InstantiableMapperWithStaticMethodsTest
                     [Mapper]
                     public partial class CarMapper
                     {
-                        static partial double ToDouble(int value);
+                        private static partial double ToDouble(int value);
                     }
                 }
             }
@@ -59,7 +59,7 @@ public class InstantiableMapperWithStaticMethodsTest
             [Mapper]
             public partial class CarMapper
             {
-                static partial C MapToC(A value);
+                private static partial C MapToC(A value);
             }
 
             public record A(B Value1);
@@ -83,7 +83,7 @@ public class InstantiableMapperWithStaticMethodsTest
             [Mapper]
             public partial class CarMapper
             {
-                static partial D MapToD(A value);
+                private static partial D MapToD(A value);
 
                 static F MapToF(C value) => new F(value.Value3);
             }
@@ -114,11 +114,11 @@ public class InstantiableMapperWithStaticMethodsTest
                 [ObjectFactory]
                 static B CreateB() => new B();
 
-                static partial B Map(A a);
+                private static partial B Map(A a);
             }
 
-            class A { public string StringValue { get; set; } }
-            class B { public string StringValue { get; set; } }
+            public class A { public string StringValue { get; set; } }
+            public class B { public string StringValue { get; set; } }
             """
         );
 
@@ -132,12 +132,12 @@ public class InstantiableMapperWithStaticMethodsTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper {
+            public class OtherMapper {
                 public static BExternal ToBExternal(AExternal source) => new BExternal();
             }
 
@@ -145,7 +145,7 @@ public class InstantiableMapperWithStaticMethodsTest
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                static partial B Map(A source);
+                private static partial B Map(A source);
             }
             """
         );
@@ -161,12 +161,12 @@ public class InstantiableMapperWithStaticMethodsTest
             using Riok.Mapperly.Abstractions;
             using Riok.Mapperly.Abstractions.ReferenceHandling;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal(int ExternalValue);
-            record BExternal(int ExternalValue);
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal(int ExternalValue);
+            public record BExternal(int ExternalValue);
 
-            class OtherMapper {
+            public class OtherMapper {
                 public BExternal ToBExternal(AExternal source) => new BExternal();
             }
 
@@ -174,7 +174,7 @@ public class InstantiableMapperWithStaticMethodsTest
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                static partial B Map(A source);
+                private static partial B Map(A source);
             }
             """
         );
@@ -187,11 +187,11 @@ public class InstantiableMapperWithStaticMethodsTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            static partial B Map(A source);
-            partial string Map2(int source);
+            private static partial B Map(A source);
+            private partial string Map2(int source);
             """,
-            "record A(int Value);",
-            "record B(int Value);"
+            "public record A(int Value);",
+            "public record B(int Value);"
         );
 
         TestHelper
@@ -217,8 +217,8 @@ public class InstantiableMapperWithStaticMethodsTest
                 public static partial B Map(A a);
             }
 
-            class A { public string StringValue { get; set; } }
-            class B { public string StringValue { get; set; } }
+            public class A { public string StringValue { get; set; } }
+            public class B { public string StringValue { get; set; } }
             """
         );
 
@@ -234,11 +234,11 @@ public class InstantiableMapperWithStaticMethodsTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            static partial B Map(A source);
+            private static partial B Map(A source);
             private string Map2(int source);
             """,
-            "record A(int Value);",
-            "record B(int Value);"
+            "public record A(int Value);",
+            "public record B(int Value);"
         );
 
         TestHelper

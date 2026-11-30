@@ -47,7 +47,7 @@ public class CtorTest
             "A",
             "string",
             TestSourceBuilderOptions.WithDisabledMappingConversion(MappingConversionType.ToStringMethod),
-            "class A { public A(string x) {} }"
+            "public class A { public A(string x) {} }"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -66,7 +66,7 @@ public class CtorTest
             "A",
             "A",
             TestSourceBuilderOptions.WithDeepCloning,
-            "record A { public int Value { get; set; } }"
+            "public record A { public int Value { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -88,9 +88,9 @@ public class CtorTest
             [MapProperty(nameof(A.BId), nameof(B.Id))]
             private partial B Map(A source);
             """,
-            "class A { public long BId { get; } }",
+            "public class A { public long BId { get; } }",
             """
-            class B
+            public class B
             {
                 public long Id { get; }
 
@@ -116,7 +116,7 @@ public class CtorTest
             "string",
             "A",
             TestSourceBuilderOptions.WithConstructorVisibility(MemberVisibility.All),
-            "class A { private A(string x) {} }"
+            "public class A { private A(string x) {} }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -128,7 +128,7 @@ public class CtorTest
             "string",
             "A<Guid>",
             TestSourceBuilderOptions.WithConstructorVisibility(MemberVisibility.All),
-            "class A<T> where T : struct { private A(string x) {} }"
+            "public class A<T> where T : struct { private A(string x) {} }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -140,8 +140,8 @@ public class CtorTest
             "A",
             "B",
             TestSourceBuilderOptions.WithConstructorVisibility(MemberVisibility.All),
-            "class A;",
-            "class B { private B(A source) {} }"
+            "public class A;",
+            "public class B { private B(A source) {} }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -197,7 +197,7 @@ public class CtorTest
             """,
             TestSourceBuilderOptions.WithDeepCloning,
             """
-            class A
+            public class A
             {
                 [MapperConstructor]
                 public A() { }
@@ -227,13 +227,13 @@ public class CtorTest
             "A",
             "B",
             """
-            class A
+            public class A
             {
                 public int Value { get; set; }
             }
             """,
             """
-            class B
+            public class B
             {
                 [MapperConstructor]
                 public B() { }
@@ -267,7 +267,7 @@ public class CtorTest
             """,
             TestSourceBuilderOptions.WithDeepCloning,
             """
-            class A
+            public class A
             {
                 public A() { }
                 public A(A other) { Value = other.Value; }
@@ -295,13 +295,13 @@ public class CtorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "public partial B Map(A? source);",
             """
-            class A
+            public class A
             {
                 public int Value { get; set; }
             }
             """,
             """
-            class B
+            public class B
             {
                 [MapperConstructor]
                 public B() { }
@@ -336,13 +336,13 @@ public class CtorTest
             private string Transform(string value) => $"transformed-{value}";
             """,
             """
-            class A
+            public class A
             {
                 public required string Value { get; init; }
             }
             """,
             """
-            class B
+            public class B
             {
                 public B() { }
                 public B(A value) { Value = value.Value; }

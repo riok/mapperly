@@ -101,10 +101,10 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map<TSource>(TSource source);
+            private partial object Map<TSource>(TSource source);
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -133,12 +133,12 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map<TSource>(TSource source)
+            private partial object Map<TSource>(TSource source)
                 where TSource : A;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
-            partial F MapToF(E source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
+            private partial F MapToF(E source);
             """,
             "record A(string Value);",
             "record struct B(string Value);",
@@ -168,11 +168,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map<TSource>(TSource source)
+            private partial object Map<TSource>(TSource source)
                 where TSource : notnull;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -200,11 +200,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map<TSource>(TSource source)
+            private partial object Map<TSource>(TSource source)
                 where TSource : struct;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -231,11 +231,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map<TSource>(TSource source)
+            private partial object Map<TSource>(TSource source)
                 where TSource : unmanaged;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -262,11 +262,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map<TSource>(TSource source)
+            private partial object Map<TSource>(TSource source)
                 where TSource : class;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -293,11 +293,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map<TSource>(TSource source)
+            private partial object Map<TSource>(TSource source)
                 where TSource : class;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -325,11 +325,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map<TSource>(TSource source)
+            private partial object Map<TSource>(TSource source)
                 where TSource : class?;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -357,12 +357,12 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget Map<TSource, TTarget>(TSource source)
+            private partial TTarget Map<TSource, TTarget>(TSource source)
                 where TSource : class?
                 where TTarget : class?;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -390,12 +390,12 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget? Map<TSource, TTarget>(TSource source)
+            private partial TTarget? Map<TSource, TTarget>(TSource source)
                 where TSource : class?
                 where TTarget : class?;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -423,11 +423,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial BaseDto Map<TSource>(TSource source);
+            private partial BaseDto Map<TSource>(TSource source);
 
-            partial C MapToC(A source);
-            partial D MapToD(B source);
-            partial MyEnum MapToMyEnum(DtoEnum source);
+            private partial C MapToC(A source);
+            private partial D MapToD(B source);
+            private partial MyEnum MapToMyEnum(DtoEnum source);
             """,
             "record A(string BaseValue);",
             "record B(string BaseValue);",
@@ -459,10 +459,10 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget Map<TTarget>(object source);
+            private partial TTarget Map<TTarget>(object source);
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -490,14 +490,14 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget Map<TTarget>(object source);
+            private partial TTarget Map<TTarget>(object source);
 
             [ObjectFactory]
             B CreateB(A source) => new B(default!);
 
-            partial B MapToB(A source);
+            private partial B MapToB(A source);
 
-            partial D MapToD(C source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -513,13 +513,13 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget Map<TTarget>(object source);
+            private partial TTarget Map<TTarget>(object source);
 
-            partial B MapToBInternal(A source);
+            private partial B MapToBInternal(A source);
 
             B MapToB(A source) => MapToBInternal(source);
 
-            partial D MapToD(C source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -535,14 +535,14 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget Map<TTarget>(object source);
+            private partial TTarget Map<TTarget>(object source);
 
-            partial B MapToBInternal(A source);
+            private partial B MapToBInternal(A source);
 
             [UserMapping(Default = true)]
             B MapToB(A source) => MapToBInternal(source);
 
-            partial D MapToD(C source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -558,11 +558,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget Map<TTarget>(object source)
+            private partial TTarget Map<TTarget>(object source)
                 where TTarget : D;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -589,11 +589,11 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget Map<TTarget>(BaseDto source);
+            private partial TTarget Map<TTarget>(BaseDto source);
 
-            partial C MapToC(A source);
-            partial D MapToD(B source);
-            partial MyEnum MapToMyEnum(DtoEnum source);
+            private partial C MapToC(A source);
+            private partial D MapToD(B source);
+            private partial MyEnum MapToMyEnum(DtoEnum source);
             """,
             "abstract record BaseDto(string BaseValue);",
             "record A(string BaseValue) : BaseDto(BaseValue);",
@@ -624,12 +624,12 @@ public class GenericTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial TTarget Map<TSource, TTarget>(TSource source)
+            private partial TTarget Map<TSource, TTarget>(TSource source)
                 where TSource : C
                 where TTarget : D;
 
-            partial B MapToB(A source);
-            partial D MapToD(C source);
+            private partial B MapToB(A source);
+            private partial D MapToD(C source);
             """,
             "record struct A(string Value);",
             "record struct B(string Value);",
@@ -786,7 +786,7 @@ public class GenericTest
     public void WithGenericUnconstrainedTypesInNullableDisabledContext()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B<string> Map(A<string> source);",
+            "private partial B<string> Map(A<string> source);",
             """
             class A<T>
             {
@@ -819,7 +819,7 @@ public class GenericTest
     public void WithGenericNotNullConstraintOnSourceOnlyInNullableDisabledContext()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B<string> Map(A<string> source);",
+            "private partial B<string> Map(A<string> source);",
             """
             class A<T> where T: notnull
             {
@@ -852,7 +852,7 @@ public class GenericTest
     public void WithGenericNotNullConstraintOnTargetOnlyInNullableDisabledContext()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B<string> Map(A<string> source);",
+            "private partial B<string> Map(A<string> source);",
             """
             class A<T>
             {
@@ -892,7 +892,7 @@ public class GenericTest
     public void WithGenericNotNullConstraintOnBothTypesInNullableDisabledContext()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B<string> Map(A<string> source);",
+            "private partial B<string> Map(A<string> source);",
             """
             class A<T> where T: notnull
             {

@@ -45,8 +45,8 @@ public class EnumTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial E2 MapSigned8(E1 source);
-            partial E4 MapSigned64(E3 source);
+            private partial E2 MapSigned8(E1 source);
+            private partial E4 MapSigned64(E3 source);
             """,
             "enum E1 : sbyte {A = -1, B = 0, C = 127}",
             "enum E2 : byte {A = 255, B = 0, C = 127}",
@@ -73,7 +73,7 @@ public class EnumTest
     public void EnumToOtherEnumTypeWithExplicitSameValueMappingShouldCast()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnumValue(E1.A, E2.A)] partial E2 Map(E1 source);",
+            "[MapEnumValue(E1.A, E2.A)] private partial E2 Map(E1 source);",
             "enum E1 : int {A = 1, B = 2}",
             "enum E2 : long {A = 1, B = 2}"
         );
@@ -84,7 +84,7 @@ public class EnumTest
     public void EnumToOtherEnumTypeByValueCheckDefinedShouldCast()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined)] partial E2 Map(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined)] private partial E2 Map(E1 source);",
             "enum E1 : ushort {A = 10, B = 20}",
             "enum E2 : int {A = 10, B = 20}"
         );
@@ -114,7 +114,7 @@ public class EnumTest
     public void EnumToOtherEnumByValueShouldCast()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByValue)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByValue)] private partial E2 ToE1(E1 source);",
             "enum E1 {A, B, C}",
             "enum E2 {A = 100, B, C}"
         );
@@ -142,7 +142,7 @@ public class EnumTest
     public void EnumToOtherEnumByValueCheckDefinedShouldCast()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined)] private partial E2 ToE1(E1 source);",
             "enum E1 {A = 20, B = 30, C = 10}",
             "enum E2 {A = 10, B = 20, C = 30}"
         );
@@ -159,7 +159,7 @@ public class EnumTest
     public void FlagsEnumToOtherEnumByValueCheckDefinedShouldCast()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined)] private partial E2 ToE1(E1 source);",
             "enum E1 {B = 1 << 0, A = 1 << 1, C = 1 << 2}",
             "[Flags] enum E2 {A = 1 << 0, B = 1 << 1, C = 1 << 2}"
         );
@@ -176,7 +176,7 @@ public class EnumTest
     public void EnumToOtherEnumByNameShouldSwitch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = false)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = false)] private partial E2 ToE1(E1 source);",
             "enum E1 {A, B, C, D, E}",
             "enum E2 {A = 100, B, C, d, e, E}"
         );
@@ -209,7 +209,7 @@ public class EnumTest
     public void EnumToOtherEnumByNameIgnoreCaseShouldSwitch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = true)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = true)] private partial E2 ToE1(E1 source);",
             "enum E1 {A, B, C, D, E, f, F}",
             "enum E2 {A = 100, B, C, d, e, E, f}"
         );
@@ -338,7 +338,7 @@ public class EnumTest
     public void StringToEnumShouldSwitchIgnoreCase()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = true)] partial E1 ToE1(string source);",
+            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = true)] private partial E1 ToE1(string source);",
             "enum E1 {A, B, C}"
         );
         TestHelper
@@ -361,7 +361,7 @@ public class EnumTest
     public void StringToEnumShouldSwitch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName)] partial E1 ToE1(string source);",
+            "[MapEnum(EnumMappingStrategy.ByName)] private partial E1 ToE1(string source);",
             "enum E1 {A, B, C}"
         );
         TestHelper
@@ -414,7 +414,7 @@ public class EnumTest
     public void StringToEnumMappingAndParseMappingDisabledShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName)] partial E1 ToE1(string source);",
+            "[MapEnum(EnumMappingStrategy.ByName)] private partial E1 ToE1(string source);",
             TestSourceBuilderOptions.WithDisabledMappingConversion(MappingConversionType.StringToEnum, MappingConversionType.ParseMethod),
             "enum E1 {A, B, C}"
         );
@@ -429,7 +429,7 @@ public class EnumTest
     public void StringToEnumMappingDisabledShouldUseParseMethodMapping()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName)] partial E1 ToE1(string source);",
+            "[MapEnum(EnumMappingStrategy.ByName)] private partial E1 ToE1(string source);",
             TestSourceBuilderOptions.WithDisabledMappingConversion(MappingConversionType.StringToEnum),
             "enum E1 {A, B, C}"
         );
@@ -531,7 +531,7 @@ public class EnumTest
     public void EnumConfigurationOnNonEnumMethodShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByValue)] partial B Map(A source);",
+            "[MapEnum(EnumMappingStrategy.ByValue)] private partial B Map(A source);",
             "record A(int V);",
             "record B(int V);"
         );
@@ -546,7 +546,7 @@ public class EnumTest
     public void FromEnumUnderlyingTypeMapping()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial A Map(string source);",
+            "private partial A Map(string source);",
             TestSourceBuilderOptions.WithDisabledMappingConversion(MappingConversionType.StringToEnum),
             "enum A { V1, V2 }"
         );
@@ -557,7 +557,7 @@ public class EnumTest
     public void FromEnumUnderlyingTypeMappingDisabledUnderlayingConversion()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial A Map(string source);",
+            "private partial A Map(string source);",
             TestSourceBuilderOptions.WithDisabledMappingConversion(
                 MappingConversionType.StringToEnum,
                 MappingConversionType.EnumUnderlyingType

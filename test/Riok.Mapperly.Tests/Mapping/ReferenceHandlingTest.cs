@@ -11,10 +11,10 @@ public class ReferenceHandlingTest
             "A",
             "B",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -27,10 +27,10 @@ public class ReferenceHandlingTest
             "A",
             "C",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public B Parent { get; set; } }",
-            "class B { public A DeepParent { get; set; } }",
-            "class C { public D Parent { get; } }",
-            "class D { public C DeepParent { get; set; } }"
+            "public class A { public B Parent { get; set; } }",
+            "public class B { public A DeepParent { get; set; } }",
+            "public class C { public D Parent { get; } }",
+            "public class D { public C DeepParent { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -43,10 +43,10 @@ public class ReferenceHandlingTest
             "A",
             "C",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public B Parent { get; set; } }",
-            "class B { public A DeepParent { get; set; } }",
-            "class C { public D Parent { get; init; } }",
-            "class D { public C DeepParent { get; init; } }"
+            "public class A { public B Parent { get; set; } }",
+            "public class B { public A DeepParent { get; set; } }",
+            "public class C { public D Parent { get; init; } }",
+            "public class D { public C DeepParent { get; init; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -57,11 +57,11 @@ public class ReferenceHandlingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B MapToB(A source, [ReferenceHandler] IReferenceHandler refHandler);
+            private partial B MapToB(A source, [ReferenceHandler] IReferenceHandler refHandler);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } }",
-            "class B { public B Parent { get; } }"
+            "public class A { public A Parent { get; set; } }",
+            "public class B { public B Parent { get; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -72,11 +72,11 @@ public class ReferenceHandlingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B MapToB(A source, [ReferenceHandler] IReferenceHandler refHandler);
+            private partial B MapToB(A source, [ReferenceHandler] IReferenceHandler refHandler);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } }",
-            "class B { public B? Parent { get; } }"
+            "public class A { public A Parent { get; set; } }",
+            "public class B { public B? Parent { get; } }"
         );
 
         TestHelper
@@ -93,10 +93,10 @@ public class ReferenceHandlingTest
             "A",
             "C",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public B Parent { get; set; } }",
-            "class B { public A DeepParent { get; set; } }",
-            "class C { public D Parent { get; } }",
-            "class D { public C DeepParent { get; } }"
+            "public class A { public B Parent { get; set; } }",
+            "public class B { public A DeepParent { get; set; } }",
+            "public class C { public D Parent { get; } }",
+            "public class D { public C DeepParent { get; } }"
         );
 
         TestHelper
@@ -113,10 +113,10 @@ public class ReferenceHandlingTest
             "A",
             "C",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public B Parent { get; set; } }",
-            "class B { public A? DeepParent { get; set; } }",
-            "class C { public D Parent { get; } }",
-            "class D { public C? DeepParent { get; } }"
+            "public class A { public B Parent { get; set; } }",
+            "public class B { public A? DeepParent { get; set; } }",
+            "public class C { public D Parent { get; } }",
+            "public class D { public C? DeepParent { get; } }"
         );
 
         TestHelper
@@ -133,10 +133,10 @@ public class ReferenceHandlingTest
             "A",
             "C",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public B Parent { get; set; } }",
-            "class B { public A DeepParent { get; set; } }",
-            "class C { public D Parent { get; } }",
-            "class D { public C DeepParent { get; init; } }"
+            "public class A { public B Parent { get; set; } }",
+            "public class B { public A DeepParent { get; set; } }",
+            "public class C { public D Parent { get; } }",
+            "public class D { public C DeepParent { get; init; } }"
         );
 
         TestHelper
@@ -153,10 +153,10 @@ public class ReferenceHandlingTest
             "A",
             "C",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public B Parent { get; set; } }",
-            "class B { public A? DeepParent { get; set; } }",
-            "class C { public D Parent { get; } }",
-            "class D { public C? DeepParent { get; init; } }"
+            "public class A { public B Parent { get; set; } }",
+            "public class B { public A? DeepParent { get; set; } }",
+            "public class C { public D Parent { get; } }",
+            "public class D { public C? DeepParent { get; init; } }"
         );
 
         TestHelper
@@ -175,10 +175,10 @@ public class ReferenceHandlingTest
             [MapProperty("Value", "MyValue2")] private partial B MapToB1(A source);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D MyValue { get; set; } public D MyValue2 { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D MyValue { get; set; } public D MyValue2 { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -191,10 +191,10 @@ public class ReferenceHandlingTest
             "A",
             "B",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public IEnumerable<A> Parent { get; set; } public C Value { get; set; } }",
-            "class B { public IEnumerable<B> Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public IEnumerable<A> Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public IEnumerable<B> Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -207,10 +207,10 @@ public class ReferenceHandlingTest
             "A",
             "B",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A[] Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B[] Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A[] Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B[] Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -222,10 +222,10 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "private partial void Map(A source, B target);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -240,10 +240,10 @@ public class ReferenceHandlingTest
             private partial B Map(A a);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -259,8 +259,8 @@ public class ReferenceHandlingTest
             private partial B MapToB(A source, [ReferenceHandler] IReferenceHandler refHandler);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public int IntValue { get; set; } }",
-            "class B { public int IntValue { get; set; } }"
+            "public class A { public int IntValue { get; set; } }",
+            "public class B { public int IntValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -272,10 +272,10 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "private partial B Map(A source, [ReferenceHandler] IReferenceHandler refHandler);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -285,13 +285,13 @@ public class ReferenceHandlingTest
     public void CustomHandlerWithWrongTypeShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source, [ReferenceHandler] MyRefHandler refHandler);",
+            "private partial B Map(A source, [ReferenceHandler] MyRefHandler refHandler);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class MyRefHandler : IReferenceHandler {}",
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class MyRefHandler : IReferenceHandler {}",
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -313,8 +313,8 @@ public class ReferenceHandlingTest
             private partial B MapToB(A source, [ReferenceHandler] IReferenceHandler refHandler);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public int IntValue { get; set; } }",
-            "class B { public int IntValue { get; set; } }"
+            "public class A { public int IntValue { get; set; } }",
+            "public class B { public int IntValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -324,9 +324,9 @@ public class ReferenceHandlingTest
     public void CustomHandlerWithDisabledReferenceHandlingShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source, [ReferenceHandler] IReferenceHandler refHandler);",
-            "class A { public string Value { get; set; } }",
-            "class B { public string Value { get; set; } }"
+            "private partial B Map(A source, [ReferenceHandler] IReferenceHandler refHandler);",
+            "public class A { public string Value { get; set; } }",
+            "public class B { public string Value { get; set; } }"
         );
 
         TestHelper
@@ -345,10 +345,10 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[ObjectFactory] B CreateB() => new B();" + "private partial B Map(A a, [ReferenceHandler] IReferenceHandler refHandler);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -360,10 +360,10 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "private partial void Map(A a, B b, [ReferenceHandler] IReferenceHandler refHandler);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -375,10 +375,10 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "private partial B Map([ReferenceHandler] IReferenceHandler refHandler, A a);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -390,10 +390,10 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "private partial void Map([ReferenceHandler] IReferenceHandler refHandler, A a, B b);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -405,10 +405,10 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """private partial B Map(A a); string ToStringMod(string s) => s + "-modified";""",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -420,10 +420,10 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """private partial B Map(A a); string ToStringMod(string s, [ReferenceHandler] IReferenceHandler _) => s + "-modified";""",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -442,10 +442,10 @@ public class ReferenceHandlingTest
             private partial D MapDIgnore(C source);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "record A(C Value);",
-            "record B(D Value);",
-            "record C(string StringValue, int IntValue);",
-            "record D(string StringValue) { public int IntValue { get; set; } };"
+            "public record A(C Value);",
+            "public record B(D Value);",
+            "public record C(string StringValue, int IntValue);",
+            "public record D(string StringValue) { public int IntValue { get; set; } };"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -457,8 +457,8 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "public partial B Map(A source, [MappingTarget, ReferenceHandler] IReferenceHandler refHandler);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "record A;",
-            "record B;"
+            "public record A;",
+            "public record B;"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -473,7 +473,7 @@ public class ReferenceHandlingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "public partial B Map(A source, [ReferenceHandler] IReferenceHandler refHandler, [ReferenceHandler] IReferenceHandler refHandler1);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "record A;",
+            "public record A;",
             "record b;"
         );
         TestHelper

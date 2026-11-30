@@ -10,8 +10,8 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public int? Value { get; set; } }",
-            "class B { public int? Value { get; set; } }"
+            "public class A { public int? Value { get; set; } }",
+            "public class B { public int? Value { get; set; } }"
         );
 
         TestHelper
@@ -32,8 +32,8 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public int? Value { get; set; } }",
-            "class B { public int Value { get; set; } }"
+            "public class A { public int? Value { get; set; } }",
+            "public class B { public int Value { get; set; } }"
         );
 
         TestHelper
@@ -66,8 +66,8 @@ public class ObjectPropertyNullableTest
             {
                 AllowNullPropertyAssignment = false,
             },
-            "class A { public int? Value { get; set; } }",
-            "class B { public int Value { get; set; } }"
+            "public class A { public int? Value { get; set; } }",
+            "public class B { public int Value { get; set; } }"
         );
 
         TestHelper
@@ -101,8 +101,8 @@ public class ObjectPropertyNullableTest
                 AllowNullPropertyAssignment = false,
                 ThrowOnPropertyMappingNullMismatch = true,
             },
-            "class A { public int? Value { get; set; } }",
-            "class B { public int Value { get; set; } }"
+            "public class A { public int? Value { get; set; } }",
+            "public class B { public int Value { get; set; } }"
         );
 
         TestHelper
@@ -135,8 +135,8 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string? Value { get; set; } }",
-            "class B { public string Value { get; set; } }"
+            "public class A { public string? Value { get; set; } }",
+            "public class B { public string Value { get; set; } }"
         );
 
         TestHelper
@@ -165,10 +165,10 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C? Value { get; set; } }",
-            "class B { public D Value { get; set; } }",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D Value { get; set; } }",
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -197,8 +197,8 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string? Value { get; set; } }",
-            "class B { public string? Value { get; set; } }"
+            "public class A { public string? Value { get; set; } }",
+            "public class B { public string? Value { get; set; } }"
         );
 
         TestHelper
@@ -223,8 +223,8 @@ public class ObjectPropertyNullableTest
             {
                 AllowNullPropertyAssignment = false,
             },
-            "class A { public string? Value { get; set; } }",
-            "class B { public string? Value { get; set; } }"
+            "public class A { public string? Value { get; set; } }",
+            "public class B { public string? Value { get; set; } }"
         );
 
         TestHelper
@@ -253,8 +253,8 @@ public class ObjectPropertyNullableTest
                 AllowNullPropertyAssignment = false,
                 ThrowOnPropertyMappingNullMismatch = true,
             },
-            "class A { public string? Value { get; set; } }",
-            "class B { public string? Value { get; set; } }"
+            "public class A { public string? Value { get; set; } }",
+            "public class B { public string? Value { get; set; } }"
         );
 
         TestHelper
@@ -282,9 +282,9 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C? Value { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { }"
         );
 
         TestHelper
@@ -305,10 +305,10 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C Value { get; set; } }",
-            "class B { public D? Value { get; set; } }",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public D? Value { get; set; } }",
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -329,10 +329,10 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C? Value { get; set; } }",
-            "class B { public D? Value { get; set; } }",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D? Value { get; set; } }",
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -364,10 +364,10 @@ public class ObjectPropertyNullableTest
             {
                 AllowNullPropertyAssignment = false,
             },
-            "class A { public C? Value { get; set; } }",
-            "class B { public D? Value { get; set; } }",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D? Value { get; set; } }",
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -396,10 +396,10 @@ public class ObjectPropertyNullableTest
                 AllowNullPropertyAssignment = false,
                 ThrowOnPropertyMappingNullMismatch = true,
             },
-            "class A { public C? Value { get; set; } }",
-            "class B { public D? Value { get; set; } }",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D? Value { get; set; } }",
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -428,9 +428,9 @@ public class ObjectPropertyNullableTest
             "A",
             "B",
             "#nullable disable\n class A { public C Value { get; set; } }\n#nullable enable",
-            "class B { public D Value { get; set; } }",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class B { public D Value { get; set; } }",
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -459,10 +459,10 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C? Value { get; set; } }",
+            "public class A { public C? Value { get; set; } }",
             "#nullable disable\n class B { public D Value { get; set; } }\n#nullable enable",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -490,8 +490,8 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public float? Value { get; set; } }",
-            "class B { public decimal? Value { get; set; } }"
+            "public class A { public float? Value { get; set; } }",
+            "public class B { public decimal? Value { get; set; } }"
         );
 
         TestHelper
@@ -523,10 +523,10 @@ public class ObjectPropertyNullableTest
             {
                 ThrowOnPropertyMappingNullMismatch = true,
             },
-            "class A { public C? Value { get; set; } }",
-            "class B { public D Value { get; set; } }",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D Value { get; set; } }",
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -561,11 +561,11 @@ public class ObjectPropertyNullableTest
             [MapProperty("Value", "SubValue.Value")]
             public partial B Map(A a)
             """,
-            "class A { public C? Value { get; set; } }",
-            "class B { public D? SubValue { get; set; } }",
-            "class C { public int V { get; set; } }",
-            "class D { public E? Value { get; set; } }",
-            "class E { public int V { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D? SubValue { get; set; } }",
+            "public class C { public int V { get; set; } }",
+            "public class D { public E? Value { get; set; } }",
+            "public class E { public int V { get; set; } }"
         );
 
         TestHelper
@@ -601,9 +601,9 @@ public class ObjectPropertyNullableTest
             {
                 AllowNullPropertyAssignment = false,
             },
-            "class A { public int? NullableValue1 { get; set; } public int? NullableValue2 { get; set; } }",
-            "class B { public C? V { get; set; } }",
-            "class C { public int? NullableValue1 { get; set; } public int? NullableValue2 { get; set; } }"
+            "public class A { public int? NullableValue1 { get; set; } public int? NullableValue2 { get; set; } }",
+            "public class B { public C? V { get; set; } }",
+            "public class C { public int? NullableValue1 { get; set; } public int? NullableValue2 { get; set; } }"
         );
 
         TestHelper
@@ -640,9 +640,9 @@ public class ObjectPropertyNullableTest
             {
                 AllowNullPropertyAssignment = false,
             },
-            "class A { public int? NullableValue1 { get; set; } public int Value2 { get; set; } }",
-            "class B { public C? V { get; set; } }",
-            "class C { public int? NullableValue1 { get; set; } public int? Value2 { get; set; } }"
+            "public class A { public int? NullableValue1 { get; set; } public int Value2 { get; set; } }",
+            "public class B { public C? V { get; set; } }",
+            "public class C { public int? NullableValue1 { get; set; } public int? Value2 { get; set; } }"
         );
 
         TestHelper
@@ -673,10 +673,10 @@ public class ObjectPropertyNullableTest
             {
                 ThrowOnPropertyMappingNullMismatch = true,
             },
-            "class A { public C? Value { get; set; } }",
-            "class B { public D? Value { get; set; } }",
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D? Value { get; set; } }",
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -709,16 +709,16 @@ public class ObjectPropertyNullableTest
             """
             [MapProperty("Value", "Value")]
             [MapProperty("Value.Flattened", "ValueFlattened")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.Default with
             {
                 ThrowOnPropertyMappingNullMismatch = true,
             },
-            "class A { public C? Value { get; set; } }",
-            "class B { public D? Value { get; set; } public string ValueFlattened { get; set; } }",
-            "class C { public string V { get; set; } public string Flattened { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D? Value { get; set; } public string ValueFlattened { get; set; } }",
+            "public class C { public string V { get; set; } public string Flattened { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -755,17 +755,17 @@ public class ObjectPropertyNullableTest
     {
         var mapperBody = TestSourceBuilder.CSharp(
             """
-            partial B Map(A source);
+            private partial B Map(A source);
             D UserImplementedMap(C source) => new D();
             """
         );
 
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             mapperBody,
-            "class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public D NestedValue { get; set; } }",
-            "class C {}",
-            "class D {}"
+            "public class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public D NestedValue { get; set; } }",
+            "public class C {}",
+            "public class D {}"
         );
 
         TestHelper
@@ -788,7 +788,7 @@ public class ObjectPropertyNullableTest
     {
         var mapperBody = TestSourceBuilder.CSharp(
             """
-            partial NotNullableType? To(TypeWithNullableProperty? y);
+            private partial NotNullableType? To(TypeWithNullableProperty? y);
             public Wrapper Map(double? source) => source.HasValue ? new() { Test = source.Value } : new();
             """
         );
@@ -819,7 +819,7 @@ public class ObjectPropertyNullableTest
     {
         var mapperBody = TestSourceBuilder.CSharp(
             """
-            partial NotNullableType? To(TypeWithNullableProperty? y);
+            private partial NotNullableType? To(TypeWithNullableProperty? y);
             public Wrapper Map(double source) => new() { Test = source.Value };
             """
         );
@@ -858,7 +858,7 @@ public class ObjectPropertyNullableTest
     {
         var mapperBody = TestSourceBuilder.CSharp(
             """
-            partial NotNullableType? To(TypeWithNullableProperty? y);
+            private partial NotNullableType? To(TypeWithNullableProperty? y);
             public Wrapper MapNonNullable(double source) => new() { Test = source.Value };
             public Wrapper MapNullable(double? source) => source.HasValue ? new() { Test = source.Value } : new();
             """
@@ -892,10 +892,10 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C Value { get; set;} }",
-            "class B { public D Value { get; set; } }",
-            "class C { public string Value { get; set; } }",
-            "class D { public string Value { get; set; } }"
+            "public class A { public C Value { get; set;} }",
+            "public class B { public D Value { get; set; } }",
+            "public class C { public string Value { get; set; } }",
+            "public class D { public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -907,10 +907,10 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IEnumerable<C> Value { get; set;} }",
-            "class B { public IReadOnlyCollection<D> Value { get; set; } }",
-            "class C { public string Value { get; set; } }",
-            "class D { public string Value { get; set; } }"
+            "public class A { public IEnumerable<C> Value { get; set;} }",
+            "public class B { public IReadOnlyCollection<D> Value { get; set; } }",
+            "public class C { public string Value { get; set; } }",
+            "public class D { public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -922,10 +922,10 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C[] Value { get; set;} }",
-            "class B { public D[] Value { get; set; } }",
-            "class C { public string Value { get; set; } }",
-            "class D { public string Value { get; set; } }"
+            "public class A { public C[] Value { get; set;} }",
+            "public class B { public D[] Value { get; set; } }",
+            "public class C { public string Value { get; set; } }",
+            "public class D { public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -937,10 +937,10 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C? Nested { get; set; } }",
-            "class B { public D Nested { get; set; } public int NestedValue2 { set; } }",
-            "class C { public int? Value1 { get; } public int? Value2 { get; } }",
-            "class D { public int Value1 { set; } }"
+            "public class A { public C? Nested { get; set; } }",
+            "public class B { public D Nested { get; set; } public int NestedValue2 { set; } }",
+            "public class C { public int? Value1 { get; } public int? Value2 { get; } }",
+            "public class D { public int Value1 { set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -952,7 +952,7 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string Value { get; set; } public string[] Descriptions { get; set; } }",
+            "public class A { public string Value { get; set; } public string[] Descriptions { get; set; } }",
             "#nullable disable\n class B { public string Value { get; set; } public string[] Descriptions { get; set; } }\n#nullable enable"
         );
 
@@ -1055,14 +1055,14 @@ public class ObjectPropertyNullableTest
             "A",
             "B",
             """
-            class A
+            public class A
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public string Name { get; set; } = default!;
             }
             """,
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public string Name { get; set; } = default!;
@@ -1171,13 +1171,13 @@ public class ObjectPropertyNullableTest
             "A",
             "B",
             """
-            class A
+            public class A
             {
                 [System.Diagnostics.CodeAnalysis.NotNull]
                 public string? Name { get; set; }
             }
             """,
-            "class B { public string Name { get; set; } }"
+            "public class B { public string Name { get; set; } }"
         );
 
         TestHelper
@@ -1230,9 +1230,9 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string? Name { get; set; } }",
+            "public class A { public string? Name { get; set; } }",
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.DisallowNull]
                 public string? Name { get; set; }
@@ -1307,13 +1307,13 @@ public class ObjectPropertyNullableTest
             "A",
             "B",
             """
-            class A
+            public class A
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public string Name { get; set; } = default!;
             }
             """,
-            "class B { public string Name { get; set; } }"
+            "public class B { public string Name { get; set; } }"
         );
 
         TestHelper
@@ -1342,9 +1342,9 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string Name { get; set; } }",
+            "public class A { public string Name { get; set; } }",
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public string Name { get; set; } = default!;
@@ -1371,21 +1371,21 @@ public class ObjectPropertyNullableTest
             "A",
             "B",
             """
-            class A
+            public class A
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public C Value { get; set; } = default!;
             }
             """,
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public D Value { get; set; } = default!;
             }
             """,
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -1419,21 +1419,21 @@ public class ObjectPropertyNullableTest
                 AllowNullPropertyAssignment = false,
             },
             """
-            class A
+            public class A
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public C Value { get; set; } = default!;
             }
             """,
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public D Value { get; set; } = default!;
             }
             """,
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -1463,14 +1463,14 @@ public class ObjectPropertyNullableTest
             "A",
             "B",
             """
-            class A
+            public class A
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public string Name { get; set; } = default!;
             }
             """,
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.AllowNull]
                 public string Name { get; set; } = default!;
@@ -1496,9 +1496,9 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string Name { get; set; } }",
+            "public class A { public string Name { get; set; } }",
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.AllowNull]
                 public string Name { get; set; } = default!;
@@ -1525,21 +1525,21 @@ public class ObjectPropertyNullableTest
             "A",
             "B",
             """
-            class A
+            public class A
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public C Value { get; set; } = default!;
             }
             """,
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.AllowNull]
                 public D Value { get; set; } = default!;
             }
             """,
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -1572,21 +1572,21 @@ public class ObjectPropertyNullableTest
                 AllowNullPropertyAssignment = false,
             },
             """
-            class A
+            public class A
             {
                 [System.Diagnostics.CodeAnalysis.MaybeNull]
                 public C Value { get; set; } = default!;
             }
             """,
             """
-            class B
+            public class B
             {
                 [System.Diagnostics.CodeAnalysis.AllowNull]
                 public D Value { get; set; } = default!;
             }
             """,
-            "class C { public string V { get; set; } }",
-            "class D { public string V { get; set; } }"
+            "public class C { public string V { get; set; } }",
+            "public class D { public string V { get; set; } }"
         );
 
         TestHelper
@@ -1611,13 +1611,13 @@ public class ObjectPropertyNullableTest
             """
             [MapProperty("NullableItem.Value", "NullableValue")]
             [MapProperty("Item.Value", "Value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             int MapNullable(int? source) => source ?? -1;
             int MapNonNullable(int source) => source + 1;
             """,
-            "record A(C? NullableItem, C Item);",
-            "record C(int Value);",
-            "class B { public int NullableValue { get; init; } public int Value { get; init; } }"
+            "public record A(C? NullableItem, C Item);",
+            "public record C(int Value);",
+            "public class B { public int NullableValue { get; init; } public int Value { get; init; } }"
         );
 
         TestHelper
@@ -1641,7 +1641,7 @@ public class ObjectPropertyNullableTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Item.Value", "Value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             private partial int MapNullable(int? source);
             private partial int OtherNullable(int? source);
             """,
@@ -1649,9 +1649,9 @@ public class ObjectPropertyNullableTest
             {
                 ThrowOnMappingNullMismatch = true,
             },
-            "record A(C? Item);",
-            "record C(int Value);",
-            "record B(int Value);"
+            "public record A(C? Item);",
+            "public record C(int Value);",
+            "public record B(int Value);"
         );
 
         TestHelper

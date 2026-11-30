@@ -5,11 +5,11 @@
 
 [IncludeMappingConfiguration(nameof(MapUnrelated))]
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial B MapOther(A a);
-^^^^^^^^^^^^^^^^^^^^^^^^
+private partial B MapOther(A a);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (14,0)-(15,24),
+ : (14,0)-(15,32),
       Message: Target type B is not assignable to the included target type C,
       Severity: Error,
       Descriptor: {
@@ -26,11 +26,11 @@ partial B MapOther(A a);
 
 [IncludeMappingConfiguration(nameof(MapUnrelated))]
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial B MapOther(A a);
-^^^^^^^^^^^^^^^^^^^^^^^^
+private partial B MapOther(A a);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (14,0)-(15,24),
+ : (14,0)-(15,32),
       Message: The member SourceName on the mapping source type A is not mapped to any member on the mapping target type B,
       Severity: Warning,
       WarningLevel: 1,
@@ -48,11 +48,11 @@ partial B MapOther(A a);
 
 [IncludeMappingConfiguration(nameof(MapUnrelated))]
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial B MapOther(A a);
-^^^^^^^^^^^^^^^^^^^^^^^^
+private partial B MapOther(A a);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (14,0)-(15,24),
+ : (14,0)-(15,32),
       Message: The member DestinationName on the mapping target type B was not found on the mapping source type A,
       Severity: Warning,
       WarningLevel: 1,
@@ -70,11 +70,11 @@ partial B MapOther(A a);
 
 [IncludeMappingConfiguration(nameof(MapUnrelated))]
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial B MapOther(A a);
-^^^^^^^^^^^^^^^^^^^^^^^^
+private partial B MapOther(A a);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (14,0)-(15,24),
+ : (14,0)-(15,32),
       Message: No members are mapped in the object mapping from A to B,
       Severity: Warning,
       WarningLevel: 1,

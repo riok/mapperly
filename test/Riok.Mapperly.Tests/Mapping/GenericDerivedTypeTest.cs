@@ -13,14 +13,14 @@ public class GenericDerivedTypeTest
 
             [MapDerivedType<A, B>]
             [MapDerivedType<C, D>]
-            partial BaseDto MapDerivedTypes(Base source);
+            private partial BaseDto MapDerivedTypes(Base source);
             """,
-            "class Base {}",
-            "class BaseDto {}",
-            "class A : Base {}",
-            "class B : BaseDto {}",
-            "class C : Base {}",
-            "class D : BaseDto {}"
+            "public class Base {}",
+            "public class BaseDto {}",
+            "public class A : Base {}",
+            "public class B : BaseDto {}",
+            "public class C : Base {}",
+            "public class D : BaseDto {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -46,10 +46,10 @@ public class GenericDerivedTypeTest
             [MapDerivedType<C, D>]
             public partial TTarget Map<TTarget>(object source);
             """,
-            "class A {}",
-            "class B {}",
-            "class C {}",
-            "class D {}"
+            "public class A {}",
+            "public class B {}",
+            "public class C {}",
+            "public class D {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -76,10 +76,10 @@ public class GenericDerivedTypeTest
             public partial TTarget Map<TTarget>(object source)
                 where TTarget : B;
             """,
-            "class A {}",
-            "class B {}",
-            "class C {}",
-            "class D {}"
+            "public class A {}",
+            "public class B {}",
+            "public class C {}",
+            "public class D {}"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)

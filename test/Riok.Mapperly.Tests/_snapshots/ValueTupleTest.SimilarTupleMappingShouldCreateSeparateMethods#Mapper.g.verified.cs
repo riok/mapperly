@@ -11,7 +11,7 @@ public partial class Mapper
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    private partial (string A, string B) Map((int B, int A) src)
+    private partial (string A, string B) MapNamedTuple((int B, int A) src)
     {
         var target = (A: src.A.ToString(), B: src.B.ToString());
         return target;

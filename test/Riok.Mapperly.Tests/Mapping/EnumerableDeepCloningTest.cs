@@ -187,7 +187,7 @@ public class EnumerableDeepCloningTest
     public void ArrayToArrayOfMutableStructDeepCloningLoopNameTaken()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial A[] Map(A[] i);",
+            "private partial A[] Map(A[] i);",
             TestSourceBuilderOptions.WithDeepCloning,
             "struct A{ public string Value { get; set; } }"
         );
@@ -210,7 +210,7 @@ public class EnumerableDeepCloningTest
     public void ArrayToArrayOfMutableStructDeepCloningTargetNameTaken()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial A[] Map(A[] target);",
+            "private partial A[] Map(A[] target);",
             TestSourceBuilderOptions.WithDeepCloning,
             "struct A{ public string Value { get; set; } }"
         );

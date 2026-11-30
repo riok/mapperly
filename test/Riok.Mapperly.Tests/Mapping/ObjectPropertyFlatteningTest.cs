@@ -8,10 +8,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithFullNameOfSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(@A.Value.Id), nameof(B.MyValueId))] partial B Map(A source);",
-            "class A { public C Value { get; set; } }",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "[MapProperty(nameof(@A.Value.Id), nameof(B.MyValueId))] private partial B Map(A source);",
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -32,10 +32,10 @@ public class ObjectPropertyFlatteningTest
         // use nameof(A.Value.Id) but do not use fullnameof.
         // this should resolve to "Id" and not "Value.Id".
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(A.Value.Id), nameof(B.MyValueId)), MapperIgnoreSource(nameof(source.Value))] partial B Map(A source);",
-            "class A { public string Id { get; } public C Value { get; set; } }",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "[MapProperty(nameof(A.Value.Id), nameof(B.MyValueId)), MapperIgnoreSource(nameof(source.Value))] private partial B Map(A source);",
+            "public class A { public string Id { get; } public C Value { get; set; } }",
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -54,11 +54,11 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithFullNameOfSourceAndWrongType()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(@D.Value.Id), nameof(D.MyValueId))] partial B Map(A source);",
-            "class A { public C Value { get; set; } }",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }",
-            "class D { public string? MyValueId { get; set; } public C? Value { get; set; } }"
+            "[MapProperty(nameof(@D.Value.Id), nameof(D.MyValueId))] private partial B Map(A source);",
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }",
+            "public class D { public string? MyValueId { get; set; } public C? Value { get; set; } }"
         );
 
         TestHelper
@@ -77,9 +77,9 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithFullNameOfSourceAndOnlyTypeShouldReport()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(@A), nameof(B.Destination))] partial B Map(A source);",
-            "class A { public int Source { get; set; } }",
-            "class B { public int Destination { get; set; } }"
+            "[MapProperty(nameof(@A), nameof(B.Destination))] private partial B Map(A source);",
+            "public class A { public int Source { get; set; } }",
+            "public class B { public int Destination { get; set; } }"
         );
 
         TestHelper
@@ -107,9 +107,9 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithFullNameOfDestinationAndOnlyTypeShouldReport()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(@A.Source), nameof(@B))] partial B Map(A source);",
-            "class A { public int Source { get; set; } }",
-            "class B { public int Destination { get; set; } }"
+            "[MapProperty(nameof(@A.Source), nameof(@B))] private partial B Map(A source);",
+            "public class A { public int Source { get; set; } }",
+            "public class B { public int Destination { get; set; } }"
         );
 
         TestHelper
@@ -140,10 +140,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithFullNameOfNamespacedSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(@My.A.Value.Id), nameof(B.MyValueId))] partial B Map(My.A source);",
+            "[MapProperty(nameof(@My.A.Value.Id), nameof(B.MyValueId))] private partial B Map(My.A source);",
             "namespace My { class A { public C Value { get; set; } } } ",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -162,10 +162,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithFullNameOfNestedSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(@My.Nested.A.Value.Id), nameof(B.MyValueId))] partial B Map(My.Nested.A source);",
+            "[MapProperty(nameof(@My.Nested.A.Value.Id), nameof(B.MyValueId))] private partial B Map(My.Nested.A source);",
             "namespace My { public class Nested { public class A { public C Value { get; set; } } } }",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -184,10 +184,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithSourceArray()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(new string[]{nameof(C.Value), nameof(C.Value.Id)}, nameof(B.MyValueId))] partial B Map(A source);",
-            "class A { public C Value { get; set; } }",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "[MapProperty(new string[]{nameof(C.Value), nameof(C.Value.Id)}, nameof(B.MyValueId))] private partial B Map(A source);",
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -206,10 +206,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithSourceAndTargetArray()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(new string[]{nameof(C.Value), nameof(C.Value.Id)}, new string[] {nameof(B.MyValueId)})] partial B Map(A source);",
-            "class A { public C Value { get; set; } }",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "[MapProperty(new string[]{nameof(C.Value), nameof(C.Value.Id)}, new string[] {nameof(B.MyValueId)})] private partial B Map(A source);",
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -228,10 +228,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedPropertyWithInterpolatedNameOfSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapProperty($"{nameof(C.Value)}.{nameof(C.Value.Id)}", nameof(B.MyValueId))] partial B Map(A source);""",
-            "class A { public C Value { get; set; } }",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            """[MapProperty($"{nameof(C.Value)}.{nameof(C.Value.Id)}", nameof(B.MyValueId))] private partial B Map(A source);""",
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -250,10 +250,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualFlattenedProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty($\"Value.Id\", \"MyValueId\")] partial B Map(A source);",
-            "class A { public C Value { get; set; } }",
-            "class B { public string MyValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "[MapProperty($\"Value.Id\", \"MyValueId\")] private partial B Map(A source);",
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string MyValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -274,9 +274,9 @@ public class ObjectPropertyFlatteningTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C Value { get; set; } }",
-            "class B { public string ValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string ValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -297,9 +297,9 @@ public class ObjectPropertyFlatteningTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C Value { get; set; } public string ValueId { get; set; } }",
-            "class B { public string ValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "public class A { public C Value { get; set; } public string ValueId { get; set; } }",
+            "public class B { public string ValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -325,9 +325,9 @@ public class ObjectPropertyFlatteningTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C? Value { get; set; } }",
-            "class B { public string ValueId { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public string ValueId { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -356,9 +356,9 @@ public class ObjectPropertyFlatteningTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C? Value { get; set; } }",
-            "class B { public string ValueId { get; set; } public string ValueName { get; set; } }",
-            "class C { public Guid Id { get; set; } public string Name { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public string ValueId { get; set; } public string ValueName { get; set; } }",
+            "public class C { public Guid Id { get; set; } public string Name { get; set; } }"
         );
 
         TestHelper
@@ -473,9 +473,9 @@ public class ObjectPropertyFlatteningTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C Value { get; set; } }",
-            "class B { public string ValueId { get; set; } public string ValueName { get; set; } }",
-            "class C { public Guid Id { get; set; } public string Name { get; set; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string ValueId { get; set; } public string ValueName { get; set; } }",
+            "public class C { public Guid Id { get; set; } public string Name { get; set; } }"
         );
 
         TestHelper
@@ -506,9 +506,9 @@ public class ObjectPropertyFlatteningTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C Value { get; set; } }",
-            "class B { public string ValueName { get; set; } }",
-            "class C { public string Name { get; set; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public string ValueName { get; set; } }",
+            "public class C { public string Name { get; set; } }"
         );
 
         TestHelper
@@ -529,10 +529,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualUnflattenedProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty($\"MyValueId\", \"Value.Id\")] partial B Map(A source);",
-            "class A { public string MyValueId { get; set; } }",
-            "class B { public C Value { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "[MapProperty($\"MyValueId\", \"Value.Id\")] private partial B Map(A source);",
+            "public class A { public string MyValueId { get; set; } }",
+            "public class B { public C Value { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -551,10 +551,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualUnflattenedPropertyWithFullNameOfTarget()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(A.MyValueId), nameof(@B.Value.Id))] partial B Map(A source);",
-            "class A { public string MyValueId { get; set; }  }",
-            "class B { public C Value { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "[MapProperty(nameof(A.MyValueId), nameof(@B.Value.Id))] private partial B Map(A source);",
+            "public class A { public string MyValueId { get; set; }  }",
+            "public class B { public C Value { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -573,10 +573,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualUnflattenedPropertyWithTargetArray()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(A.MyValueId), new string[] { nameof(B.Value), nameof(B.Value.Id) })] partial B Map(A source);",
-            "class A { public string MyValueId { get; set; } }",
-            "class B { public C Value { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            "[MapProperty(nameof(A.MyValueId), new string[] { nameof(B.Value), nameof(B.Value.Id) })] private partial B Map(A source);",
+            "public class A { public string MyValueId { get; set; } }",
+            "public class B { public C Value { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -595,10 +595,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualUnflattenedPropertyInterpolatedFullNameOfTarget()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapProperty(nameof(A.MyValueId), $"{nameof(B.Value)}.{nameof(B.Value.Id)}")] partial B Map(A source);""",
-            "class A { public string MyValueId { get; set; }  }",
-            "class B { public C Value { get; set; } }",
-            "class C { public string Id { get; set; } }"
+            """[MapProperty(nameof(A.MyValueId), $"{nameof(B.Value)}.{nameof(B.Value.Id)}")] private partial B Map(A source);""",
+            "public class A { public string MyValueId { get; set; }  }",
+            "public class B { public C Value { get; set; } }",
+            "public class C { public string Id { get; set; } }"
         );
 
         TestHelper
@@ -617,10 +617,10 @@ public class ObjectPropertyFlatteningTest
     public void ManualUnflattenedPropertyNullablePath()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(\"MyValueId\", \"Value.Id\"), MapProperty(\"MyValueId2\", \"Value.Id2\")] partial B Map(A source);",
-            "class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { public string Id { get; set; } public string Id2 { get; set; } }"
+            "[MapProperty(\"MyValueId\", \"Value.Id\"), MapProperty(\"MyValueId2\", \"Value.Id2\")] private partial B Map(A source);",
+            "public class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { public string Id { get; set; } public string Id2 { get; set; } }"
         );
 
         TestHelper
@@ -663,11 +663,11 @@ public class ObjectPropertyFlatteningTest
     public void ManualUnflattenedPropertyDeepNullablePath()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(\"MyValueId\", \"Value.Nested.Id\"), MapProperty(\"MyValueId2\", \"Value.Nested.Id2\")] partial B Map(A source);",
-            "class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { public D? Nested { get; set; } }",
-            "class D { public string Id { get; set; } public string Id2 { get; set; } }"
+            "[MapProperty(\"MyValueId\", \"Value.Nested.Id\"), MapProperty(\"MyValueId2\", \"Value.Nested.Id2\")] private partial B Map(A source);",
+            "public class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { public D? Nested { get; set; } }",
+            "public class D { public string Id { get; set; } public string Id2 { get; set; } }"
         );
 
         TestHelper
@@ -698,12 +698,12 @@ public class ObjectPropertyFlatteningTest
 
             [MapProperty("MyValueId", "Value.Nested.Id")]
             [MapProperty("MyValueId2", "Value.Nested.Id2")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
-            "class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { public D? Nested { get; set; } }",
-            "class D { public string Id { get; set; } public string Id2 { get; set; } }"
+            "public class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { public D? Nested { get; set; } }",
+            "public class D { public string Id { get; set; } public string Id2 { get; set; } }"
         );
 
         TestHelper
@@ -726,9 +726,9 @@ public class ObjectPropertyFlatteningTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(\"MyValueId\", \"Value.Id\")] private partial B Map(A source);",
-            "class A { public string MyValueId { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { public C(string arg) {} public string Id { get; set; } }"
+            "public class A { public string MyValueId { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { public C(string arg) {} public string Id { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -739,9 +739,9 @@ public class ObjectPropertyFlatteningTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(\"MyValueIdXXX\", \"Value.Id\")] private partial B Map(A source);",
-            "class A { public string MyValueId { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { public C(string arg) {} public string Id { get; set; } }"
+            "public class A { public string MyValueId { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { public C(string arg) {} public string Id { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -752,9 +752,9 @@ public class ObjectPropertyFlatteningTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty($\"MyValueId\", \"Value.Id\")] private partial B Map(A source);",
-            "class A { public string MyValueId { get; set; } }",
-            "class B { public C? Value { set; } }",
-            "class C { public C(string arg) {} public string Id { get; set; } }"
+            "public class A { public string MyValueId { get; set; } }",
+            "public class B { public C? Value { set; } }",
+            "public class C { public C(string arg) {} public string Id { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -765,9 +765,9 @@ public class ObjectPropertyFlatteningTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(\"MyValueId\", \"Value.IdXXX\")] private partial B Map(A source);",
-            "class A { public string MyValueId { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { public C(string arg) {} public string Id { get; set; } }"
+            "public class A { public string MyValueId { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { public C(string arg) {} public string Id { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -780,13 +780,13 @@ public class ObjectPropertyFlatteningTest
             "[MapProperty(\"Value1.Value1.Id1\", \"Value2.Value2.Id2\")]"
                 + "[MapProperty(\"Value1.Value1.Id10\", \"Value2.Value2.Id20\")]"
                 + "[MapProperty(new[] { \"Value1\", \"Id100\" }, new[] { \"Value2\", \"Id200\" })]"
-                + "partial B Map(A source);",
-            "class A { public C? Value1 { get; set; } }",
-            "class B { public E? Value2 { get; set; } }",
-            "class C { public D? Value1 { get; set; } public string Id100 { get; set; } }",
-            "class D { public string Id1 { get; set; } public string Id10 { get; set; } }",
-            "class E { public F? Value2 { get; set; } public string Id200 { get; set; } }",
-            "class F { public string Id2 { get; set; } public string Id20 { get; set; } }"
+                + "private partial B Map(A source);",
+            "public class A { public C? Value1 { get; set; } }",
+            "public class B { public E? Value2 { get; set; } }",
+            "public class C { public D? Value1 { get; set; } public string Id100 { get; set; } }",
+            "public class D { public string Id1 { get; set; } public string Id10 { get; set; } }",
+            "public class E { public F? Value2 { get; set; } public string Id200 { get; set; } }",
+            "public class F { public string Id2 { get; set; } public string Id20 { get; set; } }"
         );
 
         TestHelper
@@ -834,9 +834,9 @@ public class ObjectPropertyFlatteningTest
             [MapProperty("Value", "Value")]
             public partial B Map(A source);
             """,
-            "class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } public C Value { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { public string Id { get; set; } public string Id2 { get; set; } }"
+            "public class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } public C Value { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { public string Id { get; set; } public string Id2 { get; set; } }"
         );
 
         TestHelper
@@ -863,9 +863,9 @@ public class ObjectPropertyFlatteningTest
             [MapProperty("Value", "Value")]
             public partial B Map(A source);
             """,
-            "class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } public C? Value { get; set; } }",
-            "class B { public C? Value { get; set; } }",
-            "class C { public string Id { get; set; } public string Id2 { get; set; } }"
+            "public class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } public C? Value { get; set; } }",
+            "public class B { public C? Value { get; set; } }",
+            "public class C { public string Id { get; set; } public string Id2 { get; set; } }"
         );
 
         TestHelper
@@ -894,10 +894,10 @@ public class ObjectPropertyFlatteningTest
             [MapProperty("Value", "My.Value")]
             public partial B Map(A source);
             """,
-            "class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } public C My { get; set; }  public D Value { get; set; } }",
-            "class B { public C? My { get; set; } }",
-            "class C { public D? Value { get; set; } }",
-            "class D { public string Id { get; set; } public string Id2 { get; set; } }"
+            "public class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } public C My { get; set; }  public D Value { get; set; } }",
+            "public class B { public C? My { get; set; } }",
+            "public class C { public D? Value { get; set; } }",
+            "public class D { public string Id { get; set; } public string Id2 { get; set; } }"
         );
 
         TestHelper
@@ -920,8 +920,8 @@ public class ObjectPropertyFlatteningTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(\"IdA\", \"IdB\")] private partial B Map(A source);",
-            "class A { public int? IdA { get; set; } }",
-            "class B { public int IdB { get; set; } }"
+            "public class A { public int? IdA { get; set; } }",
+            "public class B { public int IdB { get; set; } }"
         );
 
         TestHelper
@@ -949,8 +949,8 @@ public class ObjectPropertyFlatteningTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(\"IdA\", \"IdB\", SuppressNullMismatchDiagnostic = false)] private partial B Map(A source);",
-            "class A { public int? IdA { get; set; } }",
-            "class B { public int IdB { get; set; } }"
+            "public class A { public int? IdA { get; set; } }",
+            "public class B { public int IdB { get; set; } }"
         );
 
         TestHelper
@@ -978,8 +978,8 @@ public class ObjectPropertyFlatteningTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(\"IdA\", \"IdB\", SuppressNullMismatchDiagnostic = true)] private partial B Map(A source);",
-            "class A { public int? IdA { get; set; } }",
-            "class B { public int IdB { get; set; } }"
+            "public class A { public int? IdA { get; set; } }",
+            "public class B { public int IdB { get; set; } }"
         );
 
         TestHelper

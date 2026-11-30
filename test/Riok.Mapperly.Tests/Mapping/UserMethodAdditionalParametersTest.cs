@@ -18,8 +18,8 @@ public class UserMethodAdditionalParametersTest
             [MapperIgnoreTarget(nameof(B.Extra))] public partial B Map(A src);
             public partial B Map(A src, string? extra);
             """,
-            "class A { public string? Value { get; set; } public string NonNullableValue { get; set; } }",
-            "class B { public string? Value { get; set; } public string NonNullableValue { get; set; } public string? Extra { get; set; } }"
+            "public class A { public string? Value { get; set; } public string NonNullableValue { get; set; } }",
+            "public class B { public string? Value { get; set; } public string NonNullableValue { get; set; } public string? Extra { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -29,9 +29,9 @@ public class UserMethodAdditionalParametersTest
     public Task NullableSourceWithAdditionalParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A? src, int value);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; set; } }"
+            "private partial B Map(A? src, int value);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -41,9 +41,9 @@ public class UserMethodAdditionalParametersTest
     public Task NullableSourceAndTargetWithAdditionalParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B? Map(A? src, int value);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; set; } }"
+            "private partial B? Map(A? src, int value);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -53,9 +53,9 @@ public class UserMethodAdditionalParametersTest
     public void NullableSourceUnusedAdditionalParameterShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A? src, int value2);",
-            "class A { public int Value { get; set; } }",
-            "class B { public int Value { get; init; } }"
+            "private partial B Map(A? src, int value2);",
+            "public class A { public int Value { get; set; } }",
+            "public class B { public int Value { get; init; } }"
         );
 
         TestHelper
@@ -73,9 +73,9 @@ public class UserMethodAdditionalParametersTest
     public Task AdditionalIntParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int value);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; set; } }"
+            "private partial B Map(A src, int value);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -85,9 +85,9 @@ public class UserMethodAdditionalParametersTest
     public Task AdditionalNullableIntParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int? value);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; set; } }"
+            "private partial B Map(A src, int? value);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -97,9 +97,9 @@ public class UserMethodAdditionalParametersTest
     public void AdditionalInitParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int value);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; init; } }"
+            "private partial B Map(A src, int value);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; init; } }"
         );
 
         TestHelper
@@ -121,9 +121,9 @@ public class UserMethodAdditionalParametersTest
     public void AdditionalInitNullableIntParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int? value);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; init; } }"
+            "private partial B Map(A src, int? value);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; init; } }"
         );
 
         TestHelper
@@ -150,9 +150,9 @@ public class UserMethodAdditionalParametersTest
     public Task TwoAdditionalParameters()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int value, int id);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; init; } public int Id { get; init; } }"
+            "private partial B Map(A src, int value, int id);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; init; } public int Id { get; init; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -162,9 +162,9 @@ public class UserMethodAdditionalParametersTest
     public void PreferParameterOverSourceMember()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int value);",
-            "class A { public int Value { get; set; } }",
-            "class B { public int Value { get; init; } }"
+            "private partial B Map(A src, int value);",
+            "public class A { public int Value { get; set; } }",
+            "public class B { public int Value { get; init; } }"
         );
 
         TestHelper
@@ -190,10 +190,10 @@ public class UserMethodAdditionalParametersTest
     public void ClassFlattening()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, C nested);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string NestedValue { get; init; } }",
-            "class C { public int Value { get; init; } }"
+            "private partial B Map(A src, C nested);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string NestedValue { get; init; } }",
+            "public class C { public int Value { get; init; } }"
         );
 
         TestHelper
@@ -215,10 +215,10 @@ public class UserMethodAdditionalParametersTest
     public void NullableClassFlattening()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, C? nested);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string NestedValue { get; init; } }",
-            "class C { public int Value { get; init; } }"
+            "private partial B Map(A src, C? nested);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string NestedValue { get; init; } }",
+            "public class C { public int Value { get; init; } }"
         );
 
         TestHelper
@@ -245,10 +245,10 @@ public class UserMethodAdditionalParametersTest
     public void NullableClassToNullableFlattening()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, C? nested);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public int? NestedValue { get; init; } }",
-            "class C { public int Value { get; init; } }"
+            "private partial B Map(A src, C? nested);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public int? NestedValue { get; init; } }",
+            "public class C { public int Value { get; init; } }"
         );
 
         TestHelper
@@ -270,10 +270,10 @@ public class UserMethodAdditionalParametersTest
     public Task WithReferenceHandling()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int value);",
+            "private partial B Map(A src, int value);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; init; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; init; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -283,10 +283,10 @@ public class UserMethodAdditionalParametersTest
     public Task WithReferenceHandlingParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int value, [ReferenceHandler] IReferenceHandler refHandler);",
+            "private partial B Map(A src, int value, [ReferenceHandler] IReferenceHandler refHandler);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; init; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; init; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -296,10 +296,10 @@ public class UserMethodAdditionalParametersTest
     public Task WithReferenceHandlingAsFirstParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map([ReferenceHandler] IReferenceHandler refHandler, A src, int value);",
+            "private partial B Map([ReferenceHandler] IReferenceHandler refHandler, A src, int value);",
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; init; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; init; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -312,13 +312,13 @@ public class UserMethodAdditionalParametersTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [UserMapping(Default = true)]
-            partial B Map(A src, int value);
-            partial E MapNested(D src);
+            private partial B Map(A src, int value);
+            private partial E MapNested(D src);
             """,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; init; } }",
-            "class D { public A? Value { get; set; }}",
-            "class E { public B? Value { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; init; } }",
+            "public class D { public A? Value { get; set; }}",
+            "public class E { public B? Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -330,13 +330,13 @@ public class UserMethodAdditionalParametersTest
         // D.Value => E.Value should not use the Map method
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int value);
-            partial E MapNested(D src);
+            private partial B Map(A src, int value);
+            private partial E MapNested(D src);
             """,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; init; } }",
-            "class D { public A? Value { get; set; }}",
-            "class E { public B? Value { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; init; } }",
+            "public class D { public A? Value { get; set; }}",
+            "public class E { public B? Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -346,9 +346,9 @@ public class UserMethodAdditionalParametersTest
     public void UnusedParameterShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int value2);",
-            "class A { public int Value { get; set; } }",
-            "class B { public int Value { get; init; } }"
+            "private partial B Map(A src, int value2);",
+            "public class A { public int Value { get; set; } }",
+            "public class B { public int Value { get; init; } }"
         );
 
         TestHelper
@@ -374,9 +374,9 @@ public class UserMethodAdditionalParametersTest
     public void UnusedSourceMemberSameNameAsParameterShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int value);",
-            "class A { public int value { get; set; } }",
-            "class B { public int value { get; init; } }"
+            "private partial B Map(A src, int value);",
+            "public class A { public int value { get; set; } }",
+            "public class B { public int value { get; init; } }"
         );
 
         TestHelper
@@ -403,8 +403,8 @@ public class UserMethodAdditionalParametersTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "partial void Map(A src, B target, int value);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public string Value { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);

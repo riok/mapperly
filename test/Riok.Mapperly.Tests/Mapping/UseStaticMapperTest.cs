@@ -11,18 +11,18 @@ public class UseStaticMapperTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -44,18 +44,18 @@ public class UseStaticMapperTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             [UseStaticMapper(typeof(OtherMapper))]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -77,19 +77,19 @@ public class UseStaticMapperTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            interface IOtherMapper { static BExternal ToBExternal(AExternal source) => new BExternal(); }
-            class OtherMapper : IOtherMapper;
+            public interface IOtherMapper { static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper : IOtherMapper;
 
             [Mapper]
             [UseStaticMapper(typeof(OtherMapper))]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -111,18 +111,18 @@ public class UseStaticMapperTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            static class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public static class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             [UseStaticMapper(typeof(OtherMapper))]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -145,12 +145,12 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using Riok.Mapperly.Abstractions.ReferenceHandling;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public static BExternal ToBExternal(AExternal source, [ReferenceHandler] IReferenceHandler refHandler) => new BExternal(); }
+            public class OtherMapper { public static BExternal ToBExternal(AExternal source, [ReferenceHandler] IReferenceHandler refHandler) => new BExternal(); }
 
             [Mapper(UseReferenceHandling = true)]
             [UseStaticMapper<OtherMapper>]
@@ -171,12 +171,12 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using Riok.Mapperly.Abstractions.ReferenceHandling;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper(UseReferenceHandling = true)]
             [UseStaticMapper<OtherMapper>]
@@ -197,18 +197,18 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using Riok.Mapperly.Abstractions.ReferenceHandling;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { public BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -231,18 +231,18 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using Riok.Mapperly.Abstractions.ReferenceHandling;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { private BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { private BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -265,10 +265,10 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using Riok.Mapperly.Abstractions.ReferenceHandling;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
             [Mapper]
             partial class OtherMapper { public partial BExternal ToBExternal(AExternal source); }
@@ -277,7 +277,7 @@ public class UseStaticMapperTest
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -300,10 +300,10 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using Riok.Mapperly.Abstractions.ReferenceHandling;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
             public class OtherMapper { public void NotAMappingMethod(AExternal source) {} }
 
@@ -311,7 +311,7 @@ public class UseStaticMapperTest
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -333,18 +333,18 @@ public class UseStaticMapperTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
 
                 private partial BExternal MapInternal(AExternal source);
             }
@@ -368,18 +368,18 @@ public class UseStaticMapperTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
 
                 private BExternal MapInternal(AExternal source) = new BExternal();
             }
@@ -544,20 +544,20 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using Riok.Mapperly.Abstractions.ReferenceHandling;
 
-            record A(int Value);
-            record B(int Value);
+            public record A(int Value);
+            public record B(int Value);
 
-            class OtherMapper { public static int AutoMap(int source) => source + 1; }
-            class ExternalMapper { public static int ExplicitMap(int source) => source + 2; }
+            public class OtherMapper { public static int AutoMap(int source) => source + 1; }
+            public class ExternalMapper { public static int ExplicitMap(int source) => source + 2; }
 
             [Mapper]
             [UseStaticMapper<OtherMapper>]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
 
                 [MapProperty("Value", "Value", Use = nameof(@ExternalMapper.ExplicitMap)]
-                partial B MapOther(A source);
+                private partial B MapOther(A source);
             }
             """
         );
@@ -589,11 +589,11 @@ public class UseStaticMapperTest
 
             [assembly: UseStaticMapper(typeof(OtherMapper), NoExpressionInlining = true)]
 
-            class A { public AExternal Value { get; set; } }
-            class B { public string Value { get; set; } }
-            class AExternal { public string Name { get; set; } }
+            public class A { public AExternal Value { get; set; } }
+            public class B { public string Value { get; set; } }
+            public class AExternal { public string Name { get; set; } }
 
-            static class OtherMapper
+            public static class OtherMapper
             {
                 public static string ToName(AExternal s) => s.Name;
             }
@@ -633,17 +633,17 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             [assembly: UseStaticMapper<OtherMapper>]
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -666,17 +666,17 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             [assembly: UseStaticMapper(typeof(OtherMapper))]
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
-            class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
+            public class OtherMapper { public static BExternal ToBExternal(AExternal source) => new BExternal(); }
 
             [Mapper]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -700,16 +700,16 @@ public class UseStaticMapperTest
             [assembly: UseStaticMapper(typeof(OtherMapper))]
             [assembly: UseStaticMapper<AnotherMapper>]
 
-            record A(int Value1, long Value2);
-            record B(string Value1, string Value2);
+            public record A(int Value1, long Value2);
+            public record B(string Value1, string Value2);
 
-            class OtherMapper { public static string IntToString(int source) => source.ToString(); }
-            class AnotherMapper { public static string LongToString(long source) => source.ToString(); }
+            public class OtherMapper { public static string IntToString(int source) => source.ToString(); }
+            public class AnotherMapper { public static string LongToString(long source) => source.ToString(); }
 
             [Mapper]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -735,15 +735,15 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             [assembly: UseStaticMapper(typeof(Mapper))]
 
-            record A(AExternal Value);
-            record B(BExternal Value);
-            record AExternal();
-            record BExternal();
+            public record A(AExternal Value);
+            public record B(BExternal Value);
+            public record AExternal();
+            public record BExternal();
 
             [Mapper]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
 
                 public static BExternal ToBExternal(AExternal source) => new BExternal();
             }
@@ -895,10 +895,10 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using System.Linq;
 
-            class A { public C Status { get; set; } }
-            class B { public D Status { get; set; } }
-            enum C { Value1, Value2 }
-            enum D { Value1, Value2 }
+            public class A { public C Status { get; set; } }
+            public class B { public D Status { get; set; } }
+            public enum C { Value1, Value2 }
+            public enum D { Value1, Value2 }
 
             [Mapper(EnumMappingStrategy = EnumMappingStrategy.ByName)]
             public static partial class EnumMapper
@@ -947,10 +947,10 @@ public class UseStaticMapperTest
 
             {{assemblyAttribute}}
 
-            class A { public C Value { get; set; } }
-            class B { public D Value { get; set; } }
-            enum C { Value1 = 1, Value2 = 2 }
-            enum D { Value1 = 10, Value2 = 20 }
+            public class A { public C Value { get; set; } }
+            public class B { public D Value { get; set; } }
+            public enum C { Value1 = 1, Value2 = 2 }
+            public enum D { Value1 = 10, Value2 = 20 }
 
             [Mapper]
             public static partial class EnumMapper
@@ -997,10 +997,10 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using System.Linq;
 
-            class A { public C Status { get; set; } }
-            class B { public D Status { get; set; } }
-            enum C { Value1, Value2 }
-            enum D { Value1, Value2 }
+            public class A { public C Status { get; set; } }
+            public class B { public D Status { get; set; } }
+            public enum C { Value1, Value2 }
+            public enum D { Value1, Value2 }
 
             [Mapper]
             public static partial class EnumMapper
@@ -1050,12 +1050,12 @@ public class UseStaticMapperTest
             using Riok.Mapperly.Abstractions;
             using System.Linq;
 
-            class A { public AExternal Value { get; set; } }
-            class B { public string Value { get; set; } }
-            class AExternal { public string Name { get; set; } }
+            public class A { public AExternal Value { get; set; } }
+            public class B { public string Value { get; set; } }
+            public class AExternal { public string Name { get; set; } }
 
             [Mapper(NoExpressionInlining = true)]
-            public static class OtherMapper
+            public static partial class OtherMapper
             {
                 [MapperNoExpressionInlining]
                 public static string ToName(AExternal s) => s.Name;
@@ -1095,9 +1095,9 @@ public class UseStaticMapperTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record Source(SourceItem? Item);
-            record struct SourceItem(int FirstInt, int SecondInt, long LongValue);
-            record Target(int FirstInt, int SecondInt, long LongValue);
+            public record Source(SourceItem? Item);
+            public record struct SourceItem(int FirstInt, int SecondInt, long LongValue);
+            public record Target(int FirstInt, int SecondInt, long LongValue);
 
             [Mapper(ThrowOnPropertyMappingNullMismatch = true, ThrowOnMappingNullMismatch = true)]
             [UseStaticMapper(typeof(WhenNull))]
@@ -1109,7 +1109,7 @@ public class UseStaticMapperTest
                 public partial Target Map(Source source);
             }
 
-            static class WhenNull
+            public static class WhenNull
             {
                 public static T Convert<T>(T? value) where T : struct => value ?? default;
             }
@@ -1139,9 +1139,9 @@ public class UseStaticMapperTest
             using System.Linq;
             using Riok.Mapperly.Abstractions;
 
-            record A(C? Item);
-            record C(int Value);
-            record B(int ItemValue);
+            public record A(C? Item);
+            public record C(int Value);
+            public record B(int ItemValue);
 
             [Mapper(QueryableProjectionNullHandling = QueryableProjectionNullHandling.NullSafe)]
             [UseStaticMapper(typeof(WhenNull))]
@@ -1150,7 +1150,7 @@ public class UseStaticMapperTest
                 public partial IQueryable<B> Map(IQueryable<A> source);
             }
 
-            static class WhenNull
+            public static class WhenNull
             {
                 public static int Convert(int? value) => value ?? -1;
             }
@@ -1178,9 +1178,9 @@ public class UseStaticMapperTest
             """
             using Riok.Mapperly.Abstractions;
 
-            record SourceItem(int? SourceNumber, int SourceId);
-            record Source(SourceItem? Item);
-            class Target
+            public record SourceItem(int? SourceNumber, int SourceId);
+            public record Source(SourceItem? Item);
+            public class Target
             {
                 public int TargetNumber { get; set; }
                 public int TargetId { get; set; }
@@ -1195,7 +1195,7 @@ public class UseStaticMapperTest
                 public partial Target Map(Source source);
             }
 
-            class WhenNull
+            public class WhenNull
             {
                 public static int Convert(int? value) => value ?? 0;
             }

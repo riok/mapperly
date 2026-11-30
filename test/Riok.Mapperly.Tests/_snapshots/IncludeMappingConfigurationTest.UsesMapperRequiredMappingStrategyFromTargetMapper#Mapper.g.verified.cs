@@ -4,7 +4,7 @@
 public partial class Mapper
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    partial global::B MapOther(global::A source)
+    private partial global::B MapOther(global::A source)
     {
         var target = new global::B();
         target.Value = source.Value;

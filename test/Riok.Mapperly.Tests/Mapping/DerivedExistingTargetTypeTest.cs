@@ -13,12 +13,12 @@ public class DerivedExistingTargetTypeTest
             [MapDerivedType<ASubType2, BSubType2>]
             public partial void Map(A src, B trg);
             """,
-            "abstract class A { public string BaseValue { get; set; } }",
-            "abstract class B { public string BaseValue { get; set; } }",
-            "class ASubType1 : A { public string Value1 { get; set; } }",
-            "class ASubType2 : A { public string Value1 { get; set; } }",
-            "class BSubType1 : B { public string Value1 { get; set; } }",
-            "class BSubType2 : B { public string Value1 { get; set; } }"
+            "public abstract class A { public string BaseValue { get; set; } }",
+            "public abstract class B { public string BaseValue { get; set; } }",
+            "public class ASubType1 : A { public string Value1 { get; set; } }",
+            "public class ASubType2 : A { public string Value1 { get; set; } }",
+            "public class BSubType1 : B { public string Value1 { get; set; } }",
+            "public class BSubType2 : B { public string Value1 { get; set; } }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -32,12 +32,12 @@ public class DerivedExistingTargetTypeTest
             [MapDerivedType(typeof(ASubType2), typeof(BSubType2))]
             public partial void Map(A src, B trg);
             """,
-            "abstract class A { public string BaseValue { get; set; } }",
-            "abstract class B { public string BaseValue { get; set; } }",
-            "class ASubType1 : A { public string Value1 { get; set; } }",
-            "class ASubType2 : A { public string Value2 { get; set; } }",
-            "class BSubType1 : B { public string Value1 { get; set; } }",
-            "class BSubType2 : B { public string Value2 { get; set; } }"
+            "public abstract class A { public string BaseValue { get; set; } }",
+            "public abstract class B { public string BaseValue { get; set; } }",
+            "public class ASubType1 : A { public string Value1 { get; set; } }",
+            "public class ASubType2 : A { public string Value2 { get; set; } }",
+            "public class BSubType1 : B { public string Value1 { get; set; } }",
+            "public class BSubType2 : B { public string Value2 { get; set; } }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -51,12 +51,12 @@ public class DerivedExistingTargetTypeTest
             [MapDerivedType<AImpl2, BImpl2>]
             public partial void Map(A src, B trg);
             """,
-            "interface A { string BaseValue { get; set; } }",
-            "interface B { string BaseValue { get; set; }}",
-            "class AImpl1 : A { public string BaseValue { get; set; } public string Value1 { get; set; } }",
-            "class AImpl2 : A { public string BaseValue { get; set; } public string Value2 { get; set; } }",
-            "class BImpl1 : B { public string BaseValue { get; set; } public string Value1 { get; set; } }",
-            "class BImpl2 : B { public string BaseValue { get; set; } public string Value2 { get; set; } }"
+            "public interface A { string BaseValue { get; set; } }",
+            "public interface B { string BaseValue { get; set; }}",
+            "public class AImpl1 : A { public string BaseValue { get; set; } public string Value1 { get; set; } }",
+            "public class AImpl2 : A { public string BaseValue { get; set; } public string Value2 { get; set; } }",
+            "public class BImpl1 : B { public string BaseValue { get; set; } public string Value1 { get; set; } }",
+            "public class BImpl2 : B { public string BaseValue { get; set; } public string Value2 { get; set; } }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -70,12 +70,12 @@ public class DerivedExistingTargetTypeTest
             [MapDerivedType<AImpl2, BImpl2>]
             public partial void Map(A? src, B trg);
             """,
-            "interface A { string BaseValue { get; set; } }",
-            "interface B { string BaseValue { get; set; }}",
-            "class AImpl1 : A { public string BaseValue { get; set; } public string Value1 { get; set; } }",
-            "class AImpl2 : A { public string BaseValue { get; set; } public string Value2 { get; set; } }",
-            "class BImpl1 : B { public string BaseValue { get; set; } public string Value1 { get; set; } }",
-            "class BImpl2 : B { public string BaseValue { get; set; } public string Value2 { get; set; } }"
+            "public interface A { string BaseValue { get; set; } }",
+            "public interface B { string BaseValue { get; set; }}",
+            "public class AImpl1 : A { public string BaseValue { get; set; } public string Value1 { get; set; } }",
+            "public class AImpl2 : A { public string BaseValue { get; set; } public string Value2 { get; set; } }",
+            "public class BImpl1 : B { public string BaseValue { get; set; } public string Value1 { get; set; } }",
+            "public class BImpl2 : B { public string BaseValue { get; set; } public string Value2 { get; set; } }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -89,12 +89,12 @@ public class DerivedExistingTargetTypeTest
             [MapDerivedType<AImpl2, BImpl2>]
             public partial void Map(A? src, B? trg);
             """,
-            "interface A { string BaseValue { get; set; } }",
-            "interface B { string BaseValue { get; set; }}",
-            "class AImpl1 : A { public string BaseValue { get; set; } public string Value1 { get; set; } }",
-            "class AImpl2 : A { public string BaseValue { get; set; } public string Value2 { get; set; } }",
-            "class BImpl1 : B { public string BaseValue { get; set; } public string Value1 { get; set; } }",
-            "class BImpl2 : B { public string BaseValue { get; set; } public string Value2 { get; set; } }"
+            "public interface A { string BaseValue { get; set; } }",
+            "public interface B { string BaseValue { get; set; }}",
+            "public class AImpl1 : A { public string BaseValue { get; set; } public string Value1 { get; set; } }",
+            "public class AImpl2 : A { public string BaseValue { get; set; } public string Value2 { get; set; } }",
+            "public class BImpl1 : B { public string BaseValue { get; set; } public string Value1 { get; set; } }",
+            "public class BImpl2 : B { public string BaseValue { get; set; } public string Value2 { get; set; } }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -107,10 +107,10 @@ public class DerivedExistingTargetTypeTest
             [MapDerivedType<AImpl1, BImpl1>]
             public partial void Map(A src, B trg);
             """,
-            "interface A {}",
-            "interface B {}",
-            "class AImpl1 : A { }",
-            "class BImpl1 { }"
+            "public interface A {}",
+            "public interface B {}",
+            "public class AImpl1 : A { }",
+            "public class BImpl1 { }"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -132,12 +132,12 @@ public class DerivedExistingTargetTypeTest
             [MapProperty(nameof(A.BaseValueA), nameof(B.BaseValueB)]
             public partial void Map(A src, B trg);
             """,
-            "abstract class A { public string BaseValueA { get; set; } }",
-            "abstract class B { public string BaseValueB { get; set; } }",
-            "class ASubType1 : A { public string Value1 { get; set; } }",
-            "class ASubType2 : A { public string Value2 { get; set; } }",
-            "class BSubType1 : B { public string Value1 { get; set; } }",
-            "class BSubType2 : B { public string Value2 { get; set; } }"
+            "public abstract class A { public string BaseValueA { get; set; } }",
+            "public abstract class B { public string BaseValueB { get; set; } }",
+            "public class ASubType1 : A { public string Value1 { get; set; } }",
+            "public class ASubType2 : A { public string Value2 { get; set; } }",
+            "public class BSubType1 : B { public string Value1 { get; set; } }",
+            "public class BSubType2 : B { public string Value2 { get; set; } }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -150,10 +150,10 @@ public class DerivedExistingTargetTypeTest
             [MapDerivedType<AImpl1, BImpl1>]
             public partial void Map(A src, B trg);
             """,
-            "interface A {}",
-            "interface B {}",
-            "class AImpl1 { }",
-            "class BImpl1 : B { }"
+            "public interface A {}",
+            "public interface B {}",
+            "public class AImpl1 { }",
+            "public class BImpl1 : B { }"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -174,11 +174,11 @@ public class DerivedExistingTargetTypeTest
             [MapDerivedType<AImpl1, BImpl2>]
             public partial void Map(A src, B trg);
             """,
-            "interface A {}",
-            "interface B {}",
-            "class AImpl1 : A { }",
-            "class BImpl1 : B { }",
-            "class BImpl2 : B { }"
+            "public interface A {}",
+            "public interface B {}",
+            "public class AImpl1 : A { }",
+            "public class BImpl1 : B { }",
+            "public class BImpl2 : B { }"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)

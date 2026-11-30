@@ -11,8 +11,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -42,7 +42,7 @@ public class ObjectPropertyTest
             "A",
             "A",
             TestSourceBuilderOptions.WithDeepCloning,
-            "class A { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -77,8 +77,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string Value { get; set; } }",
-            "class B { public int Value { get; set; } }"
+            "public class A { public string Value { get; set; } }",
+            "public class B { public int Value { get; set; } }"
         );
 
         TestHelper
@@ -99,8 +99,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public string StringValue2 { set; } }",
-            "class B { public string StringValue { get; set; } public string StringValue2 { get; set; } }"
+            "public class A { public string StringValue { get; set; } public string StringValue2 { set; } }",
+            "public class B { public string StringValue { get; set; } public string StringValue2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -112,8 +112,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public string StringValue2 { get; set; } }",
-            "class B { public string StringValue { get; set; } public string StringValue2 { get; } }"
+            "public class A { public string StringValue { get; set; } public string StringValue2 { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string StringValue2 { get; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -124,10 +124,10 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<B> ProjectToB(System.Linq.IQueryable<A> q);
-            partial B MapToB(A source);
+            private partial System.Linq.IQueryable<B> ProjectToB(System.Linq.IQueryable<A> q);
+            private partial B MapToB(A source);
             """,
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
             """class B { public string FirstName { get; set; } public string LastName { get; set; } public string FullName => FirstName + " " + LastName; }"""
         );
 
@@ -140,8 +140,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public int this[int index] { get => -1; set { } } }",
-            "class B { public int this[int index] { get => -1; set { } } }"
+            "public class A { public int this[int index] { get => -1; set { } } }",
+            "public class B { public int this[int index] { get => -1; set { } } }"
         );
 
         TestHelper
@@ -163,8 +163,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public string StringValueA { get; set; } }",
-            "class B { public string StringValue { get; set; } public string StringValueB { get; set; } }"
+            "public class A { public string StringValue { get; set; } public string StringValueA { get; set; } }",
+            "public class B { public string StringValue { get; set; } public string StringValueB { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -174,9 +174,9 @@ public class ObjectPropertyTest
     public void WithManualMappedProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(A.StringValue), nameof(B.StringValue2)] partial B Map(A source);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue2 { get; set; } }"
+            "[MapProperty(nameof(A.StringValue), nameof(B.StringValue2)] private partial B Map(A source);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue2 { get; set; } }"
         );
 
         TestHelper
@@ -198,14 +198,14 @@ public class ObjectPropertyTest
             """
             [MapProperty(nameof(A.StringValue1), nameof(B.StringValue)]
             [MapProperty(nameof(A.StringValue2), nameof(B.StringValue)]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.Default with
             {
                 AllowNullPropertyAssignment = false,
             },
-            "class A { public string? StringValue1 { get; set; } public string? StringValue2 { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string? StringValue1 { get; set; } public string? StringValue2 { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -240,10 +240,10 @@ public class ObjectPropertyTest
     public void WithPropertyNameMappingStrategyCaseInsensitive()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.CaseInsensitive },
-            "class A { public string StringValue { get; set; } public int Value { get; set; } }",
-            "class B { public string stringvalue { get; set; } public required int value { get; init; } }"
+            "public class A { public string StringValue { get; set; } public int Value { get; set; } }",
+            "public class B { public string stringvalue { get; set; } public required int value { get; init; } }"
         );
 
         TestHelper
@@ -265,10 +265,10 @@ public class ObjectPropertyTest
     public void WithPropertyNameMappingStrategySnakeCaseOnTarget()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
-            "class B { public string first_name { get; set; } public string last_name { get; set; } }"
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class B { public string first_name { get; set; } public string last_name { get; set; } }"
         );
 
         TestHelper
@@ -288,10 +288,10 @@ public class ObjectPropertyTest
     public void WithPropertyNameMappingStrategySnakeCaseOnSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial A Map(B source);",
+            "private partial A Map(B source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
-            "class B { public string first_name { get; set; } public string last_name { get; set; } }"
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class B { public string first_name { get; set; } public string last_name { get; set; } }"
         );
 
         TestHelper
@@ -313,8 +313,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.CaseSensitive },
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public string stringvalue { get; set; } public int IntValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public string stringvalue { get; set; } public int IntValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -325,8 +325,8 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(nameof(A.StringValue), nameof(B.StringValue9)] private partial B Map(A source);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue2 { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -337,8 +337,8 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(\"StringValue9\", nameof(B.StringValue2)] private partial B Map(A source);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue2 { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -361,10 +361,10 @@ public class ObjectPropertyTest
 
             private partial D MapToD(C source);
             """,
-            "class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public D NestedValue { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public D NestedValue { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -391,10 +391,10 @@ public class ObjectPropertyTest
             [return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull("source")]
             private D? UserImplementedMap(C? source) => source == null ? null : new D();
             """,
-            "class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public D NestedValue { get; set; } }",
-            "class C;",
-            "class D;"
+            "public class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public D NestedValue { get; set; } }",
+            "public class C;",
+            "public class D;"
         );
 
         TestHelper
@@ -421,10 +421,10 @@ public class ObjectPropertyTest
             [return: System.Diagnostics.CodeAnalysis.NotNull]
             private D? UserImplementedMap(C? source) => new D();
             """,
-            "class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
-            "class B { public string StringValue { get; set; } public D NestedValue { get; set; } }",
-            "class C;",
-            "class D;"
+            "public class A { public string StringValue { get; set; } public C NestedValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } public D NestedValue { get; set; } }",
+            "public class C;",
+            "public class D;"
         );
 
         TestHelper
@@ -446,8 +446,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public Version Value { get; set; } }",
-            "class B { public DateTime Value { get; set; } }"
+            "public class A { public Version Value { get; set; } }",
+            "public class B { public DateTime Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -459,8 +459,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string? StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string? StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -478,8 +478,8 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(nameof(A.StringValue), \"not_found\")] B Map(A source);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue2 { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -490,8 +490,8 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapProperty(\"not_found\", nameof(B.StringValue2))] private partial B Map(A source);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue2 { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -503,9 +503,9 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { private int MyValue { get; set; } public C My { get; set; } }",
-            "class B { public int MyValue { get; set; } }",
-            "class C { public int Value { get; set; } }"
+            "public class A { private int MyValue { get; set; } public C My { get; set; } }",
+            "public class B { public int MyValue { get; set; } }",
+            "public class C { public int Value { get; set; } }"
         );
 
         TestHelper
@@ -526,8 +526,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { private get; set; } public int IntValue { get; private set; } }",
-            "class B { public string StringValue { get; set; } public int IntValue { private get; set; } }"
+            "public class A { public string StringValue { private get; set; } public int IntValue { get; private set; } }",
+            "public class B { public string StringValue { get; set; } public int IntValue { private get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -539,10 +539,10 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C NestedValue { private get; set; } public int IntValue { get; private set; } }",
-            "class B { public D NestedValue { get; set; } public int IntValue { private get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public C NestedValue { private get; set; } public int IntValue { get; private set; } }",
+            "public class B { public D NestedValue { get; set; } public int IntValue { private get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -554,8 +554,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string Name { get; } }",
-            "class B { public string Name { set; } public string FullName { get; } }"
+            "public class A { public string Name { get; } }",
+            "public class B { public string Name { set; } public string FullName { get; } }"
         );
 
         TestHelper
@@ -576,8 +576,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public int Value { get; set; } }",
-            "class B { public int value { get; set; } public int Value { get; set; } }"
+            "public class A { public int Value { get; set; } }",
+            "public class B { public int value { get; set; } public int Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -592,8 +592,8 @@ public class ObjectPropertyTest
             [MapProperty("value", "Value")]
             public partial B Map(A source);
             """,
-            "class A { public int value { get; set; } public int Value { get; set; } }",
-            "class B { public int value { get; set; } public int Value { get; set; } }"
+            "public class A { public int value { get; set; } public int Value { get; set; } }",
+            "public class B { public int value { get; set; } public int Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -605,8 +605,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string Name { get; } public static string Value { get; } }",
-            "class B { public string Name { set; } public static string Value { set; } }"
+            "public class A { public string Name { get; } public static string Value { get; } }",
+            "public class B { public string Name { set; } public static string Value { set; } }"
         );
 
         TestHelper
@@ -627,8 +627,8 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } }",
-            "class B { static B() {} private B() {} public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { static B() {} private B() {} public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -644,11 +644,11 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("StringValue", "NestedValue.StringValue")]
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public C NestedValue { get; set; } }",
-            "struct C { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public C NestedValue { get; set; } }",
+            "public struct C { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -689,11 +689,11 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("StringValue", "NestedValue.StringValue")]
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
-            "class A { public string StringValue { get; set; } }",
-            "struct B { public C NestedValue { get; set; } }",
-            "class C { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public struct B { public C NestedValue { get; set; } }",
+            "public class C { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -714,12 +714,12 @@ public class ObjectPropertyTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("IntValue", "StringValue", StringFormat = "D", Use = nameof(IntToString))]
-            partial B Map(A src);
+            private partial B Map(A src);
 
             string IntToString(int x) => x.ToString();
             """,
-            "class A { public int IntValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public int IntValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -733,10 +733,10 @@ public class ObjectPropertyTest
     public void WithPropertyNameMappingStrategyUpperSnakeCaseOnTarget()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
-            "class B { public string FIRST_NAME { get; set; } public string LAST_NAME { get; set; } }"
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class B { public string FIRST_NAME { get; set; } public string LAST_NAME { get; set; } }"
         );
 
         TestHelper
@@ -756,10 +756,10 @@ public class ObjectPropertyTest
     public void WithPropertyNameMappingStrategyUpperSnakeCaseOnSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial A Map(B source);",
+            "private partial A Map(B source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
-            "class B { public string FIRST_NAME { get; set; } public string LAST_NAME { get; set; } }"
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class B { public string FIRST_NAME { get; set; } public string LAST_NAME { get; set; } }"
         );
 
         TestHelper
@@ -779,10 +779,10 @@ public class ObjectPropertyTest
     public void SnakeCaseShouldPreferExactMatchOverPascalCase()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public string my_value_id { get; set; } public string MyValueId { get; set; } }",
-            "class B { public string my_value_id { get; set; } public string MyValueId { get; set; } }"
+            "public class A { public string my_value_id { get; set; } public string MyValueId { get; set; } }",
+            "public class B { public string my_value_id { get; set; } public string MyValueId { get; set; } }"
         );
 
         TestHelper
@@ -802,10 +802,10 @@ public class ObjectPropertyTest
     public void UpperSnakeCaseShouldPreferExactMatchOverPascalCase()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public string MY_VALUE_ID { get; set; } public string MyValueId { get; set; } }",
-            "class B { public string MY_VALUE_ID { get; set; } public string MyValueId { get; set; } }"
+            "public class A { public string MY_VALUE_ID { get; set; } public string MyValueId { get; set; } }",
+            "public class B { public string MY_VALUE_ID { get; set; } public string MyValueId { get; set; } }"
         );
 
         TestHelper
@@ -825,10 +825,10 @@ public class ObjectPropertyTest
     public void SnakeCaseShouldMapToPascalCaseWhenNoExactMatch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
-            "class B { public string first_name { get; set; } public string last_name { get; set; } }"
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class B { public string first_name { get; set; } public string last_name { get; set; } }"
         );
 
         TestHelper
@@ -848,10 +848,10 @@ public class ObjectPropertyTest
     public void UpperSnakeCaseShouldMapToPascalCaseWhenNoExactMatch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
-            "class B { public string FIRST_NAME { get; set; } public string LAST_NAME { get; set; } }"
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class B { public string FIRST_NAME { get; set; } public string LAST_NAME { get; set; } }"
         );
 
         TestHelper
@@ -872,12 +872,12 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public C my_object { get; set; } }",
-            "class B { public string my_object_child_value { get; set; } }",
-            "class C { public string child_value { get; set; } }"
+            "public class A { public C my_object { get; set; } }",
+            "public class B { public string my_object_child_value { get; set; } }",
+            "public class C { public string child_value { get; set; } }"
         );
 
         TestHelper
@@ -897,12 +897,12 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public C MY_OBJECT { get; set; } }",
-            "class B { public string MY_OBJECT_CHILD_VALUE { get; set; } }",
-            "class C { public string CHILD_VALUE { get; set; } }"
+            "public class A { public C MY_OBJECT { get; set; } }",
+            "public class B { public string MY_OBJECT_CHILD_VALUE { get; set; } }",
+            "public class C { public string CHILD_VALUE { get; set; } }"
         );
 
         TestHelper
@@ -921,10 +921,10 @@ public class ObjectPropertyTest
     public void SnakeCaseShouldMapExactSnakeCaseToSnakeCase()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public string my_property_name { get; set; } public int user_id { get; set; } }",
-            "class B { public string my_property_name { get; set; } public int user_id { get; set; } }"
+            "public class A { public string my_property_name { get; set; } public int user_id { get; set; } }",
+            "public class B { public string my_property_name { get; set; } public int user_id { get; set; } }"
         );
 
         TestHelper
@@ -944,10 +944,10 @@ public class ObjectPropertyTest
     public void UpperSnakeCaseShouldMapExactUpperSnakeCaseToUpperSnakeCase()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public string MY_PROPERTY_NAME { get; set; } public int USER_ID { get; set; } }",
-            "class B { public string MY_PROPERTY_NAME { get; set; } public int USER_ID { get; set; } }"
+            "public class A { public string MY_PROPERTY_NAME { get; set; } public int USER_ID { get; set; } }",
+            "public class B { public string MY_PROPERTY_NAME { get; set; } public int USER_ID { get; set; } }"
         );
 
         TestHelper
@@ -967,10 +967,10 @@ public class ObjectPropertyTest
     public void SnakeCaseShouldMapPascalCaseToPascalCaseWhenNoSnakeCaseMatch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public string MyProperty { get; set; } public int UserId { get; set; } }",
-            "class B { public string MyProperty { get; set; } public int UserId { get; set; } }"
+            "public class A { public string MyProperty { get; set; } public int UserId { get; set; } }",
+            "public class B { public string MyProperty { get; set; } public int UserId { get; set; } }"
         );
 
         TestHelper
@@ -990,10 +990,10 @@ public class ObjectPropertyTest
     public void UpperSnakeCaseShouldMapPascalCaseToPascalCaseWhenNoUpperSnakeCaseMatch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public string MyProperty { get; set; } public int UserId { get; set; } }",
-            "class B { public string MyProperty { get; set; } public int UserId { get; set; } }"
+            "public class A { public string MyProperty { get; set; } public int UserId { get; set; } }",
+            "public class B { public string MyProperty { get; set; } public int UserId { get; set; } }"
         );
 
         TestHelper
@@ -1013,10 +1013,10 @@ public class ObjectPropertyTest
     public void SnakeCaseShouldPreferExactMatchEvenWithPascalCaseAvailable()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public string my_value { get; set; } }",
-            "class B { public string my_value { get; set; } public string MyValue { get; set; } }"
+            "public class A { public string my_value { get; set; } }",
+            "public class B { public string my_value { get; set; } public string MyValue { get; set; } }"
         );
 
         TestHelper
@@ -1036,10 +1036,10 @@ public class ObjectPropertyTest
     public void UpperSnakeCaseShouldPreferExactMatchEvenWithPascalCaseAvailable()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public string MY_VALUE { get; set; } }",
-            "class B { public string MY_VALUE { get; set; } public string MyValue { get; set; } }"
+            "public class A { public string MY_VALUE { get; set; } }",
+            "public class B { public string MY_VALUE { get; set; } public string MyValue { get; set; } }"
         );
 
         TestHelper
@@ -1060,12 +1060,12 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public C my_user_profile { get; set; } }",
-            "class B { public string my_user_profile_user_name { get; set; } public int my_user_profile_user_age { get; set; } }",
-            "class C { public string user_name { get; set; } public int user_age { get; set; } }"
+            "public class A { public C my_user_profile { get; set; } }",
+            "public class B { public string my_user_profile_user_name { get; set; } public int my_user_profile_user_age { get; set; } }",
+            "public class C { public string user_name { get; set; } public int user_age { get; set; } }"
         );
 
         TestHelper
@@ -1086,12 +1086,12 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public C MY_USER_PROFILE { get; set; } }",
-            "class B { public string MY_USER_PROFILE_USER_NAME { get; set; } public int MY_USER_PROFILE_USER_AGE { get; set; } }",
-            "class C { public string USER_NAME { get; set; } public int USER_AGE { get; set; } }"
+            "public class A { public C MY_USER_PROFILE { get; set; } }",
+            "public class B { public string MY_USER_PROFILE_USER_NAME { get; set; } public int MY_USER_PROFILE_USER_AGE { get; set; } }",
+            "public class C { public string USER_NAME { get; set; } public int USER_AGE { get; set; } }"
         );
 
         TestHelper
@@ -1112,11 +1112,11 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A source, int userAge);
+            private partial B Map(A source, int userAge);
             """,
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
-            "class A { public string UserName { get; set; } }",
-            "class B { public string user_name { get; set; } public int user_age { get; set; } }"
+            "public class A { public string UserName { get; set; } }",
+            "public class B { public string user_name { get; set; } public int user_age { get; set; } }"
         );
 
         TestHelper
@@ -1137,11 +1137,11 @@ public class ObjectPropertyTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A source, int userAge);
+            private partial B Map(A source, int userAge);
             """,
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
-            "class A { public string UserName { get; set; } }",
-            "class B { public string USER_NAME { get; set; } public int USER_AGE { get; set; } }"
+            "public class A { public string UserName { get; set; } }",
+            "public class B { public string USER_NAME { get; set; } public int USER_AGE { get; set; } }"
         );
 
         TestHelper

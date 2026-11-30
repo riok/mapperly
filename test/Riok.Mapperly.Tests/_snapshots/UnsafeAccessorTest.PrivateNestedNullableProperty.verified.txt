@@ -5,11 +5,11 @@
 {
     [MapProperty("nested.value", "value")]
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial B Map(A source);
-^^^^^^^^^^^^^^^^^^^^^^^^
+private partial B Map(A source);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (11,4)-(12,24),
+ : (11,4)-(12,32),
       Message: Mapping the nullable source property nested.value of A to the target property value of B which is not nullable,
       Severity: Info,
       WarningLevel: 1,

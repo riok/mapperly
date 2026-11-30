@@ -3,11 +3,11 @@
     {
       Location: /*
 {
-    [MapNestedProperties("Value")] partial B Map(A source);
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    [MapNestedProperties("Value")] private partial B Map(A source);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (11,4)-(11,59),
+ : (11,4)-(11,67),
       Message: Specified nested member Value on source type A was not found,
       Severity: Error,
       Descriptor: {

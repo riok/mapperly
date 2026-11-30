@@ -4,7 +4,7 @@
 public partial class Mapper
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    partial global::B1 Map1(global::A1 source)
+    private partial global::B1 Map1(global::A1 source)
     {
         var target = new global::B1();
         BAccessor<global::IB>.SetValue(target, AAccessor<global::IB>.GetValue(source));
@@ -12,7 +12,7 @@ public partial class Mapper
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    partial global::B2 Map2(global::A2 source)
+    private partial global::B2 Map2(global::A2 source)
     {
         var target = new global::B2();
         BAccessor<global::IC>.SetValue(target, AAccessor<global::IC>.GetValue(source));

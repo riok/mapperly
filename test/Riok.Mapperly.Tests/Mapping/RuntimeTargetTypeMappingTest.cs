@@ -14,10 +14,10 @@ public class RuntimeTargetTypeMappingTest
             private partial int? MapStringToInt(string? source);
             private partial int? MapIntToInt(int source);
             """,
-            "class A { public string Value { get; set; } }",
-            "class B { public string Value { get; set; } }",
-            "class C { public string Value2 { get; set; } }",
-            "class D { public string Value2 { get; set; } }"
+            "public class A { public string Value { get; set; } }",
+            "public class B { public string Value { get; set; } }",
+            "public class C { public string Value2 { get; set; } }",
+            "public class D { public string Value2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -33,10 +33,10 @@ public class RuntimeTargetTypeMappingTest
             private partial IQueryable<B> ProjectToB(IQueryable<A> q);
             private partial IQueryable<D> ProjectToD(IQueryable<C> q);
             """,
-            "class A { public string Value { get; set; } }",
-            "class B { public string Value { get; set; } }",
-            "class C { public string Value2 { get; set; } }",
-            "class D { public string Value2 { get; set; } }"
+            "public class A { public string Value { get; set; } }",
+            "public class B { public string Value { get; set; } }",
+            "public class C { public string Value2 { get; set; } }",
+            "public class D { public string Value2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -53,10 +53,10 @@ public class RuntimeTargetTypeMappingTest
             private partial D? MapToD(C source);
             private partial int? MapToInt(string? source);
             """,
-            "class A {}",
-            "class B {}",
-            "class C {}",
-            "class D {}"
+            "public class A {}",
+            "public class B {}",
+            "public class C {}",
+            "public class D {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -82,14 +82,14 @@ public class RuntimeTargetTypeMappingTest
             private partial B MapToB(A source);
             private partial D MapToD(C source);
             """,
-            "class Base1Source {}",
-            "class Base2Source {}",
-            "class Base1Target {}",
-            "class Base2Target {}",
-            "class A : Base1Source {}",
-            "class B : Base1Target {}",
-            "class C : Base2Source {}",
-            "class D : Base2Target {}"
+            "public class Base1Source {}",
+            "public class Base2Source {}",
+            "public class Base1Target {}",
+            "public class Base2Target {}",
+            "public class A : Base1Source {}",
+            "public class B : Base1Target {}",
+            "public class C : Base2Source {}",
+            "public class D : Base2Target {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -117,11 +117,11 @@ public class RuntimeTargetTypeMappingTest
             private partial C MapB1ToC(Base1 source);
             private partial C MapB2ToC(Base2 source);
             """,
-            "class Base1 {}",
-            "class Base2 : Base1 {}",
-            "class A : Base2 {}",
-            "class B : Base1 {}",
-            "class C {}"
+            "public class Base1 {}",
+            "public class Base2 : Base1 {}",
+            "public class A : Base2 {}",
+            "public class B : Base1 {}",
+            "public class C {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -149,14 +149,14 @@ public class RuntimeTargetTypeMappingTest
 
             [MapDerivedType<A, B>]
             [MapDerivedType<C, D>]
-            partial BaseDto MapDerivedTypes(Base source);
+            private partial BaseDto MapDerivedTypes(Base source);
             """,
-            "class Base {}",
-            "class BaseDto {}",
-            "class A : Base {}",
-            "class B : BaseDto {}",
-            "class C : Base {}",
-            "class D : BaseDto {}"
+            "public class Base {}",
+            "public class BaseDto {}",
+            "public class A : Base {}",
+            "public class B : BaseDto {}",
+            "public class C : Base {}",
+            "public class D : BaseDto {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -181,14 +181,14 @@ public class RuntimeTargetTypeMappingTest
 
             [MapDerivedType(typeof(A), typeof(B))]
             [MapDerivedType(typeof(C), typeof(D))]
-            partial BaseDto MapDerivedTypes(Base source);
+            private partial BaseDto MapDerivedTypes(Base source);
             """,
-            "class Base {}",
-            "class BaseDto {}",
-            "class A : Base {}",
-            "class B : BaseDto {}",
-            "class C : Base {}",
-            "class D : BaseDto {}"
+            "public class Base {}",
+            "public class BaseDto {}",
+            "public class A : Base {}",
+            "public class B : BaseDto {}",
+            "public class C : Base {}",
+            "public class D : BaseDto {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -215,12 +215,12 @@ public class RuntimeTargetTypeMappingTest
             [MapDerivedType<C, D>]
             public partial object Map(object source, Type targetType);
             """,
-            "class Base {}",
-            "class BaseDto {}",
-            "class A : Base {}",
-            "class B : BaseDto {}",
-            "class C : Base {}",
-            "class D : BaseDto {}"
+            "public class Base {}",
+            "public class BaseDto {}",
+            "public class A : Base {}",
+            "public class B : BaseDto {}",
+            "public class C : Base {}",
+            "public class D : BaseDto {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -249,12 +249,12 @@ public class RuntimeTargetTypeMappingTest
 
             private partial D MapToD(B source) => new D();
             """,
-            "class Base {}",
-            "class BaseDto {}",
-            "class A : Base {}",
-            "class B : BaseDto {}",
-            "class C : Base {}",
-            "class D : BaseDto {}"
+            "public class Base {}",
+            "public class BaseDto {}",
+            "public class A : Base {}",
+            "public class B : BaseDto {}",
+            "public class C : Base {}",
+            "public class D : BaseDto {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -281,12 +281,12 @@ public class RuntimeTargetTypeMappingTest
 
             private partial T MapTo<T>(B source) where T : new() => new T();
             """,
-            "class Base {}",
-            "class BaseDto {}",
-            "class A : Base {}",
-            "class B : BaseDto {}",
-            "class C : Base {}",
-            "class D : BaseDto {}"
+            "public class Base {}",
+            "public class BaseDto {}",
+            "public class A : Base {}",
+            "public class B : BaseDto {}",
+            "public class C : Base {}",
+            "public class D : BaseDto {}"
         );
         TestHelper
             .GenerateMapper(source)
@@ -313,10 +313,10 @@ public class RuntimeTargetTypeMappingTest
             private partial D MapToD(C source);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public int IntValue { get; set; } }",
-            "class B { public int IntValue { get; set; } }",
-            "class C { public int IntValue { get; set; } }",
-            "class D { public int IntValue { get; set; } }"
+            "public class A { public int IntValue { get; set; } }",
+            "public class B { public int IntValue { get; set; } }",
+            "public class C { public int IntValue { get; set; } }",
+            "public class D { public int IntValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -333,10 +333,10 @@ public class RuntimeTargetTypeMappingTest
             private partial D MapToD(C source, [ReferenceHandler] IReferenceHandler refHandler);
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public int IntValue { get; set; } }",
-            "class B { public int IntValue { get; set; } }",
-            "class C { public int IntValue { get; set; } }",
-            "class D { public int IntValue { get; set; } }"
+            "public class A { public int IntValue { get; set; } }",
+            "public class B { public int IntValue { get; set; } }",
+            "public class C { public int IntValue { get; set; } }",
+            "public class D { public int IntValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);

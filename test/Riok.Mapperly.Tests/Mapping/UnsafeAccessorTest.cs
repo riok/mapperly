@@ -9,10 +9,10 @@ public class UnsafeAccessorTest
     public Task PrivateProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int _value { get; set; } }",
-            "class B { private int _value { get; set; } }"
+            "public class A { private int _value { get; set; } }",
+            "public class B { private int _value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -26,13 +26,13 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("nested.Value", "value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { public Code<int>? nested { get; set; } }",
-            "class B { public int value { get; set; } }",
+            "public class A { public Code<int>? nested { get; set; } }",
+            "public class B { public int value { get; set; } }",
             """
-            class Code<T>
+            public class Code<T>
             {
                 private T Value { get; set; } = default!;
                 public static bool operator ==(Code<T>? a, Code<T>? b) => Equals(a, b);
@@ -81,10 +81,10 @@ public class UnsafeAccessorTest
     public Task PrivatePropertyInGenericClass()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B<int> Map(A<int> source);",
+            "private partial B<int> Map(A<int> source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A<T> where T : struct { private T _value { get; set; } }",
-            "class B<T> where T : struct { private T _value { get; set; } }"
+            "public class A<T> where T : struct { private T _value { get; set; } }",
+            "public class B<T> where T : struct { private T _value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -94,10 +94,10 @@ public class UnsafeAccessorTest
     public Task PrivatePropertyInGenericClassMultiple()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B<int> Map(A<int> source);" + "partial B<float> Map(A<float> source);",
+            "private partial B<int> Map(A<int> source);" + "private partial B<float> Map(A<float> source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A<T> where T : struct { private T _value { get; set; } }",
-            "class B<T> where T : struct { private T _value { get; set; } }"
+            "public class A<T> where T : struct { private T _value { get; set; } }",
+            "public class B<T> where T : struct { private T _value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -107,12 +107,12 @@ public class UnsafeAccessorTest
     public Task PrivatePropertyInGenericClassMultipleTypeParametersWithConstraints()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B<int, C> Map(A<int> source);",
+            "private partial B<int, C> Map(A<int> source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A<T> where T : struct { private T _value { get; set; } private C _value { get; set; } }",
-            "class B<T, T2> where T : struct where T2 : notnull, IC { private T _value { get; set; } private T2 _value { get; set; } }",
-            "class C : IC { public void Foo() {} }",
-            "interface IC { void Foo(); }"
+            "public class A<T> where T : struct { private T _value { get; set; } private C _value { get; set; } }",
+            "public class B<T, T2> where T : struct where T2 : notnull, IC { private T _value { get; set; } private T2 _value { get; set; } }",
+            "public class C : IC { public void Foo() {} }",
+            "public interface IC { void Foo(); }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -123,19 +123,19 @@ public class UnsafeAccessorTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B1 Map1(A1 source);
-            partial B2 Map2(A2 source);
+            private partial B1 Map1(A1 source);
+            private partial B2 Map2(A2 source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "interface IA { }",
-            "interface IB : IA { }",
-            "interface IC : IA { }",
-            "class A<T> where T : IA { protected T _value { get; set; } }",
-            "class A1 : A<IB> { }",
-            "class A2 : A<IC> { }",
-            "class B<T> where T : IA { protected T _value { get; set; } }",
-            "class B1 : B<IB> { }",
-            "class B2 : B<IC> { }"
+            "public interface IA { }",
+            "public interface IB : IA { }",
+            "public interface IC : IA { }",
+            "public class A<T> where T : IA { protected T _value { get; set; } }",
+            "public class A1 : A<IB> { }",
+            "public class A2 : A<IC> { }",
+            "public class B<T> where T : IA { protected T _value { get; set; } }",
+            "public class B1 : B<IB> { }",
+            "public class B2 : B<IC> { }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -145,10 +145,10 @@ public class UnsafeAccessorTest
     public Task ProtectedProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { protected int value { get; set; } }",
-            "class B { protected int value { get; set; } }"
+            "public class A { protected int value { get; set; } }",
+            "public class B { protected int value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -160,12 +160,12 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("nested.value", "value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private C nested { get; set; } }",
-            "class B { private int value { get; set; } }",
-            "class C { private int value { get; set; } }"
+            "public class A { private C nested { get; set; } }",
+            "public class B { private int value { get; set; } }",
+            "public class C { private int value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -179,8 +179,8 @@ public class UnsafeAccessorTest
             partial void Map(A source, B dest);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int value { get; set; } }",
-            "class B { private int value { get; set; } }"
+            "public class A { private int value { get; set; } }",
+            "public class B { private int value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -192,8 +192,8 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "partial void Map(A source, B dest);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private List<int> value { get; } }",
-            "class B { private List<int> value { get;} }"
+            "public class A { private List<int> value { get; } }",
+            "public class B { private List<int> value { get;} }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -205,12 +205,12 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("nested.value", "value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private C? nested { get; set; } }",
-            "class B { private int value { get; set; } }",
-            "class C { private int? value { get; set; } }"
+            "public class A { private C? nested { get; set; } }",
+            "public class B { private int value { get; set; } }",
+            "public class C { private int? value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -222,12 +222,12 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("nested.value", "value")]
-            partial B<int> Map(A<int> source);
+            private partial B<int> Map(A<int> source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A<T> where T : struct { private C<T>? nested { get; set; } }",
-            "class B<T> where T : struct { private T? value { get; set; } }",
-            "class C<T> where T : struct { private T value { get; set; } }"
+            "public class A<T> where T : struct { private C<T>? nested { get; set; } }",
+            "public class B<T> where T : struct { private T? value { get; set; } }",
+            "public class C<T> where T : struct { private T value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -239,13 +239,13 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("nested.value", "nested.value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private C nested { get; set; } }",
-            "class B { private D? nested { get; set; } }",
-            "class C { private int value { get; set; } }",
-            "class D { private int value { get; set; } }"
+            "public class A { private C nested { get; set; } }",
+            "public class B { private D? nested { get; set; } }",
+            "public class C { private int value { get; set; } }",
+            "public class D { private int value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -257,13 +257,13 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("nested.value", "nested.value")]
-            partial B<int> Map(A<int> source);
+            private partial B<int> Map(A<int> source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A<T> { private C<T> nested { get; set; } }",
-            "class B<T> { private D<T>? nested { get; set; } }",
-            "class C<T> { private T value { get; set; } }",
-            "class D<T> { private T value { get; set; } }"
+            "public class A<T> { private C<T> nested { get; set; } }",
+            "public class B<T> { private D<T>? nested { get; set; } }",
+            "public class C<T> { private T value { get; set; } }",
+            "public class D<T> { private T value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -343,16 +343,16 @@ public class UnsafeAccessorTest
             """
             [MapProperty("MyValueId", "Value.Id")]
             [MapProperty("MyValueId2", "Value.Id2")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.Default with
             {
                 IncludedMembers = MemberVisibility.All,
                 IncludedConstructors = MemberVisibility.All,
             },
-            "class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
-            "class B { private C? Value { get; set; } }",
-            "class C { private C() {} public string Id { get; set; } public string Id2 { get; set; } }"
+            "public class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
+            "public class B { private C? Value { get; set; } }",
+            "public class C { private C() {} public string Id { get; set; } public string Id2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -362,10 +362,10 @@ public class UnsafeAccessorTest
     public void PropertyWithPrivateSetter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source); ",
+            "private partial B Map(A source); ",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { public int Value { get; set; } }",
-            "class B { public int Value { get; private set; } }"
+            "public class A { public int Value { get; set; } }",
+            "public class B { public int Value { get; private set; } }"
         );
 
         TestHelper
@@ -384,10 +384,10 @@ public class UnsafeAccessorTest
     public void PropertyWithProtectedSetterWhenDisabledShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All & ~MemberVisibility.Protected),
-            "class A { public int Value { get; set; } }",
-            "class B { public int Value { get; protected set; } }"
+            "public class A { public int Value { get; set; } }",
+            "public class B { public int Value { get; protected set; } }"
         );
 
         TestHelper.GenerateMapper(source, TestHelperOptions.AllowDiagnostics).Should().HaveAssertedAllDiagnostics();
@@ -397,10 +397,10 @@ public class UnsafeAccessorTest
     public Task PrivateField()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int value }",
-            "class B { private int value }"
+            "public class A { private int value }",
+            "public class B { private int value }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -410,10 +410,10 @@ public class UnsafeAccessorTest
     public Task PrivateFieldInGenericClass()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B<int> Map(A<int> source);",
+            "private partial B<int> Map(A<int> source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A<T> where T : struct { private T value; }",
-            "class B<T> where T : struct { private T value; }"
+            "public class A<T> where T : struct { private T value; }",
+            "public class B<T> where T : struct { private T value; }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -425,12 +425,12 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("nested.value", "value")]
-            partial B<int> Map(A<int> source);
+            private partial B<int> Map(A<int> source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A<T> where T : struct { private C<T>? nested; }",
-            "class B<T> where T : struct { private T? value; }",
-            "class C<T> where T : struct { private T value; }"
+            "public class A<T> where T : struct { private C<T>? nested; }",
+            "public class B<T> where T : struct { private T? value; }",
+            "public class C<T> where T : struct { private T value; }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -472,16 +472,16 @@ public class UnsafeAccessorTest
             """
             [MapProperty("MyValueId", "Value.Id")]
             [MapProperty("MyValueId2", "Value.Id2")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.Default with
             {
                 IncludedMembers = MemberVisibility.All,
                 IncludedConstructors = MemberVisibility.All,
             },
-            "class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
-            "class B { private C? Value }",
-            "class C { private C() {} public string Id { get; set; } public string Id2 { get; set; } }"
+            "public class A { public string MyValueId { get; set; } public string MyValueId2 { get; set; } }",
+            "public class B { private C? Value }",
+            "public class C { private C() {} public string Id { get; set; } public string Id2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -491,10 +491,10 @@ public class UnsafeAccessorTest
     public Task GeneratedMethodShouldNotHaveConflictingName()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int value { get; set; } public void GetValue() { } public void GetValue1() { } }",
-            "class B { private int value { get; set; } public void Setvalue() { } }"
+            "public class A { private int value { get; set; } public void GetValue() { } public void GetValue1() { } }",
+            "public class B { private int value { get; set; } public void Setvalue() { } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -504,10 +504,10 @@ public class UnsafeAccessorTest
     public void InitPrivatePropertyShouldNotMap()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int value { get; set; } }",
-            "class B { private int value { get; init; } }"
+            "public class A { private int value { get; set; } }",
+            "public class B { private int value { get; init; } }"
         );
 
         TestHelper
@@ -556,8 +556,8 @@ public class UnsafeAccessorTest
             "System.Linq.IQueryable<A>",
             "System.Linq.IQueryable<B>",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int Value { get; set; } }",
-            "class B { private int Value { get; set; } }"
+            "public class A { private int Value { get; set; } }",
+            "public class B { private int Value { get; set; } }"
         );
 
         TestHelper
@@ -576,8 +576,8 @@ public class UnsafeAccessorTest
             "System.Linq.IQueryable<A>",
             "System.Linq.IQueryable<B>",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int Value { get; set; } }",
-            "class B { public int Value { get; set; } }"
+            "public class A { private int Value { get; set; } }",
+            "public class B { public int Value { get; set; } }"
         );
 
         TestHelper
@@ -593,10 +593,10 @@ public class UnsafeAccessorTest
     public void UnmappedMembersShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int _value1 { get; set; } }",
-            "class B { private int _value2 { get; set; } }"
+            "public class A { private int _value1 { get; set; } }",
+            "public class B { private int _value2 { get; set; } }"
         );
 
         TestHelper
@@ -620,11 +620,11 @@ public class UnsafeAccessorTest
             """
             [MapperIgnoreSource("_value1")]
             [MapperIgnoreTarget("_value2")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { private int _value1 { get; set; } }",
-            "class B { private int _value2 { get; set; } }"
+            "public class A { private int _value1 { get; set; } }",
+            "public class B { private int _value2 { get; set; } }"
         );
 
         TestHelper
@@ -643,11 +643,11 @@ public class UnsafeAccessorTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.Public),
-            "class A { public int PublicValue { get; set; } private int _privateValue { get; set; } internal int InternalValue { get; set; } }",
-            "class B { public int PublicValue { get; set; } private int _privateValue { get; set; } internal int InternalValue { get; set; } }"
+            "public class A { public int PublicValue { get; set; } private int _privateValue { get; set; } internal int InternalValue { get; set; } }",
+            "public class B { public int PublicValue { get; set; } private int _privateValue { get; set; } internal int InternalValue { get; set; } }"
         );
 
         TestHelper
@@ -666,10 +666,10 @@ public class UnsafeAccessorTest
     public Task PrivateConstructor()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.WithConstructorVisibility(MemberVisibility.All),
-            "class A { public int IntValue { get; set; } private string _stringValue { get; set; } }",
-            "class B { private B(int intValue) {} private string _stringValue { get; set; } }"
+            "public class A { public int IntValue { get; set; } private string _stringValue { get; set; } }",
+            "public class B { private B(int intValue) {} private string _stringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -679,14 +679,14 @@ public class UnsafeAccessorTest
     public Task PrivateConstructorAndMember()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             TestSourceBuilderOptions.Default with
             {
                 IncludedMembers = MemberVisibility.All,
                 IncludedConstructors = MemberVisibility.All,
             },
-            "class A { private int _intValue { get; set; } private string _stringValue { get; set; } }",
-            "class B { private B(int _intValue) {} private string _stringValue { get; set; } }"
+            "public class A { private int _intValue { get; set; } private string _stringValue { get; set; } }",
+            "public class B { private B(int _intValue) {} private string _stringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -703,8 +703,8 @@ public class UnsafeAccessorTest
                 IncludedMembers = MemberVisibility.All,
                 IncludedConstructors = MemberVisibility.All,
             },
-            "class A { public string Value { get; set; } }",
-            "class B<T> where T : struct { private A(T value) {} }"
+            "public class A { public string Value { get; set; } }",
+            "public class B<T> where T : struct { private A(T value) {} }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -720,10 +720,10 @@ public class UnsafeAccessorTest
                 IncludedMembers = MemberVisibility.All,
                 IncludedConstructors = MemberVisibility.All,
             },
-            "class A { public string Value { get; set; } public C Value2 { get; set; } }",
-            "class B<TValue, TValue2> where TValue : struct where TValue2 : IC, new() { private A(TValue value, TValue2 value2) {} }",
-            "class C : IC { public void Foo() {} }",
-            "interface IC { void Foo(); }"
+            "public class A { public string Value { get; set; } public C Value2 { get; set; } }",
+            "public class B<TValue, TValue2> where TValue : struct where TValue2 : IC, new() { private A(TValue value, TValue2 value2) {} }",
+            "public class C : IC { public void Foo() {} }",
+            "public interface IC { void Foo(); }"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -733,11 +733,11 @@ public class UnsafeAccessorTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All & ~MemberVisibility.Public),
-            "class A { public int PublicValue { get; set; } private int _privateValue { get; set; } internal int InternalValue { get; set; } }",
-            "class B { public int PublicValue { get; set; } private int _privateValue { get; set; } internal int InternalValue { get; set; } }"
+            "public class A { public int PublicValue { get; set; } private int _privateValue { get; set; } internal int InternalValue { get; set; } }",
+            "public class B { public int PublicValue { get; set; } private int _privateValue { get; set; } internal int InternalValue { get; set; } }"
         );
 
         TestHelper
@@ -767,9 +767,9 @@ public class UnsafeAccessorTest
                 private partial B Map(A source);
             }
 
-            class A { private int value { get; set; } }
+            public class A { private int value { get; set; } }
 
-            class B { private int value { get; set; } }
+            public class B { private int value { get; set; } }
             """
         );
 
@@ -790,9 +790,9 @@ public class UnsafeAccessorTest
                 private partial B Map(A value);
             }
 
-            class A { private int privateValue { get; set; } public int PublicValue { get; set; } }
+            public class A { private int privateValue { get; set; } public int PublicValue { get; set; } }
 
-            class B { private int privateValue { get; set; } public int PublicValue { get; set; } }
+            public class B { private int privateValue { get; set; } public int PublicValue { get; set; } }
             """
         );
 
@@ -806,9 +806,9 @@ public class UnsafeAccessorTest
             """
             using Riok.Mapperly.Abstractions;
 
-            class A { private int value { get; set; } }
+            public class A { private int value { get; set; } }
 
-            class B { private int value { get; set; } }
+            public class B { private int value { get; set; } }
 
             public static partial class CarFeature
             {
@@ -833,14 +833,14 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Item.Value", "Value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             int MapNullable(int? source) => source ?? -1;
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { public D<int>? Item { get; set; } }",
-            "class B { public int Value { get; set; } }",
-            "class C<T> { private T Value { get; set; } }",
-            "class D<T> : C<T> { }"
+            "public class A { public D<int>? Item { get; set; } }",
+            "public class B { public int Value { get; set; } }",
+            "public class C<T> { private T Value { get; set; } }",
+            "public class D<T> : C<T> { }"
         );
 
         TestHelper
@@ -863,14 +863,14 @@ public class UnsafeAccessorTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Item.Value", "Value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             int MapNullable(int? source) => source ?? -1;
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
-            "class A { public D<int>? Item { get; set; } }",
-            "class B { public int Value { get; set; } }",
-            "class C<T> { private T Value; }",
-            "class D<T> : C<T> { }"
+            "public class A { public D<int>? Item { get; set; } }",
+            "public class B { public int Value { get; set; } }",
+            "public class C<T> { private T Value; }",
+            "public class D<T> : C<T> { }"
         );
 
         TestHelper

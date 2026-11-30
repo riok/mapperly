@@ -54,7 +54,7 @@ public class ReservedKeywordTest
     public void ReservedKeywordInSourceParameterOfObjectMappingShouldBeEscaped()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A @event);",
+            "private partial B Map(A @event);",
             "class A { public int Value { get; set; } }",
             "class B { public int Value { get; set; } }"
         );
@@ -75,7 +75,7 @@ public class ReservedKeywordTest
     public void ReservedKeywordInAdditionalParameterShouldBeEscaped()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int @event);",
+            "private partial B Map(A src, int @event);",
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } public int Event { get; init; } }"
         );

@@ -12,7 +12,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static int? FromOptional(Optional source, [MappingTargetOriginalValue] int? original)
                 => source.HasValue ? source.Value : original;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public Optional Age { get; set; } }",
             "class B { public int? Age { get; set; } }",
@@ -29,7 +29,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static int? FromOptional([MappingTargetOriginalValue] int? original, Optional source)
                 => source.HasValue ? source.Value : original;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public Optional Age { get; set; } }",
             "class B { public int? Age { get; set; } }",
@@ -46,7 +46,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static int FromOptional(Optional source, [MappingTargetOriginalValue] int original)
                 => source.HasValue ? source.Value : original;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public Optional Age { get; set; } }",
             "class B { public int Age { get; set; } }",
@@ -63,7 +63,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static T? FromOptional<T>(Optional<T> source, [MappingTargetOriginalValue] T? original)
                 => source.HasValue ? source.Value : original;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public Optional<int?> Age { get; set; } }",
             "class B { public int? Age { get; set; } }",
@@ -80,7 +80,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static T? FromOptional<T>(Optional<T> source, [MappingTargetOriginalValue] T? original)
                 => source.HasValue ? source.Value : original;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public Optional<int?> Age { get; set; } }",
             "class B { public int? Age { get; init; } }",
@@ -97,7 +97,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static int? FromOptional(Optional source, [MappingTargetOriginalValue] int? original)
                 => source.HasValue ? source.Value : original;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public Optional Age { get; set; } public Optional Count { get; set; } }",
             "class B { public int? Age { get; set; } public int? Count { get; set; } }",
@@ -112,7 +112,7 @@ public class UserMethodMappingTargetOriginalValueTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, [MappingTargetOriginalValue] B original);
+            private partial B Map(A src, [MappingTargetOriginalValue] B original);
             """,
             "class A { public int Value { get; set; } }",
             "class B { public int Value { get; set; } }"
@@ -133,7 +133,7 @@ public class UserMethodMappingTargetOriginalValueTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial object Map(object src, [MappingTargetOriginalValue] System.Type targetType);
+            private partial object Map(object src, [MappingTargetOriginalValue] System.Type targetType);
             """,
             "class A { public int Value { get; set; } }",
             "class B { public int Value { get; set; } }"
@@ -159,7 +159,7 @@ public class UserMethodMappingTargetOriginalValueTest
             {
             }
 
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public int Value { get; set; } }",
             "class B { public int Value { get; set; } }",
@@ -181,7 +181,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static int? FromOptional(Optional source, [MappingTargetOriginalValue] int? dest1, [MappingTargetOriginalValue] int? dest2)
                 => source.HasValue ? source.Value : dest1 ?? dest2;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public Optional Age { get; set; } }",
             "class B { public int? Age { get; set; } }",
@@ -204,7 +204,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static int? FromOptional(Optional source, [MappingTargetOriginalValue] int? original)
                 => source.HasValue ? source.Value : original;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             "class A { public Optional Age { get; set; } }",
             "class B { public int? Age { get; init; } }",
@@ -221,7 +221,7 @@ public class UserMethodMappingTargetOriginalValueTest
             """
             private static int? FromOptional(Optional source, [MappingTargetOriginalValue] int? original)
                 => source.HasValue ? source.Value : original;
-            partial B Map(A src);
+            private partial B Map(A src);
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
             "class A { private Optional Age { get; set; } }",

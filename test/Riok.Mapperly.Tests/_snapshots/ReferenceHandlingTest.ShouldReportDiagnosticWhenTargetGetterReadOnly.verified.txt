@@ -3,11 +3,11 @@
     {
       Location: /*
 {
-    partial B MapToB(A source, [ReferenceHandler] IReferenceHandler refHandler);
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    private partial B MapToB(A source, [ReferenceHandler] IReferenceHandler refHandler);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (11,4)-(11,80),
+ : (11,4)-(11,88),
       Message: A circular reference has been detected in existing target mappings without setter: Parent,
       Severity: Error,
       Descriptor: {

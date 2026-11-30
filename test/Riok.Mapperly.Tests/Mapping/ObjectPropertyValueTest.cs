@@ -9,7 +9,7 @@ public class ObjectPropertyValueTest
     public void StringToProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("StringValue", "fooBar")] partial B Map(A source);""",
+            """[MapValue("StringValue", "fooBar")] private partial B Map(A source);""",
             "class A;",
             "class B { public string StringValue { get; set; } }"
         );
@@ -30,7 +30,7 @@ public class ObjectPropertyValueTest
     public void StringToField()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("StringValue", "fooBar")] partial B Map(A source);""",
+            """[MapValue("StringValue", "fooBar")] private partial B Map(A source);""",
             "class A;",
             "class B { public string StringValue; }"
         );
@@ -51,7 +51,7 @@ public class ObjectPropertyValueTest
     public void StringToNestedProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("Nested.Value", "fooBar")] partial B Map(A source);""",
+            """[MapValue("Nested.Value", "fooBar")] private partial B Map(A source);""",
             "class A;",
             "class B { public C Nested { get; set; } }",
             "class C { public string Value { get; set; } }"
@@ -73,7 +73,7 @@ public class ObjectPropertyValueTest
     public void StringToNestedPropertyWithArrayAttributeCtor()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue(new string[]{"Nested", "Value"}, "fooBar")] partial B Map(A source);""",
+            """[MapValue(new string[]{"Nested", "Value"}, "fooBar")] private partial B Map(A source);""",
             "class A;",
             "class B { public C Nested { get; set; } }",
             "class C { public string Value { get; set; } }"
@@ -95,7 +95,7 @@ public class ObjectPropertyValueTest
     public void StringToNestedNullableProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("Nested.Value", "fooBar")] partial B Map(A source);""",
+            """[MapValue("Nested.Value", "fooBar")] private partial B Map(A source);""",
             "class A;",
             "class B { public C? Nested { get; set; } }",
             "class C { public string Value { get; set; } }"
@@ -121,7 +121,7 @@ public class ObjectPropertyValueTest
             """
             [MapProperty("Value", "Nested")]
             [MapValue("Nested.Value", "fooBar")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public D Value { get; set; } }",
             "class B { public C Nested { get; set; } }",
@@ -152,7 +152,7 @@ public class ObjectPropertyValueTest
     public void StringToPrivateField()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("_stringValue", "fooBar")] partial B Map(A source);""",
+            """[MapValue("_stringValue", "fooBar")] private partial B Map(A source);""",
             TestSourceBuilderOptions.Default with
             {
                 IncludedMembers = MemberVisibility.Private,
@@ -177,7 +177,7 @@ public class ObjectPropertyValueTest
     public void IntegerToStringPropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("StringValue", 10)] partial B Map(A source);""",
+            """[MapValue("StringValue", 10)] private partial B Map(A source);""",
             "class A;",
             "class B { public string StringValue { get; set; } }"
         );
@@ -202,7 +202,7 @@ public class ObjectPropertyValueTest
     public void IntegerToProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("IntValue", 1234)] partial B Map(A source);""",
+            """[MapValue("IntValue", 1234)] private partial B Map(A source);""",
             "class A;",
             "class B { public int IntValue { get; set; } }"
         );
@@ -223,7 +223,7 @@ public class ObjectPropertyValueTest
     public void IntegerToCtorParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("intValue", 1234)] partial B Map(A source);""",
+            """[MapValue("intValue", 1234)] private partial B Map(A source);""",
             "class A;",
             "class B { public B(int intValue) {} }"
         );
@@ -243,7 +243,7 @@ public class ObjectPropertyValueTest
     public void IntegerToCtorParameterCaseInsensitive()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("intValue", 1234)] partial B Map(A source);""",
+            """[MapValue("intValue", 1234)] private partial B Map(A source);""",
             "class A;",
             "class B { public B(int intValue) {} }"
         );
@@ -263,7 +263,7 @@ public class ObjectPropertyValueTest
     public void IntegerToRecord()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("IntValue", 1234)] partial B Map(A source);""",
+            """[MapValue("IntValue", 1234)] private partial B Map(A source);""",
             "class A;",
             "record B(int IntValue);"
         );
@@ -283,7 +283,7 @@ public class ObjectPropertyValueTest
     public void IntegerToInitOnly()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("IntValue", 1234)] partial B Map(A source);""",
+            """[MapValue("IntValue", 1234)] private partial B Map(A source);""",
             "class A;",
             "class B { public int IntValue { get; init; } }"
         );
@@ -306,7 +306,7 @@ public class ObjectPropertyValueTest
     public void IntegerToReadOnlyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("IntValue", 1234)] partial B Map(A source);""",
+            """[MapValue("IntValue", 1234)] private partial B Map(A source);""",
             "class A;",
             "class B { public int IntValue { get; } }"
         );
@@ -328,7 +328,7 @@ public class ObjectPropertyValueTest
     public void TypeToPropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("Value", typeof(A))] partial B Map(A source);""",
+            """[MapValue("Value", typeof(A))] private partial B Map(A source);""",
             "class A;",
             "class B { public Type Value { get; set; } }"
         );
@@ -350,7 +350,7 @@ public class ObjectPropertyValueTest
     public void ArrayToPropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("Value", new int[] {1,2,3})] partial B Map(A source);""",
+            """[MapValue("Value", new int[] {1,2,3})] private partial B Map(A source);""",
             "class A;",
             "class B { public int[] Value { get; set; } }"
         );
@@ -372,7 +372,7 @@ public class ObjectPropertyValueTest
     public void ExplicitNullToProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("StringValue", null)] partial B Map(A source);""",
+            """[MapValue("StringValue", null)] private partial B Map(A source);""",
             "class A;",
             "class B { public string? StringValue { get; set; } }"
         );
@@ -393,7 +393,7 @@ public class ObjectPropertyValueTest
     public void ExplicitDefaultToProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("StringValue", default)] partial B Map(A source);""",
+            """[MapValue("StringValue", default)] private partial B Map(A source);""",
             "class A;",
             "class B { public string? StringValue { get; set; } }"
         );
@@ -414,7 +414,7 @@ public class ObjectPropertyValueTest
     public void NullToProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("StringValue", null)] partial B Map(A source);""",
+            """[MapValue("StringValue", null)] private partial B Map(A source);""",
             "class A;",
             "class B { public string? StringValue { get; set; } }"
         );
@@ -435,7 +435,7 @@ public class ObjectPropertyValueTest
     public void ExplicitNullToNonNullablePropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("StringValue", null)] partial B Map(A source);""",
+            """[MapValue("StringValue", null)] private partial B Map(A source);""",
             "class A;",
             "class B { public string StringValue { get; set; } }"
         );
@@ -461,7 +461,7 @@ public class ObjectPropertyValueTest
     public void ExplicitDefaultToNonNullablePropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("StringValue", default)] partial B Map(A source);""",
+            """[MapValue("StringValue", default)] private partial B Map(A source);""",
             "class A;",
             "class B { public string StringValue { get; set; } }"
         );
@@ -487,7 +487,7 @@ public class ObjectPropertyValueTest
     public void ExplicitDefaultToValueProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("IntValue", default)] partial B Map(A source);""",
+            """[MapValue("IntValue", default)] private partial B Map(A source);""",
             "class A;",
             "class B { public int IntValue { get; set; } }"
         );
@@ -508,7 +508,7 @@ public class ObjectPropertyValueTest
     public void ExplicitNullToValuePropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("IntValue", null)] partial B Map(A source);""",
+            """[MapValue("IntValue", null)] private partial B Map(A source);""",
             "class A;",
             "class B { public int IntValue { get; set; } }"
         );
@@ -534,7 +534,7 @@ public class ObjectPropertyValueTest
     public void IntToNullableValueProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("IntValue", 1)] partial B Map(A source);""",
+            """[MapValue("IntValue", 1)] private partial B Map(A source);""",
             "class A;",
             "class B { public int? IntValue { get; set; } }"
         );
@@ -555,7 +555,7 @@ public class ObjectPropertyValueTest
     public void ExplicitNullToNullableValueProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("IntValue", null)] partial B Map(A source);""",
+            """[MapValue("IntValue", null)] private partial B Map(A source);""",
             "class A;",
             "class B { public int? IntValue { get; set; } }"
         );
@@ -576,7 +576,7 @@ public class ObjectPropertyValueTest
     public void EnumToProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("EnumValue", E1.Value2)] partial B Map(A source);""",
+            """[MapValue("EnumValue", E1.Value2)] private partial B Map(A source);""",
             "class A;",
             "enum E1 { Value1, Value2 }",
             "class B { public E1 EnumValue { get; set; } }"
@@ -598,7 +598,7 @@ public class ObjectPropertyValueTest
     public void EnumToNullableProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("EnumValue", E1.Value2)] partial B Map(A source);""",
+            """[MapValue("EnumValue", E1.Value2)] private partial B Map(A source);""",
             "class A;",
             "enum E1 { Value1, Value2 }",
             "class B { public E1? EnumValue { get; set; } }"
@@ -620,7 +620,7 @@ public class ObjectPropertyValueTest
     public void DefaultToEnumProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("EnumValue", default)] partial B Map(A source);""",
+            """[MapValue("EnumValue", default)] private partial B Map(A source);""",
             "class A;",
             "enum E1 { Value1, Value2 }",
             "class B { public E1 EnumValue { get; set; } }"
@@ -642,7 +642,7 @@ public class ObjectPropertyValueTest
     public void NullToEnumPropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("EnumValue", null)] partial B Map(A source);""",
+            """[MapValue("EnumValue", null)] private partial B Map(A source);""",
             "class A;",
             "enum E1 { Value1, Value2 }",
             "class B { public E1 EnumValue { get; set; } }"
@@ -669,7 +669,7 @@ public class ObjectPropertyValueTest
     public void NullToEnumNullableProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("EnumValue", null)] partial B Map(A source);""",
+            """[MapValue("EnumValue", null)] private partial B Map(A source);""",
             "class A;",
             "enum E1 { Value1, Value2 }",
             "class B { public E1? EnumValue { get; set; } }"
@@ -691,7 +691,7 @@ public class ObjectPropertyValueTest
     public void DefaultToEnumNullableProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("EnumValue", default)] partial B Map(A source);""",
+            """[MapValue("EnumValue", default)] private partial B Map(A source);""",
             "class A;",
             "enum E1 { Value1, Value2 }",
             "class B { public E1? EnumValue { get; set; } }"
@@ -713,7 +713,7 @@ public class ObjectPropertyValueTest
     public void NamespacedEnumToProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("EnumValue", MyNamespace.E1.Value2)] partial B Map(A source);""",
+            """[MapValue("EnumValue", MyNamespace.E1.Value2)] private partial B Map(A source);""",
             "class A;",
             "namespace MyNamespace { enum E1 { Value1, Value2 } }",
             "class B { public MyNamespace.E1 EnumValue { get; set; } }"
@@ -735,7 +735,7 @@ public class ObjectPropertyValueTest
     public void EnumTypeMismatchShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("EnumValue", 1)] partial B Map(A source);""",
+            """[MapValue("EnumValue", 1)] private partial B Map(A source);""",
             "class A;",
             "enum E1 { Value1, Value2 }",
             "class B { public E1 EnumValue { get; set; } }"
@@ -761,7 +761,7 @@ public class ObjectPropertyValueTest
     public void EnumToNestedNullableProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("Nested.Value", E.E1)] partial B Map(A source);""",
+            """[MapValue("Nested.Value", E.E1)] private partial B Map(A source);""",
             "class A;",
             "class B { public C? Nested { get; set; } }",
             "class C { public E? Value { get; set; } }",
@@ -788,7 +788,7 @@ public class ObjectPropertyValueTest
             """
             [MapValue("Value", 10)]
             [MapValue("Value", 20)]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A;",
             "class B { public int Value { get; set; } }"
@@ -818,7 +818,7 @@ public class ObjectPropertyValueTest
             """
             [MapValue("Value", 10)]
             [MapProperty("SourceValue", "Value")]
-            partial B Map(A source);
+            private partial B Map(A source);
             int NewValue() => 11;
             """,
             "class A { public int SourceValue { get; } }",
@@ -850,7 +850,7 @@ public class ObjectPropertyValueTest
     public void StringToInitOnlyPathShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            """[MapValue("Nested.Value", "fooBar")] partial B Map(A source);""",
+            """[MapValue("Nested.Value", "fooBar")] private partial B Map(A source);""",
             "class A;",
             "class B { public C Nested { get; init; } }",
             "class C { public string Value { get; set; } }"

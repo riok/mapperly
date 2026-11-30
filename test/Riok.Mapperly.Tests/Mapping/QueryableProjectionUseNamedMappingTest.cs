@@ -21,7 +21,7 @@ public class QueryableProjectionUseNamedMappingTest
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
             """
-            class A
+            public class A
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -29,7 +29,7 @@ public class QueryableProjectionUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -57,7 +57,7 @@ public class QueryableProjectionUseNamedMappingTest
             private string ModifyString2(string source) => source + "-modified2";
             """,
             """
-            class A
+            public class A
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -65,7 +65,7 @@ public class QueryableProjectionUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -98,7 +98,7 @@ public class QueryableProjectionUseNamedMappingTest
             private partial D MapToDDefault(C source);
             """,
             """
-            class A
+            public class A
             {
                 public C Value { get; set; }
                 public C Value2 { get; set; }
@@ -106,15 +106,15 @@ public class QueryableProjectionUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public D Value { get; set; }
                 public D Value2 { get; set; }
                 public D ValueDefault { get; set; }
             }
             """,
-            "record C(int Value);",
-            "record D(string Value);"
+            "public record C(int Value);",
+            "public record D(string Value);"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -142,7 +142,7 @@ public class QueryableProjectionUseNamedMappingTest
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
             """
-            class A
+            public class A
             {
                 public C Value { get; set; }
                 public C Value2 { get; set; }
@@ -150,15 +150,15 @@ public class QueryableProjectionUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public D Value { get; set; }
                 public D Value2 { get; set; }
                 public D ValueDefault { get; set; }
             }
             """,
-            "record C(int Value);",
-            "record D(string Value);"
+            "public record C(int Value);",
+            "public record D(string Value);"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -229,10 +229,10 @@ public class QueryableProjectionUseNamedMappingTest
             private string DefaultStringMapping(string source) => source;
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
-            "record A(string StringValue, string StringValue1, string StringValue2);",
-            "record B(string StringValue, string StringValue1, string StringValue2);",
-            "record C(string StringValue, string StringValue1, string StringValue2);",
-            "record D(string StringValue, string StringValue1, string StringValue2);"
+            "public record A(string StringValue, string StringValue1, string StringValue2);",
+            "public record B(string StringValue, string StringValue1, string StringValue2);",
+            "public record C(string StringValue, string StringValue1, string StringValue2);",
+            "public record D(string StringValue, string StringValue1, string StringValue2);"
         );
         return TestHelper.VerifyGenerator(source);
     }

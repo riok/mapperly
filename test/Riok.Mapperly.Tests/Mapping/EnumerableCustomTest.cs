@@ -9,7 +9,7 @@ public class EnumerableCustomTest
             "IEnumerable<long>",
             "B",
             TestSourceBuilderOptions.AllConversions,
-            "class B : ICollection<int> { public void Add(int item) {} }"
+            "public class B : ICollection<int> { public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -33,7 +33,7 @@ public class EnumerableCustomTest
             "IEnumerable<long>",
             "B",
             TestSourceBuilderOptions.AllConversions,
-            "class B : ISet<int> { public void Add(int item) {} }"
+            "public class B : ISet<int> { public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -56,10 +56,10 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Count", "MyCount")]
-            partial B Map(IReadOnlyCollection<long> source);
+            private partial B Map(IReadOnlyCollection<long> source);
             """,
             TestSourceBuilderOptions.AllConversions,
-            "class B : ICollection<int> { public int MyCount { get; set; } public void Add(int item) {} }"
+            "public class B : ICollection<int> { public int MyCount { get; set; } public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -84,7 +84,7 @@ public class EnumerableCustomTest
             "IEnumerable<long>",
             "B",
             TestSourceBuilderOptions.AllConversions,
-            "class B : ICollection<int> { public void Add(int item) {} public void EnsureCapacity(int capacity) {} }"
+            "public class B : ICollection<int> { public void Add(int item) {} public void EnsureCapacity(int capacity) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -112,8 +112,8 @@ public class EnumerableCustomTest
             "A",
             "B",
             TestSourceBuilderOptions.AllConversions,
-            "class A : IEnumerable<double> { public int Value { get; set; } }",
-            "class B : ICollection<int> { public void Add(int item) {} public int Value { get; set; } }"
+            "public class A : IEnumerable<double> { public int Value { get; set; } }",
+            "public class B : ICollection<int> { public void Add(int item) {} public int Value { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -137,7 +137,7 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "IReadOnlyCollection<string>",
             "B",
-            "class B : ICollection<int> { public B(int capacity) {} public void Add(int item) {} }"
+            "public class B : ICollection<int> { public B(int capacity) {} public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -160,8 +160,8 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A : IReadOnlyCollection<string> { public int Value { get; } public int Count { get; } }",
-            "class B : ICollection<int> { public B(int value) {} public int Capacity { get; set; } public void Add(int item) {} }"
+            "public class A : IReadOnlyCollection<string> { public int Value { get; } public int Count { get; } }",
+            "public class B : ICollection<int> { public B(int value) {} public int Capacity { get; set; } public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -185,7 +185,7 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "IEnumerable<int>",
             "A",
-            "class A : ICollection<int> { public int Capacity { get; set; } public void Add(int item) {} }"
+            "public class A : ICollection<int> { public int Capacity { get; set; } public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -212,7 +212,7 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "IEnumerable<int>",
             "A",
-            "class A : ICollection<int> { public int Capacity { get; } public void Add(int item) {} }"
+            "public class A : ICollection<int> { public int Capacity { get; } public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -235,8 +235,8 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A : IReadOnlyCollection<string> { public int Value { get; } public int Count { get; } }",
-            "class B : ICollection<int> { public B(int value, int capacity) {} public void EnsureCapacity(int count) {} public void Add(int item) {} }"
+            "public class A : IReadOnlyCollection<string> { public int Value { get; } public int Count { get; } }",
+            "public class B : ICollection<int> { public B(int value, int capacity) {} public void EnsureCapacity(int count) {} public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -259,7 +259,7 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "string[]",
             "B",
-            "class B : ICollection<int> { public B(int count) {} public void Add(int item) {} }"
+            "public class B : ICollection<int> { public B(int count) {} public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -282,8 +282,8 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "partial void Map(A source, B target);",
             TestSourceBuilderOptions.AllConversions,
-            "class A : IEnumerable<double> { public int Value { get; set; } }",
-            "class B : ICollection<int> { public void Add(int item) {} public int Value { get; set; } }"
+            "public class A : IEnumerable<double> { public int Value { get; set; } }",
+            "public class B : ICollection<int> { public void Add(int item) {} public int Value { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -305,8 +305,8 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """[MapProperty("ValueSource", "ValueTarget")] public partial B Map(A source);""",
             TestSourceBuilderOptions.AllConversions,
-            "class A : IEnumerable<double> { public int ValueSource { get; set; } }",
-            "class B : ICollection<int> { public void Add(int item) {} public int ValueTarget { get; set; } }"
+            "public class A : IEnumerable<double> { public int ValueSource { get; set; } }",
+            "public class B : ICollection<int> { public void Add(int item) {} public int ValueTarget { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -331,7 +331,7 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "IEnumerable<int>",
             "B",
-            "class B : ICollection<int> { void ICollection<int>.Add(int item) {} }"
+            "public class B : ICollection<int> { void ICollection<int>.Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -350,10 +350,10 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B CreateB() => new();
-            partial B Map(IEnumerable<long> source);
+            private partial B Map(IEnumerable<long> source);
             """,
             TestSourceBuilderOptions.AllConversions,
-            "class B : ICollection<int> { public void Add(int item) {} }"
+            "public class B : ICollection<int> { public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -376,10 +376,10 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B CreateB() => new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
-            "class A : ICollection<int> { public int Value { get; } public void Add(int item) {} }",
-            "class B : ICollection<int> { public int Value { set; } public void Add(int item) {} }"
+            "public class A : ICollection<int> { public int Value { get; } public void Add(int item) {} }",
+            "public class B : ICollection<int> { public int Value { set; } public void Add(int item) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -403,9 +403,9 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C Value { get; } }",
-            "class B { public ICollection<int> Value { get; } }",
-            "class C : IEnumerable<int> { public int Capacity { get; } public int Count { get; } }"
+            "public class A { public C Value { get; } }",
+            "public class B { public ICollection<int> Value { get; } }",
+            "public class C : IEnumerable<int> { public int Capacity { get; } public int Count { get; } }"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowAndIncludeAllDiagnostics)
@@ -429,9 +429,9 @@ public class EnumerableCustomTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C Value { get; } }",
-            "class B { public List<int> Value { get; } }",
-            "class C : IEnumerable<int> { public int Capacity { get; } public int Count { get; } }"
+            "public class A { public C Value { get; } }",
+            "public class B { public List<int> Value { get; } }",
+            "public class C : IEnumerable<int> { public int Capacity { get; } public int Count { get; } }"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowAndIncludeAllDiagnostics)

@@ -77,7 +77,7 @@ public class DictionaryCustomTest
             """
             [ObjectFactory]
             A CreateA() => new();
-            partial A Map(IDictionary<string, int> source);
+            private partial A Map(IDictionary<string, int> source);
             """,
             "class A : Dictionary<string, int> {}"
         );
@@ -104,7 +104,7 @@ public class DictionaryCustomTest
             """
             [ObjectFactory]
             B CreateB() => new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A : Dictionary<string, int> { public int Value { get; set; } }",
             "class B : Dictionary<string, int> { public int Value { get; set; } }"

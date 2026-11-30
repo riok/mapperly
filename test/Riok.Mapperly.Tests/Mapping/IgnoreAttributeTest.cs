@@ -51,7 +51,7 @@ public class IgnoreAttributeTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Ignored", "Ignored")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             _classA,
             _classB

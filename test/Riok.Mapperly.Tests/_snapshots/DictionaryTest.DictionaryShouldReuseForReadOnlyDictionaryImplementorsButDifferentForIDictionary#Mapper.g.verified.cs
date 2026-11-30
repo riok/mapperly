@@ -4,7 +4,7 @@
 public partial class Mapper
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BDictionary Map(global::ADictionary source)
+    public partial global::BDictionary MapToDictionary(global::ADictionary source)
     {
         var target = new global::BDictionary(MapToDictionaryOfInt32AndD(source.Values));
         return target;
@@ -18,23 +18,23 @@ public partial class Mapper
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BReadOnlyDictionary Map(global::ADictionary source)
+    public partial global::BReadOnlyDictionary MapDictionaryToReadOnly(global::ADictionary source)
     {
         var target = new global::BReadOnlyDictionary(MapToDictionaryOfInt32AndD(source.Values));
         return target;
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BCustomDictionary Map(global::ADictionary source)
+    public partial global::BCustomDictionary MapDictionaryToCustom(global::ADictionary source)
     {
         var target = new global::BCustomDictionary(MapToCustomDictionaryOfD(source.Values));
         return target;
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BDictionary Map(global::ADictionary source)
+    public partial global::BMutableDictionary MapDictionaryToMutable(global::ADictionary source)
     {
-        var target = new global::BDictionary(MapToDictionaryOfInt32AndD(source.Values));
+        var target = new global::BMutableDictionary(MapToDictionaryOfInt32AndD(source.Values));
         return target;
     }
 
@@ -53,9 +53,9 @@ public partial class Mapper
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BDictionary Map(global::ADictionary source)
+    public partial global::BMutableDictionary Map(global::AMutableDictionary source)
     {
-        var target = new global::BDictionary(MapToDictionaryOfInt32AndD(source.Values));
+        var target = new global::BMutableDictionary(MapToDictionaryOfInt32AndD1(source.Values));
         return target;
     }
 
@@ -88,10 +88,21 @@ public partial class Mapper
     private global::CustomDictionary<global::D> MapToCustomDictionaryOfD(global::System.Collections.Generic.IReadOnlyDictionary<int, global::C> source)
     {
         var target = new global::CustomDictionary<global::D>();
-        var targetDict = (global::System.Collections.Generic.IDictionary<int, global::D>)target;
+        target.EnsureCapacity(source.Count);
         foreach (var item in source)
         {
-            targetDict[item.Key] = MapToD(item.Value);
+            target[item.Key] = MapToD(item.Value);
+        }
+        return target;
+    }
+
+    [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
+    private global::System.Collections.Generic.Dictionary<int, global::D> MapToDictionaryOfInt32AndD1(global::System.Collections.Generic.IDictionary<int, global::C> source)
+    {
+        var target = new global::System.Collections.Generic.Dictionary<int, global::D>(source.Count);
+        foreach (var item in source)
+        {
+            target[item.Key] = MapToD(item.Value);
         }
         return target;
     }
@@ -100,10 +111,10 @@ public partial class Mapper
     private global::CustomDictionary<global::D> MapToCustomDictionaryOfD1(global::System.Collections.Generic.IDictionary<int, global::C> source)
     {
         var target = new global::CustomDictionary<global::D>();
-        var targetDict = (global::System.Collections.Generic.IDictionary<int, global::D>)target;
+        target.EnsureCapacity(source.Count);
         foreach (var item in source)
         {
-            targetDict[item.Key] = MapToD(item.Value);
+            target[item.Key] = MapToD(item.Value);
         }
         return target;
     }

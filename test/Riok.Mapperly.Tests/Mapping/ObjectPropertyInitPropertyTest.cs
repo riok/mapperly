@@ -120,7 +120,7 @@ public class ObjectPropertyInitPropertyTest
     public void InitOnlyPropertyWithConfiguration()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty($\"StringValue2\", \"StringValue\")] partial B Map(A source);",
+            "[MapProperty($\"StringValue2\", \"StringValue\")] private partial B Map(A source);",
             "class A { public string StringValue2 { get; init; } }",
             "class B { public string StringValue { get; init; } }"
         );
@@ -358,7 +358,7 @@ public class ObjectPropertyInitPropertyTest
             """
             [MapProperty("StringValue", "StringValue")]
             [MapperIgnoreTarget("StringValue")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "A",
             "B",
@@ -393,7 +393,7 @@ public class ObjectPropertyInitPropertyTest
             """
             [MapProperty("StringValue", "StringValue")]
             [MapperIgnoreTarget("StringValue")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "A",
             "B",
@@ -440,7 +440,7 @@ public class ObjectPropertyInitPropertyTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Value", "Value", StringFormat = "C")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public int Value { get; set; } }",
             "class B { public string Value { get; init; } }"
@@ -496,7 +496,7 @@ public class ObjectPropertyInitPropertyTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperRequiredMapping(RequiredMappingStrategy.Source)]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             """
             public record A(int Value);

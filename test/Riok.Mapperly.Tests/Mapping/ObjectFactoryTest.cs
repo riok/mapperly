@@ -10,7 +10,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B CreateB() => new B();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -62,8 +62,8 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B CreateB() => new B();
-            partial B Map(A a);
-            partial B Map2(A a);
+            private partial B Map(A a);
+            private partial B Map2(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -91,7 +91,7 @@ public class ObjectFactoryTest
             B CreateB(A source) => new B(source.IntValue);
 
             [MapperIgnoreSource(nameof(A.IntValue))]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public int IntValue { get; set; } public string StringValue { get; set; } }",
             "class B { private readonly int _intValue; public B(int v) => _intValue = v; public string StringValue { get; set; } }"
@@ -115,7 +115,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T Create<T>() where T : new() => new T();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -139,7 +139,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T Create<T>(A source) where T : new() => new T();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -163,7 +163,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T Create<T, S>(S source) where T : new() => new T();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -187,7 +187,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T Create<S, T>(S source) where T : new() => new T();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -211,7 +211,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B Create<S>(S source) => new B();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -244,7 +244,7 @@ public class ObjectFactoryTest
             T Create<T>() where T : new()
                 => new T();
 
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -271,7 +271,7 @@ public class ObjectFactoryTest
             [ObjectFactory] private T CreateStruct<T>() where T : new(), struct => new T();
             [ObjectFactory] private T CreateB<T>() where T : new(), B => new T();
 
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -295,7 +295,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B CreateB() => new B();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "#nullable disable\nclass B { public string StringValue { get; set; } }\n#nullable restore"
@@ -319,7 +319,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B? CreateB() => null;
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -343,7 +343,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B? CreateB() => null;
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { private B() {} public string StringValue { get; set; } }"
@@ -367,7 +367,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T? Create<T>() where T : notnull => null;
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -391,7 +391,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T? Create<T>() where T : notnull => null;
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { private B() {} public string StringValue { get; set; } }"
@@ -422,8 +422,8 @@ public class ObjectFactoryTest
             private C CreateCFromB(B source)
                 => new C();
 
-            partial C MapA(A source);
-            partial C MapB(B source);
+            private partial C MapA(A source);
+            private partial C MapB(B source);
             """,
             "record A;",
             "record B;",
@@ -459,7 +459,7 @@ public class ObjectFactoryTest
                 where TSource : Base<TSource>
                 => new B();
 
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class Base<T>;",
             "class A : Base<A> { public string StringValue { get; set; } }",
@@ -484,7 +484,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] async Task<T> Create<T>() where T : new() => Task.FromResult(new T());
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -503,7 +503,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B CreateB(int i, int j) => new B();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -522,7 +522,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] void CreateB() {}
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -541,7 +541,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T Create<T, T2>() where T : new() => new T();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -560,7 +560,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B CreateB<T>() => new B();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -579,7 +579,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T CreateB<S, T, T2>(S source) where T : new() => new T();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -598,7 +598,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] T CreateB<S, T>(A source) where T : new() => new T();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
@@ -617,7 +617,7 @@ public class ObjectFactoryTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [ObjectFactory] B CreateB<S, T>(S source) => new B();
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"

@@ -10,7 +10,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue("IntValue", Use = nameof(GetValue))]
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             private int GetValue(int ctx) => ctx * 2;
             """,
             "class A { public string StringValue { get; set; } }",
@@ -36,7 +36,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue("IntValue", Use = nameof(Combine))]
-            partial B Map(A src, int first, int second);
+            private partial B Map(A src, int first, int second);
             private int Combine(int first, int second) => first + second;
             """,
             "class A { public string StringValue { get; set; } }",
@@ -62,7 +62,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue("IntValue", Use = nameof(GetDefault))]
-            partial B Map(A src);
+            private partial B Map(A src);
             private int GetDefault() => 42;
             """,
             "class A { public string StringValue { get; set; } }",
@@ -87,7 +87,7 @@ public class UserMethodAdditionalParameterForwardingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             private partial BNested MapNested(ANested src, int ctx);
             """,
             """
@@ -115,7 +115,7 @@ public class UserMethodAdditionalParameterForwardingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             private BNested MapNested(ANested src, int ctx) => new BNested { ValueA = src.ValueA, Ctx = ctx };
             """,
             """
@@ -143,7 +143,7 @@ public class UserMethodAdditionalParameterForwardingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             """,
             """
             class A { public ANested Nested { get; set; } }
@@ -173,7 +173,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue("CtxValue", Use = nameof(GetCtx))]
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             private int GetCtx(int ctx) => ctx;
             private partial BNested MapNested(ANested src, int ctx);
             """,
@@ -205,7 +205,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue("IntValue", Use = nameof(GetValue))]
-            partial B Map(A src);
+            private partial B Map(A src);
             private int GetValue(int ctx) => ctx * 2;
             """,
             "class A { public string StringValue { get; set; } }",
@@ -228,7 +228,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(A.Value), nameof(B.Result), Use = nameof(Transform))]
-            partial B Map(A src, int multiplier);
+            private partial B Map(A src, int multiplier);
             private partial int Transform(int value, int multiplier);
             """,
             "class A { public int Value { get; set; } }",
@@ -253,7 +253,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(A.Value), nameof(B.Result), Use = nameof(Transform))]
-            partial B Map(A src, int multiplier, int offset);
+            private partial B Map(A src, int multiplier, int offset);
             private partial int Transform(int value, int multiplier, int offset);
             """,
             "class A { public int Value { get; set; } }",
@@ -278,7 +278,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(A.Value), nameof(B.Result), Use = nameof(Transform))]
-            partial B Map(A src);
+            private partial B Map(A src);
             private partial int Transform(int value, int multiplier);
             """,
             "class A { public int Value { get; set; } }",
@@ -377,7 +377,7 @@ public class UserMethodAdditionalParameterForwardingTest
             """
             [MapValue("IntValue", Use = nameof(GetDouble))]
             [MapValue("OtherValue", Use = nameof(GetTriple))]
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             private int GetDouble(int ctx) => ctx * 2;
             private int GetTriple(int ctx) => ctx * 3;
             """,
@@ -406,7 +406,7 @@ public class UserMethodAdditionalParameterForwardingTest
         // AND also forwarded to a nested mapping method MapNested.
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             private partial BNested MapNested(ANested src, int ctx);
             """,
             """
@@ -434,7 +434,7 @@ public class UserMethodAdditionalParameterForwardingTest
     public void ReferenceHandlingWithAdditionalParameters()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int ctx);",
+            "private partial B Map(A src, int ctx);",
             TestSourceBuilderOptions.WithReferenceHandling,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } public int Ctx { get; set; } }"
@@ -462,7 +462,7 @@ public class UserMethodAdditionalParameterForwardingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial C Map(A src, int ctx);
+            private partial C Map(A src, int ctx);
             private partial CInner MapInner(AInner src, int ctx);
             private partial CDeep MapDeep(ADeep src, int ctx);
             """,
@@ -512,7 +512,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.IsLiked), Use = nameof(GetIsLiked))]
-            partial B Map(A src, int currentUserId);
+            private partial B Map(A src, int currentUserId);
             private static bool GetIsLiked(A record, int currentUserId) => record.Likes.Any(l => l.UserId == currentUserId);
             """,
             """
@@ -540,7 +540,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue("IntValue", Use = nameof(GetValue))]
-            partial B Map(A src, int @class);
+            private partial B Map(A src, int @class);
             private int GetValue(int @class) => @class * 2;
             """,
             "class A { public string StringValue { get; set; } }",
@@ -564,7 +564,7 @@ public class UserMethodAdditionalParameterForwardingTest
     public void UnusedParameterWithNoConsumerShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int unusedParam);",
+            "private partial B Map(A src, int unusedParam);",
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
         );
@@ -592,7 +592,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.IsLiked), Use = nameof(GetIsLiked))]
-            partial B Map(A src);
+            private partial B Map(A src);
             private static bool GetIsLiked(A record, int currentUserId) => record.Likes.Any(l => l.UserId == currentUserId);
             """,
             """
@@ -619,7 +619,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue("IntValue", Use = nameof(Combine))]
-            partial B Map(A src, int first);
+            private partial B Map(A src, int first);
             private int Combine(int first, int second) => first + second;
             """,
             "class A { public string StringValue { get; set; } }",
@@ -645,7 +645,7 @@ public class UserMethodAdditionalParameterForwardingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int ctx, string label);
+            private partial B Map(A src, int ctx, string label);
             private partial BNested MapNested(ANested src, int ctx, string label);
             """,
             """
@@ -696,7 +696,7 @@ public class UserMethodAdditionalParameterForwardingTest
     public void MultipleUnusedParametersShouldEmitMultipleDiagnostics()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int unused1, string unused2);",
+            "private partial B Map(A src, int unused1, string unused2);",
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
         );
@@ -716,7 +716,7 @@ public class UserMethodAdditionalParameterForwardingTest
     public void InitOnlyPropertyMappedFromAdditionalParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int ctx);",
+            "private partial B Map(A src, int ctx);",
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } public int Ctx { get; init; } }"
         );
@@ -740,7 +740,7 @@ public class UserMethodAdditionalParameterForwardingTest
     public void ConstructorParameterMappedFromAdditionalParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A src, int ctx);",
+            "private partial B Map(A src, int ctx);",
             "class A { public string StringValue { get; set; } }",
             "class B { public B(int ctx) { Ctx = ctx; } public string StringValue { get; set; } public int Ctx { get; } }"
         );
@@ -764,7 +764,7 @@ public class UserMethodAdditionalParameterForwardingTest
         // The user-defined MapItem is used as the element mapping within the wrapper.
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             private partial BItem MapItem(AItem src, int ctx);
             """,
             """
@@ -801,7 +801,7 @@ public class UserMethodAdditionalParameterForwardingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int ctx);
+            private partial B Map(A src, int ctx);
             private BItem MapItem(AItem src, int ctx) => new BItem { Value = src.Value, Ctx = ctx };
             """,
             """
@@ -833,7 +833,7 @@ public class UserMethodAdditionalParameterForwardingTest
             private readonly OtherMapper _otherMapper = new();
 
             [MapProperty(nameof(A.Value), nameof(B.Result), Use = nameof(@_otherMapper.Transform))]
-            partial B Map(A src, int multiplier);
+            private partial B Map(A src, int multiplier);
             """,
             "class A { public int Value { get; set; } }",
             "class B { public int Result { get; set; } }",
@@ -858,7 +858,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(A.Value), nameof(B.Result), Use = nameof(@OtherMapper.Transform))]
-            partial B Map(A src, int multiplier);
+            private partial B Map(A src, int multiplier);
             """,
             "class A { public int Value { get; set; } }",
             "class B { public int Result { get; set; } }",
@@ -882,7 +882,7 @@ public class UserMethodAdditionalParameterForwardingTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial B Map(A src, int UserId, int userId);
+            private partial B Map(A src, int UserId, int userId);
             """,
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } public int UserId { get; set; } }"
@@ -904,7 +904,7 @@ public class UserMethodAdditionalParameterForwardingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreSource(nameof(A.Id))]
-            partial B Map(A src, int id);
+            private partial B Map(A src, int id);
             """,
             """
             class A

@@ -5,7 +5,7 @@
 {
     [MapPropertyFromSource(nameof(B.FullName), Use = "OtherNamespace.OtherMapper.ToFullName")]
      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial B Map(A source);
+private partial B Map(A source);
 */
  : (11,5)-(11,93),
       Message: The referenced mapping named OtherNamespace.OtherMapper.ToFullName was not found,

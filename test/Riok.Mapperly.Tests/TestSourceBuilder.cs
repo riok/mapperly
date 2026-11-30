@@ -117,10 +117,7 @@ public static class TestSourceBuilder
     private static string? Attribute<T>(T? value, [CallerArgumentExpression("value")] string? expression = null)
         where T : struct, Enum =>
         value.HasValue
-            ? Attribute(
-                Convert.ChangeType(value.Value, Enum.GetUnderlyingType(typeof(T))).ToString() ?? throw new ArgumentNullException(),
-                expression
-            )
+            ? Attribute($"({typeof(T).FullName})({Convert.ChangeType(value.Value, Enum.GetUnderlyingType(typeof(T)))})", expression)
             : null;
 
     private static string? Attribute(bool? value, [CallerArgumentExpression("value")] string? expression = null) =>

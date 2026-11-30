@@ -15,7 +15,7 @@ public class ObjectNestedPropertyTest
     public void NestedPropertyWithMemberNameOfSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public C Value { get; set; } }",
             "class B { public string Id { get; set; } }",
             "class C { public string Id { get; set; } }"
@@ -37,7 +37,7 @@ public class ObjectNestedPropertyTest
     public void DeeplyNestedPropertyWithMemberNameOfSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(@A.Value.NestedValue))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(@A.Value.NestedValue))] private partial B Map(A source);",
             "class A { public C Value { get; set; } }",
             "class B { public string Id { get; set; } }",
             "class C { public D NestedValue { get; set; } }",
@@ -60,7 +60,7 @@ public class ObjectNestedPropertyTest
     public void DeeplyNestedPropertyAsArrayWithMemberNameOfSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(new [] {nameof(A.Value), nameof(C.NestedValue)})] partial B Map(A source);",
+            "[MapNestedProperties(new [] {nameof(A.Value), nameof(C.NestedValue)})] private partial B Map(A source);",
             "class A { public C Value { get; set; } }",
             "class B { public string Id { get; set; } }",
             "class C { public D NestedValue { get; set; } }",
@@ -83,7 +83,7 @@ public class ObjectNestedPropertyTest
     public void RootPropertiesShouldBePreferredOverNestedProperties()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public string Id { get; set; } public C Value { get; set; } }",
             "class B { public string Id { get; set; } }",
             "class C { public string Id { get; set; } }"
@@ -109,7 +109,7 @@ public class ObjectNestedPropertyTest
     public void NestedPropertyWithSourcePathName()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public C Value { get; set; } }",
             "class B { public string ValueId { get; set; } }",
             "class C { public string ValueId { get; set; } }"
@@ -131,7 +131,7 @@ public class ObjectNestedPropertyTest
     public void NestedPropertyWithSourcePathNamePrefersAutoFlattenedCompletePath()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public C Value { get; set; } }",
             "class B { public string ValueId { get; set; } }",
             "class C { public string Id { get; set; } public string ValueId { get; set; } }"
@@ -153,7 +153,7 @@ public class ObjectNestedPropertyTest
     public void NestedPropertyToConstructorParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public C Value { get; set; } }",
             "class B { public B(int nestedId) {} }",
             "class C { public int NestedId { get; set; } }"
@@ -174,7 +174,7 @@ public class ObjectNestedPropertyTest
     public void NestedPropertyToInitOnlyProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public C Value { get; set; } }",
             "class B { public int NestedId { get; init; } }",
             "class C { public int NestedId { get; set; } }"
@@ -198,7 +198,7 @@ public class ObjectNestedPropertyTest
     public void NestedPropertyToTuple()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial (int NestedId, string ValueName) Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial (int NestedId, string ValueName) Map(A source);",
             "class A { public C Value { get; set; } }",
             "class C { public int NestedId { get; set; } public string Name { get; set; } }"
         );
@@ -218,7 +218,7 @@ public class ObjectNestedPropertyTest
     public void NestedPropertyWithMemberNameOfSourceAndCaseInsensitiveNameMappingStrategy()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.CaseInsensitive },
             "class A { public C Value { get; set; } }",
             "class B { public string id { get; set; } }",
@@ -241,7 +241,7 @@ public class ObjectNestedPropertyTest
     public void NullableNestedPropertyWithMemberNameOfSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public C? Value { get; set; } }",
             "class B { public string Id { get; set; } }",
             "class C { public string Id { get; set; } }"
@@ -271,7 +271,7 @@ public class ObjectNestedPropertyTest
     public Task UnusedNestedPropertiesShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public string Id { get; set; } public C Value { get; set; } }",
             "class B { public string Id { get; set; } }",
             "class C { public string MyId { get; set; } }"
@@ -284,7 +284,7 @@ public class ObjectNestedPropertyTest
     public void UnusedNestedPropertiesShouldDiagnosticEvenIfPropertyIsUsed()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(nameof(A.Value))] partial B Map(A source);",
+            "[MapNestedProperties(nameof(A.Value))] private partial B Map(A source);",
             "class A { public C Value { get; set; } }",
             "class B { public C Value { get; set; } }",
             "class C { public string MyId { get; set; } }"
@@ -308,7 +308,7 @@ public class ObjectNestedPropertyTest
     public Task InvalidNestedPropertiesPathShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapNestedProperties(\"Value\")] partial B Map(A source);",
+            "[MapNestedProperties(\"Value\")] private partial B Map(A source);",
             "class A { public string Id { get; set; } }",
             "class B { public string Id { get; set; } }"
         );
@@ -323,7 +323,7 @@ public class ObjectNestedPropertyTest
             """
             [MapperIgnoreSource(nameof(A.Value))]
             [MapNestedProperties(nameof(A.Value))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public C Value { get; set; } }",
             "class B { public string Id { get; set; } }",
@@ -349,7 +349,7 @@ public class ObjectNestedPropertyTest
             """
             [MapperIgnoreSource(nameof(A.Value))]
             [MapNestedProperties(nameof(A.Value))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public C Value { get; set; } }",
             "class B { public string ValueId { get; set; } }",

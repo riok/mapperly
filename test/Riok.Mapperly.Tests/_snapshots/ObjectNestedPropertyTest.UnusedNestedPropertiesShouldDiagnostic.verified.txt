@@ -3,11 +3,11 @@
     {
       Location: /*
 {
-    [MapNestedProperties(nameof(A.Value))] partial B Map(A source);
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    [MapNestedProperties(nameof(A.Value))] private partial B Map(A source);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (11,4)-(11,67),
+ : (11,4)-(11,75),
       Message: The member Value on the mapping source type A is not mapped to any member on the mapping target type B,
       Severity: Warning,
       WarningLevel: 1,
@@ -23,11 +23,11 @@
     {
       Location: /*
 {
-    [MapNestedProperties(nameof(A.Value))] partial B Map(A source);
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    [MapNestedProperties(nameof(A.Value))] private partial B Map(A source);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (11,4)-(11,67),
+ : (11,4)-(11,75),
       Message: Configured nested member Value on source type A is not used,
       Severity: Warning,
       WarningLevel: 1,

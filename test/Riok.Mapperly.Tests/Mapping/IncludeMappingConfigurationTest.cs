@@ -8,13 +8,13 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
 
             [IncludeMappingConfiguration(nameof(MapOther))]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }"
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -26,17 +26,17 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(A.Value), nameof(B.Value), StringFormat = "X")]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
 
             [MapProperty(nameof(A.Value2), nameof(B.Value2), StringFormat = "D")]
-            partial B MapOther2(A a);
+            private partial B MapOther2(A a);
 
             [IncludeMappingConfiguration(nameof(MapOther))]
             [IncludeMappingConfiguration(nameof(MapOther2))]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
-            "class A { public int Value { get; set; } public int Value2 { get; set; } }",
-            "class B { public string Value { get; set; } public string Value2 { get; set; } }"
+            "public class A { public int Value { get; set; } public int Value2 { get; set; } }",
+            "public class B { public string Value { get; set; } public string Value2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -48,13 +48,13 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreSource(nameof(A.Ignored), Justification = "Property is ignored for testing purposes")]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
 
             [IncludeMappingConfiguration(nameof(MapOther))]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
-            "class A { public string Property { get; set; } public string Ignored { get; set; } }",
-            "class B { public string Property { get; set; } }"
+            "public class A { public string Property { get; set; } public string Ignored { get; set; } }",
+            "public class B { public string Property { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -66,13 +66,13 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreTarget(nameof(A.Ignored))]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
 
             [IncludeMappingConfiguration(nameof(MapOther))]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
-            "class A { public string Property { get; set; } }",
-            "class B { public string Property { get; set; } public string Ignored { get; set; } }"
+            "public class A { public string Property { get; set; } }",
+            "public class B { public string Property { get; set; } public string Ignored { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -84,13 +84,13 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue(nameof(B.Value), "C1")]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
 
             [IncludeMappingConfiguration(nameof(MapOther))]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
-            "class A { }",
-            "class B { public string Value { get; set; } }"
+            "public class A { }",
+            "public class B { public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -102,15 +102,15 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue(nameof(B.Value), Use = nameof(GetValue))]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
 
             [IncludeMappingConfiguration(nameof(MapOther))]
-            partial B Map(A a);
+            private partial B Map(A a);
 
             string GetValue() => "C1";
             """,
-            "class A { }",
-            "class B { public string Value { get; set; } }"
+            "public class A { }",
+            "public class B { public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -127,8 +127,8 @@ public class IncludeMappingConfigurationTest
             [IncludeMappingConfiguration(nameof(MapOther))]
             public partial B Map(A source);
             """,
-            "class A { }",
-            "class B { public A Value { get; set; } }"
+            "public class A { }",
+            "public class B { public A Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -145,9 +145,9 @@ public class IncludeMappingConfigurationTest
             [IncludeMappingConfiguration(nameof(MapOther))]
             public partial B Map(A source);
             """,
-            "class A { public C Value { get; set; } }",
-            "class B { public int Id { get; set; } }",
-            "class C { public int Id { get; set; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public int Id { get; set; } }",
+            "public class C { public int Id { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -164,8 +164,8 @@ public class IncludeMappingConfigurationTest
             [IncludeMappingConfiguration(nameof(MapOther))]
             public partial B Map(A source);
             """,
-            "class A { public int Id { get; set; } [Obsolete]public int Value { get; set; } }",
-            "class B { public int Id { get; set; } [Obsolete]public int Value { get; set; } }"
+            "public class A { public int Id { get; set; } [Obsolete]public int Value { get; set; } }",
+            "public class B { public int Id { get; set; } [Obsolete]public int Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -177,13 +177,13 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperRequiredMapping(RequiredMappingStrategy.Target)]
-            partial B MapOther(A source);
+            private partial B MapOther(A source);
 
             [IncludeMappingConfiguration(nameof(MapOther))]
             public partial B Map(A source);
             """,
-            "class A { public int Value { get; set; } public int UnmappedSource { get; set; } }",
-            "class B { public int Value { get; set; } }"
+            "public class A { public int Value { get; set; } public int UnmappedSource { get; set; } }",
+            "public class B { public int Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -195,16 +195,16 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
-            partial B MapBase(A a);
+            private partial B MapBase(A a);
 
             [IncludeMappingConfiguration(nameof(MapBase))]
-            partial B MapFirst(A a);
+            private partial B MapFirst(A a);
 
             [IncludeMappingConfiguration(nameof(MapFirst))]
-            partial B MapSecond(A a);
+            private partial B MapSecond(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }"
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -221,8 +221,8 @@ public class IncludeMappingConfigurationTest
             [MapProperty(nameof(A.Source), nameof(B.Target))]
             public partial void MapOther(A source, B target);
             """,
-            "class A { public string Source { get; set; } }",
-            "class B { public string Target { get; set; } }"
+            "public class A { public string Source { get; set; } }",
+            "public class B { public string Target { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -239,8 +239,8 @@ public class IncludeMappingConfigurationTest
             [IncludeMappingConfiguration(nameof(MapOther))]
             public partial void Map(A source, B target);
             """,
-            "class A { public string Source { get; set; } }",
-            "class B { public string Target { get; set; } }"
+            "public class A { public string Source { get; set; } }",
+            "public class B { public string Target { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -258,10 +258,10 @@ public class IncludeMappingConfigurationTest
             [MapProperty(nameof(ADerived.SourceName2), nameof(BDerived.DestinationName2))]
             public static partial BDerived MapDerived(ADerived a);
             """,
-            "class A { public string SourceName1 { get; set; } }",
-            "class ADerived : A { public string SourceName2 { get; set; } }",
-            "class B { public string DestinationName1 { get; set; } }",
-            "class BDerived : B { public string DestinationName2 { get; set; } }"
+            "public class A { public string SourceName1 { get; set; } }",
+            "public class ADerived : A { public string SourceName2 { get; set; } }",
+            "public class B { public string DestinationName1 { get; set; } }",
+            "public class BDerived : B { public string DestinationName2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -281,8 +281,8 @@ public class IncludeMappingConfigurationTest
             [UserMapping(Default = false)]
             private string ModifyString(string source) => source + "-modified";
             """,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -301,10 +301,10 @@ public class IncludeMappingConfigurationTest
             [MapProperty(nameof(AX.Source), nameof(BY.Target))]
             public partial void MapSubPropertyOther(AX source, BY target);
             """,
-            "class A { public AX Item { get; set; } }",
-            "class AX { public string Source { get; set; } }",
-            "class B { public BY Item { get; set; } }",
-            "class BY { public string Target { get; set; } }"
+            "public class A { public AX Item { get; set; } }",
+            "public class AX { public string Source { get; set; } }",
+            "public class B { public BY Item { get; set; } }",
+            "public class BY { public string Target { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -324,8 +324,8 @@ public class IncludeMappingConfigurationTest
             [IncludeMappingConfiguration(nameof(MapOther))]
             public partial B Map(A source);
             """,
-            "class A { public int Price { get; set; } }",
-            "class B { public string Price { get; set; } }"
+            "public class A { public int Price { get; set; } }",
+            "public class B { public string Price { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -344,12 +344,12 @@ public class IncludeMappingConfigurationTest
             [IncludeMappingConfiguration(nameof(MapOther))]
             private partial void Map(A src, B dst);
             """,
-            "abstract class A { public string BaseValueA { get; set; } }",
-            "abstract class B { public string BaseValueB { get; set; } }",
-            "class ASubType1 : A { public string Value1 { get; set; } }",
-            "class ASubType2 : A { public string Value2 { get; set; } }",
-            "class BSubType1 : B { public string Value1 { get; set; } }",
-            "class BSubType2 : B { public string Value2 { get; set; } }"
+            "public abstract class A { public string BaseValueA { get; set; } }",
+            "public abstract class B { public string BaseValueB { get; set; } }",
+            "public class ASubType1 : A { public string Value1 { get; set; } }",
+            "public class ASubType2 : A { public string Value2 { get; set; } }",
+            "public class BSubType1 : B { public string Value1 { get; set; } }",
+            "public class BSubType2 : B { public string Value2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -362,13 +362,13 @@ public class IncludeMappingConfigurationTest
             """
             [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
             [IncludeMappingConfiguration(nameof(MapOther))]
-            partial B Map(A a);
+            private partial B Map(A a);
 
             [IncludeMappingConfiguration(nameof(Map))]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }"
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -389,10 +389,10 @@ public class IncludeMappingConfigurationTest
             [IncludeMappingConfiguration(nameof(MapOther))]
             public static partial BDerived Map(ADerived a);
             """,
-            "class A { public string SourceName1 { get; set; } }",
-            "class ADerived : A { public string SourceName2 { get; set; } }",
-            "class B { public string DestinationName1 { get; set; } }",
-            "class BDerived : B { public string DestinationName2 { get; set; } }"
+            "public class A { public string SourceName1 { get; set; } }",
+            "public class ADerived : A { public string SourceName2 { get; set; } }",
+            "public class B { public string DestinationName1 { get; set; } }",
+            "public class BDerived : B { public string DestinationName2 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -404,14 +404,14 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(C.SourceName), nameof(B.DestinationName))]
-            partial B MapUnrelated(C a);
+            private partial B MapUnrelated(C a);
 
             [IncludeMappingConfiguration(nameof(MapUnrelated))]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }",
-            "class C { public string SourceName { get; set; } }"
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }",
+            "public class C { public string SourceName { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -423,14 +423,14 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty(nameof(A.SourceName), nameof(C.DestinationName))]
-            partial C MapUnrelated(A a);
+            private partial C MapUnrelated(A a);
 
             [IncludeMappingConfiguration(nameof(MapUnrelated))]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }",
-            "class C { public string DestinationName { get; set; } }"
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }",
+            "public class C { public string DestinationName { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.AllowAndIncludeAllDiagnostics);
@@ -442,12 +442,12 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [IncludeMappingConfiguration(nameof(@OtherMapper.MapOther))]
-            static partial B Map(A a);
+            private static partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }",
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }",
             """
-            class OtherMapper {
+            public class OtherMapper {
                 [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
                 public static partial B MapOther(A a);
             }
@@ -465,12 +465,12 @@ public class IncludeMappingConfigurationTest
             protected OtherMapper MyOtherMapper { get; } = new();
 
             [IncludeMappingConfiguration(nameof(@MyOtherMapper.MapOther))]
-            static partial B Map(A a);
+            private static partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }",
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }",
             """
-            class OtherMapper {
+            public class OtherMapper {
                 [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
                 public partial B MapOther(A a);
             }
@@ -488,12 +488,12 @@ public class IncludeMappingConfigurationTest
             private readonly OtherMapper _myOtherMapper = new();
 
             [IncludeMappingConfiguration(nameof(@_myOtherMapper.MapOther))]
-            static partial B Map(A a);
+            private static partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }",
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }",
             """
-            class OtherMapper {
+            public class OtherMapper {
                 [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
                 public partial B MapOther(A a);
             }
@@ -509,11 +509,11 @@ public class IncludeMappingConfigurationTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [IncludeMappingConfiguration("OtherNamespace.OtherMapper.MapOther")]
-            static partial B Map(A a);
+            private static partial B Map(A a);
             """,
             TestSourceBuilderOptions.InBlockScopedNamespace,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }"
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }"
         );
 
         source += TestSourceBuilder.CSharp(
@@ -522,7 +522,7 @@ public class IncludeMappingConfigurationTest
             {
                 using MapperNamespace;
 
-                class OtherMapper {
+                public class OtherMapper {
                     [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
                     public static partial B MapOther(A a);
                 }
@@ -541,12 +541,12 @@ public class IncludeMappingConfigurationTest
             protected OtherMapper MyOtherMapper { get; } = new();
 
             [IncludeMappingConfiguration("MyOtherMapper.MapOther")]
-            static partial B Map(A a);
+            private static partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }",
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }",
             """
-            class OtherMapper {
+            public class OtherMapper {
                 [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
                 public partial B MapOther(A a);
             }
@@ -564,12 +564,12 @@ public class IncludeMappingConfigurationTest
             private readonly OtherMapper _myOtherMapper = new();
 
             [IncludeMappingConfiguration("_myOtherMapper.MapOther")]
-            static partial B Map(A a);
+            private static partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }",
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }",
             """
-            class OtherMapper {
+            public class OtherMapper {
                 [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
                 public partial B MapOther(A a);
             }
