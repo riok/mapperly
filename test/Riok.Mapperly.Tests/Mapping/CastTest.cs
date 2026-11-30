@@ -639,7 +639,63 @@ public class CastTest
                 var target = new global::B();
                 if (source.PromoCode != null)
                 {
-                    target.PromoCode = (string)source.PromoCode;
+                    target.PromoCode = (string?)source.PromoCode;
+                }
+                else
+                {
+                    target.PromoCode = null;
+                }
+                return target;
+                """
+            );
+    }
+
+    [Fact]
+    public void NonNullableSourceToNullableTargetWithNullableReturningOperatorShouldCastToNullable()
+    {
+        var source = TestSourceBuilder.Mapping(
+            "Code",
+            "string?",
+            TestSourceBuilderOptions.AllConversions,
+            """
+            class Code
+            {
+                public string? Value { get; set; }
+                public static explicit operator string?(Code c) => c.Value;
+            }
+            """
+        );
+
+        TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("return (string?)source;");
+    }
+
+    [Fact]
+    public void NullableMemberWithDisallowNullImplicitOperatorShouldStillGuard()
+    {
+        var source = TestSourceBuilder.Mapping(
+            "A",
+            "B",
+            TestSourceBuilderOptions.AllConversions,
+            "class A { public Code? PromoCode { get; set; } }",
+            "class B { public string? PromoCode { get; set; } }",
+            """
+            class Code
+            {
+                public string Value { get; set; } = string.Empty;
+                public static implicit operator string?([System.Diagnostics.CodeAnalysis.DisallowNull] Code? c) => c?.Value;
+            }
+            """
+        );
+
+        TestHelper
+            .GenerateMapper(source)
+            .Should()
+            .HaveSingleMethodBody(
+                """
+                var target = new global::B();
+                if (source.PromoCode != null)
+                {
+                    target.PromoCode = (string?)source.PromoCode;
                 }
                 else
                 {
@@ -810,16 +866,9 @@ public class CastTest
     }
 
     [Fact]
-    public void NullableMemberToNonNullableTargetWithNullAcceptingOperator()
+    public void NullableMemberToNonNullableTargetWithNullableReturningNullAcceptingOperatorShouldStillGuard()
     {
         // https://github.com/riok/mapperly/issues/2317
-        // Documents current behavior for a nullable member mapped to a non-nullable target member
-        // through a null-accepting operator: RMG090 (nullable source type to non-nullable target type)
-        // still fires, but RMG089 (nullable source *value* to non-nullable target *value*) is suppressed,
-        // because the delegate mapping selected for this member is itself built against a nullable
-        // source with a non-nullable target (the rebuilt, guard-free cast), which matches the
-        // pre-existing "delegate already handles null" exemption in MemberMappingBuilder. This is
-        // pinned as-is; changing RMG089's suppression behavior is out of scope here.
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
@@ -839,10 +888,45 @@ public class CastTest
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
             .Should()
             .HaveDiagnostic(
-                DiagnosticDescriptors.NullableSourceTypeToNonNullableTargetType,
-                "Mapping the nullable source of type Code? to target of type string which is not nullable"
+                DiagnosticDescriptors.NullableSourceValueToNonNullableTargetValue,
+                "Mapping the nullable source property PromoCode of A to the target property PromoCode of B which is not nullable"
             )
             .HaveAssertedAllDiagnostics()
+            .HaveSingleMethodBody(
+                """
+                var target = new global::B();
+                if (source.PromoCode != null)
+                {
+                    target.PromoCode = (string?)source.PromoCode;
+                }
+                return target;
+                """
+            );
+    }
+
+    [Theory]
+    [InlineData("implicit")]
+    [InlineData("explicit")]
+    public void NullableMemberToNonNullableTargetWithNonNullReturningNullAcceptingOperatorShouldNotGuard(string conversion)
+    {
+        var source = TestSourceBuilder.Mapping(
+            "A",
+            "B",
+            TestSourceBuilderOptions.AllConversions,
+            "class A { public Code? PromoCode { get; set; } }",
+            "class B { public string PromoCode { get; set; } }",
+            $$"""
+            class Code
+            {
+                public string Value { get; set; } = string.Empty;
+                public static {{conversion}} operator string(Code? c) => c?.Value ?? string.Empty;
+            }
+            """
+        );
+
+        TestHelper
+            .GenerateMapper(source)
+            .Should()
             .HaveSingleMethodBody(
                 """
                 var target = new global::B();
@@ -850,6 +934,25 @@ public class CastTest
                 return target;
                 """
             );
+    }
+
+    [Fact]
+    public void NullableSourceWithNotNullReturningOperatorShouldUseOperatorForNull()
+    {
+        var source = TestSourceBuilder.Mapping(
+            "Code?",
+            "string",
+            TestSourceBuilderOptions.AllConversions,
+            """
+            class Code
+            {
+                [return: System.Diagnostics.CodeAnalysis.NotNull]
+                public static explicit operator string?(Code? c) => c is null ? "missing" : "found";
+            }
+            """
+        );
+
+        TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("return (string)source;");
     }
 
     [Fact]

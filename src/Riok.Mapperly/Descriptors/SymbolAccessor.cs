@@ -125,15 +125,36 @@ public class SymbolAccessor(CompilationContext compilationContext, INamedTypeSym
 
     public bool MayReturnNull(IMethodSymbol symbol, bool treatUnannotatedAsNullable = true)
     {
-        // only treat annotated as nullable
-        return symbol.ReturnNullableAnnotation.IsNullable(treatUnannotatedAsNullable)
+        var returnAttributes = symbol.GetReturnTypeAttributes();
+        var nullableReturnType =
+            symbol.ReturnNullableAnnotation.IsNullable(treatUnannotatedAsNullable)
             || symbol.ReturnType.IsNullableValueType()
-            || symbol.ReturnType.NullableAnnotation.IsNullable(treatUnannotatedAsNullable)
-            || TryHasAttribute<MaybeNullAttribute>(symbol.GetReturnTypeAttributes());
+            || symbol.ReturnType.NullableAnnotation.IsNullable(treatUnannotatedAsNullable);
+
+        // A nullable return type can only be narrowed to non-nullable by NotNull,
+        // a non-nullable return type can only be widened to nullable by MaybeNull,
+        // therefore at most one attribute lookup is required.
+        return nullableReturnType
+            ? !TryHasAttribute<NotNullAttribute>(returnAttributes)
+            : TryHasAttribute<MaybeNullAttribute>(returnAttributes);
     }
 
     public bool HasImplicitConversion(ITypeSymbol source, ITypeSymbol destination) =>
         Compilation.ClassifyConversion(source, destination).IsImplicit && (destination.IsNullable() || !source.IsNullable());
+
+    /// <summary>
+    /// Whether a user-defined conversion operator exists from <paramref name="source"/> to
+    /// <paramref name="target"/> whose parameter accepts <c>null</c> according to its effective write-nullability
+    /// and whose return value satisfies the target's nullability.
+    /// Such a conversion does not need a null guard for a nullable source.
+    /// </summary>
+    public bool HasNullAcceptingUserDefinedConversion(ITypeSymbol source, ITypeSymbol target) =>
+        IsNullAcceptingUserDefinedConversion(Compilation.ClassifyConversion(source, target), target);
+
+    internal bool IsNullAcceptingUserDefinedConversion(Conversion conversion, ITypeSymbol target) =>
+        conversion is { IsUserDefined: true, MethodSymbol: { Parameters: [var parameter] } method }
+        && IsWriteNullable(parameter)
+        && (target.IsNullable() || !MayReturnNull(method, treatUnannotatedAsNullable: false));
 
     /// <summary>
     /// Returns true when a conversion form the <paramref name="sourceType"/>
