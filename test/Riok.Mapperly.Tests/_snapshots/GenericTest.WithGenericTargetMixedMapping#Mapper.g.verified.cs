@@ -4,7 +4,7 @@
 public partial class Mapper
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    partial TTarget Map<TTarget>(object source)
+    private partial TTarget Map<TTarget>(object source)
     {
         return source switch
         {
@@ -15,7 +15,7 @@ public partial class Mapper
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    partial global::B MapToBInternal(global::A source)
+    private partial global::B MapToBInternal(global::A source)
     {
         var target = new global::B();
         target.Value = source.Value;
@@ -23,7 +23,7 @@ public partial class Mapper
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    partial global::D MapToD(global::C source)
+    private partial global::D MapToD(global::C source)
     {
         var target = new global::D(source.Value1);
         return target;

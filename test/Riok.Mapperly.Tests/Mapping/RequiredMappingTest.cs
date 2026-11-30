@@ -115,7 +115,7 @@ public class RequiredMappingTest
     public void MethodAttributeRequiredMappingSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.Source)] partial B Map(A source);",
+            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.Source)] private partial B Map(A source);",
             "class A { public int Value { get; set; } public int UnmappedSource { get; set; } }",
             "class B { public int Value { get; set; } public int UnmappedTarget { get; set; } }"
         );
@@ -141,7 +141,7 @@ public class RequiredMappingTest
     public void MethodAttributeRequiredMappingTarget()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.Target)] partial B Map(A source);",
+            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.Target)] private partial B Map(A source);",
             "class A { public int Value { get; set; } public int UnmappedSource { get; set; } }",
             "class B { public int Value { get; set; } public int UnmappedTarget { get; set; } }"
         );
@@ -167,7 +167,7 @@ public class RequiredMappingTest
     public void MethodAttributeRequiredMappingBoth()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.Both)] partial B Map(A source);",
+            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.Both)] private partial B Map(A source);",
             "class A { public int Value { get; set; } public int UnmappedSource { get; set; } }",
             "class B { public int Value { get; set; } public int UnmappedTarget { get; set; } }"
         );
@@ -197,7 +197,7 @@ public class RequiredMappingTest
     public void MethodAttributeRequiredMappingNone()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.None)] partial B Map(A source);",
+            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.None)] private partial B Map(A source);",
             "class A { public int Value { get; set; } public int UnmappedSource { get; set; } }",
             "class B { public int Value { get; set; } public int UnmappedTarget { get; set; } }"
         );
@@ -219,7 +219,7 @@ public class RequiredMappingTest
     public void MethodAttributeOverridesClass()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.Target)] partial B Map(A source);",
+            "[MapperRequiredMappingAttribute(RequiredMappingStrategy.Target)] private partial B Map(A source);",
             TestSourceBuilderOptions.WithRequiredMappingStrategy(RequiredMappingStrategy.Source),
             "class A { public int Value { get; set; } public int UnmappedSource { get; set; } }",
             "class B { public int Value { get; set; } public int UnmappedTarget { get; set; } }"

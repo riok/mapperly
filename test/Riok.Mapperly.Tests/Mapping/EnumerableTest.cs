@@ -331,8 +331,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IReadOnlyCollection<int> Value { get; } }",
-            "class B { public List<int> Value { get; } }"
+            "public class A { public IReadOnlyCollection<int> Value { get; } }",
+            "public class B { public List<int> Value { get; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -356,8 +356,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IEnumerable<int> Value { get; } }",
-            "class B { public Stack<long> Value { get; } }"
+            "public class A { public IEnumerable<int> Value { get; } }",
+            "public class B { public Stack<long> Value { get; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -384,8 +384,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IEnumerable<int> Value { get; } }",
-            "class B { public Queue<long> Value { get; } }"
+            "public class A { public IEnumerable<int> Value { get; } }",
+            "public class B { public Queue<long> Value { get; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -412,8 +412,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IEnumerable<int> Value { get; } }",
-            "class B { public Stack<int> Value { get; set; } }"
+            "public class A { public IEnumerable<int> Value { get; } }",
+            "public class B { public Stack<int> Value { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -433,8 +433,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IEnumerable<int> Value { get; } }",
-            "class B { public Queue<int> Value { get; set; } }"
+            "public class A { public IEnumerable<int> Value { get; } }",
+            "public class B { public Queue<int> Value { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -454,8 +454,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IEnumerable<int> Value { get; } }",
-            "class B { public Stack<long> Value { get; set; } }"
+            "public class A { public IEnumerable<int> Value { get; } }",
+            "public class B { public Stack<long> Value { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -477,8 +477,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IEnumerable<int> Value { get; } }",
-            "class B { public Queue<long> Value { get; set; } }"
+            "public class A { public IEnumerable<int> Value { get; } }",
+            "public class B { public Queue<long> Value { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -517,8 +517,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public int[] Value { get; set;} }",
-            "class B { public IReadOnlyCollection<string> Value { get; set; } }"
+            "public class A { public int[] Value { get; set;} }",
+            "public class B { public IReadOnlyCollection<string> Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -537,8 +537,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public int[] Value { get; set;} }",
-            "class B { public ICollection<string> Value { get; set; } }"
+            "public class A { public int[] Value { get; set;} }",
+            "public class B { public ICollection<string> Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -558,8 +558,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public int[] Value { get; set;} }",
-            "class B { public List<string> Value { get; set; } }"
+            "public class A { public int[] Value { get; set;} }",
+            "public class B { public List<string> Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -571,8 +571,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public ICollection<int> Value { get; set;} }",
-            "class B { public IReadOnlyCollection<string> Value { get; set; } }"
+            "public class A { public ICollection<int> Value { get; set;} }",
+            "public class B { public IReadOnlyCollection<string> Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -584,10 +584,10 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public C[] Value { get; set;} }",
-            "class B { public D[] Value { get; set; } }",
-            "class C { public string Value { get; set; } }",
-            "class D { public string Value { get; set; } }"
+            "public class A { public C[] Value { get; set;} }",
+            "public class B { public D[] Value { get; set; } }",
+            "public class C { public string Value { get; set; } }",
+            "public class D { public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -599,8 +599,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public ICollection<int> Value { get; } }",
-            "class B { public ICollection<long>? Value { get; } }"
+            "public class A { public ICollection<int> Value { get; } }",
+            "public class B { public ICollection<long>? Value { get; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -612,8 +612,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public ICollection<int> Value { get; } }",
-            "class B { public ICollection<long>? Value { get; } }"
+            "public class A { public ICollection<int> Value { get; } }",
+            "public class B { public ICollection<long>? Value { get; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -625,8 +625,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public ICollection<int>? Value { get; } }",
-            "class B { public ICollection<long>? Value { get; } }"
+            "public class A { public ICollection<int>? Value { get; } }",
+            "public class B { public ICollection<long>? Value { get; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -638,8 +638,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public ICollection<int>? Value { get; } }",
-            "class B { public ICollection<long> Value { get; } }"
+            "public class A { public ICollection<int>? Value { get; } }",
+            "public class B { public ICollection<long> Value { get; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -651,8 +651,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public ICollection<int> Value { get; } }",
-            "class B { public ICollection<long> Value { get; } }"
+            "public class A { public ICollection<int> Value { get; } }",
+            "public class B { public ICollection<long> Value { get; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -698,8 +698,8 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public ICollection<int> Value { get; } }",
-            "class B { public int[] Value { get; } }"
+            "public class A { public ICollection<int> Value { get; } }",
+            "public class B { public int[] Value { get; } }"
         );
 
         TestHelper
@@ -720,31 +720,32 @@ public class EnumerableTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            public partial BList Map(AList source);
+            public partial BList MapToList(AList source);
             public partial BListAgain Map(AListAgain source);
-            public partial BReadOnlyCollection Map(AList source);
-            public partial BCustomCollection Map(AList source);
-            public partial BCollection Map(AList source);g
+            public partial BReadOnlyCollection MapListToReadOnlyCollection(AList source);
+            public partial BCustomCollection MapListToCustomCollection(AList source);
+            public partial BCollection MapListToCollection(AList source);
             public partial BReadOnlyCollection Map(AReadOnlyCollection source);
             public partial BCustomCollection Map(ACustomReadOnlyCollection source);
             public partial BCollection Map(ACollection source);
             public partial BCustomCollection Map(ACustomCollection source);
             """,
-            "record AList(List<C> Values);",
-            "record AListAgain(List<C> Values);",
-            "record AReadOnlyCollection(IReadOnlyCollection<C> Values);",
-            "record ACustomReadOnlyCollection(CustomReadOnlyCollection<C> Values);",
-            "record ACollection(ICollection<C> Values);",
-            "record ACustomCollection(CustomCollection<C> Values);",
-            "record BList(List<D> Values);",
-            "record BListAgain(List<D> Values);",
-            "record BReadOnlyCollection(IReadOnlyCollection<D> Values);",
-            "record BCollection(ICollection<D> Values);",
-            "record BCustomCollection(CustomCollection<D> Values);",
-            "public class CustomReadOnlyCollection<T> : IReadOnlyCollection<T> { public void Add(T item) {} }",
-            "public class CustomCollection<T> : ICollection<T> { public void Add(T item) {} }",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record AList(List<C> Values);",
+            "public record AListAgain(List<C> Values);",
+            "public record AReadOnlyCollection(IReadOnlyCollection<C> Values);",
+            "public record ACustomReadOnlyCollection(ICustomReadOnlyCollection<C> Values);",
+            "public record ACollection(ICollection<C> Values);",
+            "public record ACustomCollection(ICustomCollection<C> Values);",
+            "public record BList(List<D> Values);",
+            "public record BListAgain(List<D> Values);",
+            "public record BReadOnlyCollection(IReadOnlyCollection<D> Values);",
+            "public record BCollection(ICollection<D> Values);",
+            "public record BCustomCollection(CustomCollection<D> Values);",
+            "public interface ICustomReadOnlyCollection<T> : IReadOnlyCollection<T>;",
+            "public interface ICustomCollection<T> : ICollection<T>;",
+            "public class CustomCollection<T> : List<T>;",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -767,9 +768,9 @@ public class EnumerableTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IEnumerable<int> Value { get; } }",
-            "class B { public List<C?> Value { get; set; } }",
-            "class C { private C() {} }"
+            "public class A { public IEnumerable<int> Value { get; } }",
+            "public class B { public List<C?> Value { get; set; } }",
+            "public class C { private C() {} }"
         );
 
         return TestHelper.VerifyGenerator(source);

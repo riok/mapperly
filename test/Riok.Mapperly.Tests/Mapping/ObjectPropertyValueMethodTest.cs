@@ -10,7 +10,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("GuidValue", Use = nameof(NewGuid))] partial B Map(A source);
+            [MapValue("GuidValue", Use = nameof(NewGuid))] private partial B Map(A source);
             Guid NewGuid() => Guid.NewGuid();
             """,
             "class A;",
@@ -98,7 +98,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Nested.Value", Use = nameof(NewGuid))] partial B Map(A source);
+            [MapValue("Nested.Value", Use = nameof(NewGuid))] private partial B Map(A source);
             Guid NewGuid() => Guid.NewGuid();
             """,
             "class A;",
@@ -123,7 +123,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("GuidValue", Use = nameof(NewGuid))] partial B Map(A source);
+            [MapValue("GuidValue", Use = nameof(NewGuid))] private partial B Map(A source);
             Guid NewGuid() => Guid.NewGuid();
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.Private),
@@ -148,7 +148,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Nested.Value", Use = nameof(NewGuid))] partial B Map(A source);
+            [MapValue("Nested.Value", Use = nameof(NewGuid))] private partial B Map(A source);
             Guid NewGuid() => Guid.NewGuid();
             """,
             TestSourceBuilderOptions.WithMemberVisibility(MemberVisibility.All),
@@ -174,7 +174,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("GuidValue", Use = nameof(NewId))] partial B Map(A source);
+            [MapValue("GuidValue", Use = nameof(NewId))] private partial B Map(A source);
             int NewId() => 1;
             """,
             "class A;",
@@ -202,7 +202,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildC))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildC))] private partial B Map(A source);
             C? BuildC() => new C();
             """,
             "class A;",
@@ -231,7 +231,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildC))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildC))] private partial B Map(A source);
             C BuildC() => new C();
             """,
             "class A;",
@@ -256,7 +256,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildC))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildC))] private partial B Map(A source);
             C? BuildC() => C.C1;
             """,
             "class A;",
@@ -281,7 +281,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildC))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildC))] private partial B Map(A source);
             C BuildC() => C.C1;
             """,
             "class A;",
@@ -306,7 +306,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildC))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildC))] private partial B Map(A source);
             System.Nullable<C> BuildC() => C.C1;
             """,
             "class A;",
@@ -336,7 +336,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildC))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildC))] private partial B Map(A source);
             #nullable disable
             C BuildC() => new C();
             #nullable enable
@@ -363,7 +363,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", 10, Use = nameof(NewValue))] partial B Map(A source);
+            [MapValue("Value", 10, Use = nameof(NewValue))] private partial B Map(A source);
             int NewValue() => 11;
             """,
             "class A;",
@@ -388,7 +388,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("GuidValue", Use = nameof(NewGuid))] partial B Map(A source);
+            [MapValue("GuidValue", Use = nameof(NewGuid))] private partial B Map(A source);
             """,
             "class A;",
             "class B { public Guid GuidValue { get; set; } }"
@@ -415,7 +415,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("GuidValue", Use = nameof(NewGuid))] partial B Map(A source);
+            [MapValue("GuidValue", Use = nameof(NewGuid))] private partial B Map(A source);
             async Task<Guid> NewGuid() => await Task.FromResult(Guid.NewGuid());
             """,
             "class A;",
@@ -615,7 +615,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildValue))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildValue))] private partial B Map(A source);
             string? BuildValue() => null;
             """,
             "class A;",
@@ -643,7 +643,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildValue))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildValue))] private partial B Map(A source);
             string BuildValue() => "hello";
             """,
             "class A;",
@@ -673,7 +673,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildValue))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildValue))] private partial B Map(A source);
             [return: System.Diagnostics.CodeAnalysis.MaybeNull]
             string BuildValue() => "hello";
             """,
@@ -696,7 +696,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildValue))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildValue))] private partial B Map(A source);
             [return: System.Diagnostics.CodeAnalysis.MaybeNull]
             string BuildValue() => null!;
             """,
@@ -725,7 +725,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildValue))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildValue))] private partial B Map(A source);
             string? BuildValue() => null;
             """,
             "class A;",
@@ -755,7 +755,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildValue))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildValue))] private partial B Map(A source);
             string BuildValue() => "hello";
             """,
             "class A;",
@@ -785,7 +785,7 @@ public class ObjectPropertyValueMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            [MapValue("Value", Use = nameof(BuildValue))] partial B Map(A source);
+            [MapValue("Value", Use = nameof(BuildValue))] private partial B Map(A source);
             [return: System.Diagnostics.CodeAnalysis.MaybeNull]
             string BuildValue() => null!;
             """,

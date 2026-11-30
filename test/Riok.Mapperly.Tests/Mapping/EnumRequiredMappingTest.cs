@@ -12,8 +12,8 @@ public class EnumRequiredMappingTest
             "E1",
             "E2",
             TestSourceBuilderOptions.WithRequiredMappingStrategy(RequiredMappingStrategy.None),
-            "enum E1 { V1, V2, V3 }",
-            "enum E2 { V1 = 1, V2 = 2, V4 = 4 }"
+            "public enum E1 { V1, V2, V3 }",
+            "public enum E2 { V1 = 1, V2 = 2, V4 = 4 }"
         );
 
         TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("return (global::E2)source;");
@@ -26,8 +26,8 @@ public class EnumRequiredMappingTest
             "E1",
             "E2",
             TestSourceBuilderOptions.WithRequiredEnumMappingStrategy(RequiredMappingStrategy.Source, RequiredMappingStrategy.None),
-            "enum E1 { V1, V2, V3 }",
-            "enum E2 { V1, V2 }"
+            "public enum E1 { V1, V2, V3 }",
+            "public enum E2 { V1, V2 }"
         );
 
         TestHelper
@@ -45,8 +45,8 @@ public class EnumRequiredMappingTest
             "E1",
             "E2",
             TestSourceBuilderOptions.WithRequiredMappingStrategy(RequiredMappingStrategy.Source),
-            "enum E1 { V1, V2, V3 }",
-            "enum E2 { V1, V2 }"
+            "public enum E1 { V1, V2, V3 }",
+            "public enum E2 { V1, V2 }"
         );
 
         TestHelper
@@ -68,8 +68,8 @@ public class EnumRequiredMappingTest
                 RequiredMappingStrategy = RequiredMappingStrategy.Source,
                 EnumMappingStrategy = EnumMappingStrategy.ByName,
             },
-            "enum E1 { V1, V2, V3 }",
-            "enum E2 { V1, V2 }"
+            "public enum E1 { V1, V2, V3 }",
+            "public enum E2 { V1, V2 }"
         );
 
         TestHelper
@@ -96,8 +96,8 @@ public class EnumRequiredMappingTest
             "E1",
             "E2",
             TestSourceBuilderOptions.WithRequiredEnumMappingStrategy(RequiredMappingStrategy.Target, RequiredMappingStrategy.None),
-            "enum E1 { V1, V2 }",
-            "enum E2 { V1, V2, V3 }"
+            "public enum E1 { V1, V2 }",
+            "public enum E2 { V1, V2, V3 }"
         );
 
         TestHelper
@@ -115,8 +115,8 @@ public class EnumRequiredMappingTest
             "E1",
             "E2",
             TestSourceBuilderOptions.WithRequiredMappingStrategy(RequiredMappingStrategy.Target),
-            "enum E1 { V1, V2 }",
-            "enum E2 { V1, V2, V3 }"
+            "public enum E1 { V1, V2 }",
+            "public enum E2 { V1, V2, V3 }"
         );
 
         TestHelper
@@ -138,8 +138,8 @@ public class EnumRequiredMappingTest
                 RequiredMappingStrategy = RequiredMappingStrategy.Target,
                 EnumMappingStrategy = EnumMappingStrategy.ByName,
             },
-            "enum E1 { V1, V2 }",
-            "enum E2 { V1, V2, V3 }"
+            "public enum E1 { V1, V2 }",
+            "public enum E2 { V1, V2, V3 }"
         );
 
         TestHelper
@@ -166,8 +166,8 @@ public class EnumRequiredMappingTest
             "E1",
             "E2",
             TestSourceBuilderOptions.WithRequiredMappingStrategy(RequiredMappingStrategy.None),
-            "enum E1 { V1, V2, V3 }",
-            "enum E2 { V1, V2, V4 }"
+            "public enum E1 { V1, V2, V3 }",
+            "public enum E2 { V1, V2, V4 }"
         );
 
         TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("return (global::E2)source;");
@@ -179,8 +179,8 @@ public class EnumRequiredMappingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "[MapperRequiredMapping(RequiredMappingStrategy.None)] public partial E2 Map(E1 source);",
             TestSourceBuilderOptions.WithRequiredMappingStrategy(RequiredMappingStrategy.Source),
-            "enum E1 { V1, V2, V3 }",
-            "enum E2 { V1, V2, V4 }"
+            "public enum E1 { V1, V2, V3 }",
+            "public enum E2 { V1, V2, V4 }"
         );
 
         TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("return (global::E2)source;");

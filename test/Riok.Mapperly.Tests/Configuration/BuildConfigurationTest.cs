@@ -10,8 +10,8 @@ public class BuildConfigurationTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "public partial B Map(A source);",
-            "class A { public string Value { get; set; } }",
-            "class B { public string Value2 { get; set; } }"
+            "public class A { public string Value { get; set; } }",
+            "public class B { public string Value2 { get; set; } }"
         );
 
         var options = TestHelperOptions.Default with
@@ -26,7 +26,7 @@ public class BuildConfigurationTest
     [Fact]
     public void BooleanShouldBeConfigurableByBuild()
     {
-        var source = TestSourceBuilder.MapperWithBodyAndTypes("public partial A[] Map(A[] source);", "class A { }");
+        var source = TestSourceBuilder.MapperWithBodyAndTypes("public partial A[] Map(A[] source);", "public class A { }");
 
         var options = TestHelperOptions.Default with
         {
@@ -51,7 +51,7 @@ public class BuildConfigurationTest
     [Fact]
     public void WarningIsReportedForInvalidBuildConfiguration()
     {
-        var source = TestSourceBuilder.MapperWithBodyAndTypes("public partial A[] Map(A[] source);", "class A { }");
+        var source = TestSourceBuilder.MapperWithBodyAndTypes("public partial A[] Map(A[] source);", "public class A { }");
 
         var options = TestHelperOptions.Default with
         {
@@ -107,7 +107,11 @@ public class BuildConfigurationTest
     [Fact]
     public void FlagsEnumShouldBeConfigurableByPipe()
     {
-        var source = TestSourceBuilder.MapperWithBodyAndTypes("public partial B Map(A source);", "class A { }", "class B { }");
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            "public partial B Map(A source);",
+            "public class A { }",
+            "public class B { }"
+        );
 
         var options = TestHelperOptions.Default with
         {
@@ -124,7 +128,11 @@ public class BuildConfigurationTest
     [Fact]
     public void FlagsEnumShouldBeConfigurableByComma()
     {
-        var source = TestSourceBuilder.MapperWithBodyAndTypes("public partial B Map(A source);", "class A { }", "class B { }");
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            "public partial B Map(A source);",
+            "public class A { }",
+            "public class B { }"
+        );
 
         var options = TestHelperOptions.Default with
         {
@@ -141,7 +149,11 @@ public class BuildConfigurationTest
     [Fact]
     public void EnumShouldBeConfigurableByInt()
     {
-        var source = TestSourceBuilder.MapperWithBodyAndTypes("public partial B Map(A source);", "class A { }", "class B { }");
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            "public partial B Map(A source);",
+            "public class A { }",
+            "public class B { }"
+        );
 
         // RequiredMappingStrategy.Source is 1
         var options = TestHelperOptions.Default with

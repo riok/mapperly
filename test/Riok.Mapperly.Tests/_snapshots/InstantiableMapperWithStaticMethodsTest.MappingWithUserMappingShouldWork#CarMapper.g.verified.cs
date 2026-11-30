@@ -4,7 +4,7 @@
 public partial class CarMapper
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    static partial global::D MapToD(global::A value)
+    private static partial global::D MapToD(global::A value)
     {
         var target = new global::D(MapToE(value.Value1));
         return target;

@@ -4,7 +4,7 @@
 public partial class Mapper
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BList Map(global::AList source)
+    public partial global::BList MapToList(global::AList source)
     {
         var target = new global::BList(MapToListOfD(source.Values));
         return target;
@@ -18,21 +18,21 @@ public partial class Mapper
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BReadOnlyCollection Map(global::AList source)
+    public partial global::BReadOnlyCollection MapListToReadOnlyCollection(global::AList source)
     {
         var target = new global::BReadOnlyCollection(MapToDArray(source.Values));
         return target;
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BCustomCollection Map(global::AList source)
+    public partial global::BCustomCollection MapListToCustomCollection(global::AList source)
     {
         var target = new global::BCustomCollection(MapToCustomCollectionOfD(source.Values));
         return target;
     }
 
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    public partial global::BCollection Map(global::AList source)
+    public partial global::BCollection MapListToCollection(global::AList source)
     {
         var target = new global::BCollection(MapToListOfD(source.Values));
         return target;
@@ -101,6 +101,7 @@ public partial class Mapper
     private global::CustomCollection<global::D> MapToCustomCollectionOfD(global::System.Collections.Generic.IReadOnlyCollection<global::C> source)
     {
         var target = new global::CustomCollection<global::D>();
+        target.EnsureCapacity(source.Count);
         foreach (var item in source)
         {
             target.Add(MapToD(item));
@@ -123,6 +124,7 @@ public partial class Mapper
     private global::CustomCollection<global::D> MapToCustomCollectionOfD1(global::System.Collections.Generic.ICollection<global::C> source)
     {
         var target = new global::CustomCollection<global::D>();
+        target.EnsureCapacity(source.Count);
         foreach (var item in source)
         {
             target.Add(MapToD(item));

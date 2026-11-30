@@ -5,11 +5,11 @@
 {
     [UserMapping(Default = true)]
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial B Map(A src, int value);
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-partial E MapNested(D src);
+private partial B Map(A src, int value);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+private partial E MapNested(D src);
 */
- : (11,4)-(12,32),
+ : (11,4)-(12,40),
       Message: The mapping method Map has additional parameters and therefore cannot be a default mapping,
       Severity: Error,
       Descriptor: {
@@ -23,12 +23,12 @@ partial E MapNested(D src);
     },
     {
       Location: /*
-partial B Map(A src, int value);
-partial E MapNested(D src);
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+private partial B Map(A src, int value);
+private partial E MapNested(D src);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (13,0)-(13,27),
+ : (13,0)-(13,35),
       Message: The member Value on the mapping target type B was not found on the mapping source type A,
       Severity: Warning,
       WarningLevel: 1,

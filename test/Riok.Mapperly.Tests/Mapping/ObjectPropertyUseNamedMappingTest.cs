@@ -18,7 +18,7 @@ public class ObjectPropertyUseNamedMappingTest
             private string ModifyString2(string source) => source + "-modified2";
             """,
             """
-            class A
+            public class A
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -26,7 +26,7 @@ public class ObjectPropertyUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -50,8 +50,8 @@ public class ObjectPropertyUseNamedMappingTest
             private string ModifyString(string source) => source + "-modified";
             private string ModifyString2(string source) => source + "-modified2";
             """,
-            "record A(string StringValue, string StringValue1, string StringValue2);",
-            "record B(string StringValue, string StringValue1, string StringValue2);"
+            "public record A(string StringValue, string StringValue1, string StringValue2);",
+            "public record B(string StringValue, string StringValue1, string StringValue2);"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -72,7 +72,7 @@ public class ObjectPropertyUseNamedMappingTest
             private string ModifyString2(string source) => source + "-modified2";
             """,
             """
-            class A
+            public class A
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -80,7 +80,7 @@ public class ObjectPropertyUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -109,7 +109,7 @@ public class ObjectPropertyUseNamedMappingTest
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
             """
-            class A
+            public class A
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -117,7 +117,7 @@ public class ObjectPropertyUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public string StringValue { get; set; }
                 public string StringValue1 { get; set; }
@@ -138,8 +138,8 @@ public class ObjectPropertyUseNamedMappingTest
             private string MyMapping(string value) => value + "-mod";
             private string MyMapping(int value) => value.ToString();
             """,
-            "record A(string V);",
-            "record B(string V);"
+            "public record A(string V);",
+            "public record B(string V);"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -166,8 +166,8 @@ public class ObjectPropertyUseNamedMappingTest
             public partial B Map(A source);
             private string MyMapping(string value) => value + "-mod";
             """,
-            "record A(string V);",
-            "record B(string V);"
+            "public record A(string V);",
+            "public record B(string V);"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -191,8 +191,8 @@ public class ObjectPropertyUseNamedMappingTest
             public partial B Map(A source);
             private string MyMapping(string value) => value + "-mod";
             """,
-            "record A(int V);",
-            "record B(string V);"
+            "public record A(int V);",
+            "public record B(string V);"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -216,8 +216,8 @@ public class ObjectPropertyUseNamedMappingTest
             public partial B Map(A source);
             private string MyMapping(byte value) => value + "-mod";
             """,
-            "record A(object V);",
-            "record B(string V);"
+            "public record A(object V);",
+            "public record B(string V);"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -250,8 +250,8 @@ public class ObjectPropertyUseNamedMappingTest
             public partial B Map(A source);
             private string MyMapping(string value) => "100" + value;
             """,
-            "record A(string V);",
-            "record B(int V);"
+            "public record A(string V);",
+            "public record B(int V);"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -275,8 +275,8 @@ public class ObjectPropertyUseNamedMappingTest
             public partial B Map(A source);
             private object MyMapping(string value) => value + "-mod";
             """,
-            "record A(string V);",
-            "record B(byte V);"
+            "public record A(string V);",
+            "public record B(byte V);"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -307,8 +307,8 @@ public class ObjectPropertyUseNamedMappingTest
             public partial B Map(A source);
             private string MyMapping(string value) => "100" + value;
             """,
-            "record A(int V);",
-            "record B(int V);"
+            "public record A(int V);",
+            "public record B(int V);"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -344,7 +344,7 @@ public class ObjectPropertyUseNamedMappingTest
             private partial D MapToDDefault(C source);
             """,
             """
-            class A
+            public class A
             {
                 public C Value { get; set; }
                 public C Value2 { get; set; }
@@ -352,15 +352,15 @@ public class ObjectPropertyUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public D Value { get; set; }
                 public D Value2 { get; set; }
                 public D ValueDefault { get; set; }
             }
             """,
-            "record C(int Value);",
-            "record D(string Value);"
+            "public record C(int Value);",
+            "public record D(string Value);"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -376,9 +376,9 @@ public class ObjectPropertyUseNamedMappingTest
             [UserMapping(Default = false)]
             public C? ToC(string name) => new C(name);
             """,
-            "class A { public string? Name { get; set; } }",
-            "class B { public C Value { get; set; } }",
-            "record C(string Name);"
+            "public class A { public string? Name { get; set; } }",
+            "public class B { public C Value { get; set; } }",
+            "public record C(string Name);"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -397,14 +397,14 @@ public class ObjectPropertyUseNamedMappingTest
                 => source ?? "(null)";
             """,
             """
-            class A
+            public class A
             {
                 public string? Value { get; }
                 public string? Value2 { get; }
             }
             """,
             """
-            class B
+            public class B
             {
                 public string Value { set; }
                 public string Value2 { set; }
@@ -571,9 +571,9 @@ public class ObjectPropertyUseNamedMappingTest
             private void ModifyValue2(Value source, Value target) {}
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
-            "class Value { public int V {get;set;} }",
+            "public class Value { public int V {get;set;} }",
             """
-            class A
+            public class A
             {
                 public Value Value { get; set; }
                 public Value Value1 { get; set; }
@@ -581,7 +581,7 @@ public class ObjectPropertyUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public Value Value { get; set; }
                 public Value Value1 { get; set; }
@@ -607,7 +607,7 @@ public class ObjectPropertyUseNamedMappingTest
             private void MapV2(List<string> source, List<string> target) {}
             """,
             """
-            class A
+            public class A
             {
                 public List<string> Values { get; } = [];
                 public List<string> Values1 { get; } = [];
@@ -615,7 +615,7 @@ public class ObjectPropertyUseNamedMappingTest
             }
             """,
             """
-            class B
+            public class B
             {
                 public List<string> Values { get; } = [];
                 public List<string> Values1 { get; } = [];
@@ -694,10 +694,10 @@ public class ObjectPropertyUseNamedMappingTest
             [MapProperty(nameof(A.Value), nameof(B.Value), Use = nameof(@OtherMapper.ModifyString)]
             private static partial B Map(A source);
             """,
-            "record A(string Value);",
-            "record B(string Value);",
+            "public record A(string Value);",
+            "public record B(string Value);",
             """
-            class OtherMapper
+            public class OtherMapper
             {
                 public static string ModifyString(string source) => source + "-externally-modified";
             }
@@ -716,10 +716,10 @@ public class ObjectPropertyUseNamedMappingTest
             private static partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
-            "record A(string Value);",
-            "record B(string Value);",
+            "public record A(string Value);",
+            "public record B(string Value);",
             """
-            class OtherMapper
+            public class OtherMapper
             {
                 public static string ModifyString(string source) => source + "-externally-modified";
             }
@@ -738,15 +738,15 @@ public class ObjectPropertyUseNamedMappingTest
             private static partial B Map(A source);
             """,
             TestSourceBuilderOptions.InBlockScopedNamespace,
-            "record A(string Value);",
-            "record B(string Value);"
+            "public record A(string Value);",
+            "public record B(string Value);"
         );
 
         source += TestSourceBuilder.CSharp(
             """
             namespace OtherNamespace
             {
-                class OtherMapper
+                public class OtherMapper
                 {
                     public static string ModifyString(string source) => source + "-externally-modified";
                 }
@@ -767,10 +767,10 @@ public class ObjectPropertyUseNamedMappingTest
             [MapProperty(nameof(A.Value), nameof(B.Value), Use = nameof(@mapper.ModifyString)]
             private partial B Map(A source);
             """,
-            "record A(string Value);",
-            "record B(string Value);",
+            "public record A(string Value);",
+            "public record B(string Value);",
             """
-            class OtherMapper
+            public class OtherMapper
             {
                 public string ModifyString(string source) => source + "-externally-modified";
             }
@@ -792,10 +792,10 @@ public class ObjectPropertyUseNamedMappingTest
 
             public string ModifyString(string source) => source + "-modified";
             """,
-            "record A(string Value);",
-            "record B(string Value);",
+            "public record A(string Value);",
+            "public record B(string Value);",
             """
-            class OtherMapper
+            public class OtherMapper
             {
                 public string ModifyString(string source) => source + "-externally-modified";
             }
@@ -813,9 +813,9 @@ public class ObjectPropertyUseNamedMappingTest
             [MapProperty(nameof(A.Value), nameof(B.Value), Use = nameof(@OtherMapper.ModifyString)]
             private static partial B Map(A source);
             """,
-            "record A(string Value);",
-            "record B(string Value);",
-            "class OtherMapper;"
+            "public record A(string Value);",
+            "public record B(string Value);",
+            "public class OtherMapper;"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -831,9 +831,9 @@ public class ObjectPropertyUseNamedMappingTest
             [MapProperty(nameof(A.Value), nameof(B.Value), Use = nameof(@mapper.ModifyString)]
             private partial B Map(A source);
             """,
-            "record A(string Value);",
-            "record B(string Value);",
-            "class OtherMapper;"
+            "public record A(string Value);",
+            "public record B(string Value);",
+            "public class OtherMapper;"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -847,8 +847,8 @@ public class ObjectPropertyUseNamedMappingTest
             [MapProperty(nameof(A.Value), nameof(B.Value), Use = nameof(@mapper.ModifyString)]
             private partial B Map(A source);
             """,
-            "record A(string Value);",
-            "record B(string Value);"
+            "public record A(string Value);",
+            "public record B(string Value);"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -863,8 +863,8 @@ public class ObjectPropertyUseNamedMappingTest
             private static partial B Map(A source);
             """,
             TestSourceBuilderOptions.InBlockScopedNamespace,
-            "record A(string Value);",
-            "record B(string Value);"
+            "public record A(string Value);",
+            "public record B(string Value);"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -881,17 +881,17 @@ public class ObjectPropertyUseNamedMappingTest
             private Dictionary<string, string> MapValues(C source) => source.Values;
             """,
             """
-            class A
+            public class A
             {
                 public C Value { get; set; }
             }
-            class C
+            public class C
             {
                 public Dictionary<string, string> Values { get; set; }
             }
             """,
             """
-            class B
+            public class B
             {
                 public Dictionary<string, string> Values { get; set; }
             }
@@ -920,17 +920,17 @@ public class ObjectPropertyUseNamedMappingTest
             private Dictionary<string, string> MapValues(C source) => source.Values;
             """,
             """
-            class A
+            public class A
             {
                 public C Value { get; set; }
             }
-            class C
+            public class C
             {
                 public Dictionary<string, string> Values { get; set; }
             }
             """,
             """
-            class B
+            public class B
             {
                 public Dictionary<string, string> Values { get; } = new();
             }
@@ -954,7 +954,7 @@ public class ObjectPropertyUseNamedMappingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Item.Value", "Value", Use = nameof(MapNonNullable))]
-            partial B Map(A source);
+            private partial B Map(A source);
             int MapNullable(int? source) => source ?? -1;
             int MapNonNullable(int source) => source + 1;
             """,
@@ -962,9 +962,9 @@ public class ObjectPropertyUseNamedMappingTest
             {
                 ThrowOnMappingNullMismatch = true,
             },
-            "record A(C? Item);",
-            "record C(int Value);",
-            "record B(int Value);"
+            "public record A(C? Item);",
+            "public record C(int Value);",
+            "public record B(int Value);"
         );
 
         TestHelper

@@ -313,6 +313,7 @@ public class QueryableProjectionUserImplementedTest
 
             private static int MapValue(int? value) => value ?? 0;
             """,
+            TestSourceBuilderOptions.AsStatic,
             "public record A(int? Value);",
             "public record B(int Value);"
         );
@@ -333,6 +334,7 @@ public class QueryableProjectionUserImplementedTest
             [UserMapping(Default = false)]
             private static decimal? MapValue(decimal? value) => value ?? 1;
             """,
+            TestSourceBuilderOptions.AsStatic,
             "public class A { public decimal? Value { get; set; } }",
             "public class B { public decimal? Value { get; set; } }"
         );
@@ -353,6 +355,7 @@ public class QueryableProjectionUserImplementedTest
             [UserMapping(Default = false)]
             private static decimal MapValue(decimal? value) => value ?? 1;
             """,
+            TestSourceBuilderOptions.AsStatic,
             "public class A { public decimal? Value { get; set; } }",
             "public class B { public decimal? Value { get; set; } }"
         );
@@ -536,6 +539,7 @@ public class QueryableProjectionUserImplementedTest
 
             private static int MapId(Blog blog) => blog.Posts.Count(x => x.Id == blog.Posts.Count);
             """,
+            TestSourceBuilderOptions.AsStatic,
             "public record Blog(System.Collections.Generic.List<Post> Posts);",
             "public record Post(int Id);",
             "public record BlogDto(int Id);"
@@ -556,6 +560,7 @@ public class QueryableProjectionUserImplementedTest
 
             private static int MapId(Blog blog) => blog.Posts.Where(x => x.Id > 0).Count(x => x.Id == blog.Posts.Count);
             """,
+            TestSourceBuilderOptions.AsStatic,
             "public record Blog(System.Collections.Generic.List<Post> Posts);",
             "public record Post(int Id);",
             "public record BlogDto(int Id);"

@@ -55,16 +55,16 @@ public class DictionaryTest
     public Task DictionaryToDictionaryWithNonNullableKeyAndValueDeepCloningInDisabledNullableContext()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source)",
+            "private partial B Map(A source)",
             TestSourceBuilderOptions.WithDeepCloning,
             """
-            class A
+            public class A
             {
                 public Dictionary<string, string> Value { get; set; }
             }
             """,
             """
-            class B
+            public class B
             {
                 public Dictionary<string, string> Value { get; set; }
             }
@@ -233,10 +233,10 @@ public class DictionaryTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "record A(Dictionary<int, List<C>> Dict);",
-            "record B(Dictionary<int, List<D>> Dict);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(Dictionary<int, List<C>> Dict);",
+            "public record B(Dictionary<int, List<D>> Dict);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -337,8 +337,8 @@ public class DictionaryTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public Dictionary<string, string> Values { get; } }",
-            "class B { public C Values { get; } }",
+            "public class A { public Dictionary<string, string> Values { get; } }",
+            "public class B { public C Values { get; } }",
             """
             public class C : IDictionary<string, string>
             {
@@ -374,7 +374,7 @@ public class DictionaryTest
             """
             [ObjectFactory]
             A CreateA() => new();
-            partial A Map(Dictionary<string, string> source);
+            private partial A Map(Dictionary<string, string> source);
             """,
             """
             public class A : IDictionary<string, string>
@@ -411,7 +411,7 @@ public class DictionaryTest
             """
             [ObjectFactory]
             A CreateA() => new();
-            partial A Map(Dictionary<string, string> source);
+            private partial A Map(Dictionary<string, string> source);
             """,
             """
             public class A : IDictionary<string, string>
@@ -446,8 +446,8 @@ public class DictionaryTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public IReadOnlyDictionary<string, string> Values { get; } }",
-            "class B { public IReadOnlyDictionary<string, string> Values { get; } }"
+            "public class A { public IReadOnlyDictionary<string, string> Values { get; } }",
+            "public class B { public IReadOnlyDictionary<string, string> Values { get; } }"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -489,8 +489,8 @@ public class DictionaryTest
             "A",
             "B",
             TestSourceBuilderOptions.WithDisabledMappingConversion(MappingConversionType.Dictionary),
-            "class A { public Dictionary<long, long> Value { get; } }",
-            "class B { public Dictionary<int, int> Value { get; } }"
+            "public class A { public Dictionary<long, long> Value { get; } }",
+            "public class B { public Dictionary<int, int> Value { get; } }"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -509,31 +509,32 @@ public class DictionaryTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            public partial BDictionary Map(ADictionary source);
+            public partial BDictionary MapToDictionary(ADictionary source);
             public partial BDictionaryAgain Map(ADictionaryAgain source);
-            public partial BReadOnlyDictionary Map(ADictionary source);
-            public partial BCustomDictionary Map(ADictionary source);
-            public partial BDictionary Map(ADictionary source);g
+            public partial BReadOnlyDictionary MapDictionaryToReadOnly(ADictionary source);
+            public partial BCustomDictionary MapDictionaryToCustom(ADictionary source);
+            public partial BMutableDictionary MapDictionaryToMutable(ADictionary source);
             public partial BReadOnlyDictionary Map(AReadOnlyDictionary source);
             public partial BCustomDictionary Map(ACustomReadOnlyDictionary source);
-            public partial BDictionary Map(ADictionary source);
+            public partial BMutableDictionary Map(AMutableDictionary source);
             public partial BCustomDictionary Map(ACustomDictionary source);
             """,
-            "record ADictionary(Dictionary<int, C> Values);",
-            "record ADictionaryAgain(Dictionary<int, C> Values);",
-            "record AReadOnlyDictionary(IReadOnlyDictionary<int, C> Values);",
-            "record ACustomReadOnlyDictionary(CustomReadOnlyDictionary<C> Values);",
-            "record ADictionary(IDictionary<int, C> Values);",
-            "record ACustomDictionary(CustomDictionary<C> Values);",
-            "record BDictionary(Dictionary<int, D> Values);",
-            "record BDictionaryAgain(Dictionary<int, D> Values);",
-            "record BReadOnlyDictionary(IReadOnlyDictionary<int, D> Values);",
-            "record BDictionary(IDictionary<int, D> Values);",
-            "record BCustomDictionary(CustomDictionary<D> Values);",
-            "public class CustomReadOnlyDictionary<T> : IReadOnlyDictionary<int, T>;",
-            "public class CustomDictionary<T> : IDictionary<int, T>;",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record ADictionary(Dictionary<int, C> Values);",
+            "public record ADictionaryAgain(Dictionary<int, C> Values);",
+            "public record AReadOnlyDictionary(IReadOnlyDictionary<int, C> Values);",
+            "public record ACustomReadOnlyDictionary(ICustomReadOnlyDictionary<C> Values);",
+            "public record AMutableDictionary(IDictionary<int, C> Values);",
+            "public record ACustomDictionary(ICustomDictionary<C> Values);",
+            "public record BDictionary(Dictionary<int, D> Values);",
+            "public record BDictionaryAgain(Dictionary<int, D> Values);",
+            "public record BReadOnlyDictionary(IReadOnlyDictionary<int, D> Values);",
+            "public record BMutableDictionary(IDictionary<int, D> Values);",
+            "public record BCustomDictionary(CustomDictionary<D> Values);",
+            "public interface ICustomReadOnlyDictionary<T> : IReadOnlyDictionary<int, T>;",
+            "public interface ICustomDictionary<T> : IDictionary<int, T>;",
+            "public class CustomDictionary<T> : Dictionary<int, T>;",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
 
         return TestHelper.VerifyGenerator(source);

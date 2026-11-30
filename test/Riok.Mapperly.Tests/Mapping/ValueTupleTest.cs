@@ -236,7 +236,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreSource("C")]
-            partial (int, string) Map((int A, string B, int C) source);
+            private partial (int, string) Map((int A, string B, int C) source);
             """
         );
 
@@ -256,7 +256,7 @@ public class ValueTupleTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial (int, string) Map((int A, string B, int C) source);
+            private partial (int, string) Map((int A, string B, int C) source);
             """
         );
 
@@ -282,7 +282,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreSource("Item3")]
-            partial (int, string) Map((int A, string B, int) source);
+            private partial (int, string) Map((int A, string B, int) source);
             """
         );
 
@@ -303,7 +303,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreSource("A")]
-            partial (int, int) Map(B source);
+            private partial (int, int) Map(B source);
             """,
             "public class B { public int Item1 { get;set;} public int A { get; set; } public int Item2 {get;set;} }"
         );
@@ -325,7 +325,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreSource("Item3")]
-            partial (int, string) Map((int A, string B, int C) source);
+            private partial (int, string) Map((int A, string B, int C) source);
             """
         );
 
@@ -347,7 +347,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreSource("D")]
-            partial (int, string) Map((int A, string B) source);
+            private partial (int, string) Map((int A, string B) source);
             """
         );
 
@@ -369,7 +369,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreSource("A")]
-            partial (int, int) Map((int, int A) source);
+            private partial (int, int) Map((int, int A) source);
             """
         );
 
@@ -391,7 +391,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreTarget("A")]
-            partial (int, int A) Map((string, int A) source);
+            private partial (int, int A) Map((string, int A) source);
             """
         );
 
@@ -417,7 +417,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreTarget("Item1")]
-            partial (int, int A) Map((string, int A) source);
+            private partial (int, int A) Map((string, int A) source);
             """
         );
 
@@ -440,7 +440,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreTarget("B")]
-            partial (int, int A) Map((string, int) source);
+            private partial (int, int A) Map((string, int) source);
             """
         );
 
@@ -462,7 +462,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapperIgnoreTarget("Item3")]
-            partial (int, int A) Map((string, int) source);
+            private partial (int, int A) Map((string, int) source);
             """
         );
 
@@ -486,7 +486,7 @@ public class ValueTupleTest
             [MapProperty("C", "A")]
             [MapProperty("Item3", "Item2")]
             [MapperIgnoreSource("B")]
-            partial (int A, int) Map((int B, int C, int) source);
+            private partial (int A, int) Map((int B, int C, int) source);
             """
         );
 
@@ -630,7 +630,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Item2", "Item1")]
-            partial (int A, int B) Map((int C, int D) source);
+            private partial (int A, int B) Map((int C, int D) source);
             """
         );
 
@@ -650,7 +650,7 @@ public class ValueTupleTest
         var source = TestSourceBuilder.MapperWithBody(
             """
             private partial (string A, string B) Map((int, int) src);
-            private partial (string A, string B) Map((int B, int A) src);
+            private partial (string A, string B) MapNamedTuple((int B, int A) src);
             """
         );
 
@@ -706,7 +706,7 @@ public class ValueTupleTest
             [Mapper]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -736,7 +736,7 @@ public class ValueTupleTest
             [Mapper]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );
@@ -759,7 +759,7 @@ public class ValueTupleTest
             [Mapper]
             public partial class Mapper
             {
-                partial B Map(A source);
+                private partial B Map(A source);
             }
             """
         );

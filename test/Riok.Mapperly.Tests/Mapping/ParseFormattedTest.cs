@@ -44,7 +44,7 @@ public class ParseFormattedTest
             private partial C Map(A source);
             """,
             "class A { public string BValue { get; set; } }",
-            "class B { public static A Parse(string v, System.IFormatProvider? f) => new(); }",
+            "class B { public static B Parse(string v, System.IFormatProvider? f) => new(); }",
             "class C { public B BValue { get; set; } }"
         );
 

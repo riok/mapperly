@@ -9,13 +9,13 @@ public class NamedMappingTest
             """
             [NamedMapping("CustomName")]
             [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]
-            partial B MapOther(A a);
+            private partial B MapOther(A a);
 
             [IncludeMappingConfiguration("CustomName")]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }"
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -33,8 +33,8 @@ public class NamedMappingTest
             [IncludeMappingConfiguration("CustomName")]
             public partial B Map(A source);
             """,
-            "class A { public string Source { get; set; } }",
-            "class B { public string Target { get; set; } }"
+            "public class A { public string Source { get; set; } }",
+            "public class B { public string Target { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -46,13 +46,13 @@ public class NamedMappingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapValue(nameof(B.Value), Use = "CustomGetValue")]
-            partial B Map(A a);
+            private partial B Map(A a);
 
             [NamedMapping("CustomGetValue")]
             string GetValue() => "C1";
             """,
-            "class A { }",
-            "class B { public string Value { get; set; } }"
+            "public class A { }",
+            "public class B { public string Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -70,8 +70,8 @@ public class NamedMappingTest
             [UserMapping(Default = false)]
             private string ModifyString(string source) => source + "-modified";
             """,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -89,8 +89,8 @@ public class NamedMappingTest
             private string ModifyString(string source) => source + "-modified";
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -108,10 +108,10 @@ public class NamedMappingTest
             private void CopyString(C source, D target) => target.StringValue = source.StringValue + "-modified";
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
-            "class A { public C Value { get; set; } }",
-            "class B { public D Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public D Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -123,14 +123,14 @@ public class NamedMappingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FullName), Use = "CustomToFullName")]
-            partial B Map(A source);
+            private partial B Map(A source);
 
             [NamedMapping("CustomToFullName")]
             [UserMapping(Default = false)]
             string ToFullName(A x) => $"{x.FirstName} {x.LastName}";
             """,
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
-            "class B { public string FullName { get; set; } }"
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class B { public string FullName { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -145,15 +145,15 @@ public class NamedMappingTest
             public partial B Map(A source);
             """,
             TestSourceBuilderOptions.InBlockScopedNamespace,
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         source += TestSourceBuilder.CSharp(
             """
             namespace OtherNamespace
             {
-                class OtherMapper
+                public class OtherMapper
                 {
                     [NamedMapping("CustomModifyString")]
                     [UserMapping(Default = false)]
@@ -172,18 +172,18 @@ public class NamedMappingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FullName), Use = "OtherNamespace.OtherMapper.CustomToFullName")]
-            static partial B Map(A source);
+            private static partial B Map(A source);
             """,
             TestSourceBuilderOptions.InBlockScopedNamespace,
-            "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
-            "class B { public string FullName { get; set; } }"
+            "public class A { public string FirstName { get; set; } public string LastName { get; set; } }",
+            "public class B { public string FullName { get; set; } }"
         );
 
         source += TestSourceBuilder.CSharp(
             """
             namespace OtherNamespace
             {
-                class OtherMapper
+                public class OtherMapper
                 {
                     [NamedMapping("CustomToFullName")]
                     [UserMapping(Default = false)]
@@ -202,17 +202,17 @@ public class NamedMappingTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [IncludeMappingConfiguration("OtherNamespace.OtherMapper.CustomName")]
-            partial B Map(A a);
+            private partial B Map(A a);
             """,
-            "class A { public string SourceName { get; set; } }",
-            "class B { public string DestinationName { get; set; } }"
+            "public class A { public string SourceName { get; set; } }",
+            "public class B { public string DestinationName { get; set; } }"
         );
 
         source += TestSourceBuilder.CSharp(
             """
             namespace OtherNamespace
             {
-                class OtherMapper
+                public class OtherMapper
                 {
                     [NamedMapping("CustomName")]
                     [MapProperty(nameof(A.SourceName), nameof(B.DestinationName))]

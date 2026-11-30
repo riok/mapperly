@@ -8,7 +8,7 @@ public class ObjectPropertyIgnoreTest
     public void WithIgnoredSourceAndTargetPropertyShouldIgnore()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreSource(nameof(A.IntValue))] [MapperIgnoreTarget(nameof(B.IntValue))] partial B Map(A source);",
+            "[MapperIgnoreSource(nameof(A.IntValue))] [MapperIgnoreTarget(nameof(B.IntValue))] private partial B Map(A source);",
             "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
             "class B { public string StringValue { get; set; }  public int IntValue { get; set; } }"
         );
@@ -53,7 +53,7 @@ public class ObjectPropertyIgnoreTest
     public void WithIgnoredSourcePropertyShouldIgnoreAndGenerateDiagnostics()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreSource(nameof(A.IntValue))] partial B Map(A source);",
+            "[MapperIgnoreSource(nameof(A.IntValue))] private partial B Map(A source);",
             "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
             "class B { public string StringValue { get; set; }  public int IntValue { get; set; } }"
         );
@@ -79,7 +79,7 @@ public class ObjectPropertyIgnoreTest
     public void WithIgnoredTargetPropertyShouldIgnoreAndGenerateDiagnostics()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreTarget(nameof(B.IntValue))] partial B Map(A source);",
+            "[MapperIgnoreTarget(nameof(B.IntValue))] private partial B Map(A source);",
             "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
             "class B { public string StringValue { get; set; }  public int IntValue { get; set; } }"
         );
@@ -105,7 +105,7 @@ public class ObjectPropertyIgnoreTest
     public void WithNotFoundIgnoredTargetPropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreTarget(\"not_found\")] partial B Map(A source);",
+            "[MapperIgnoreTarget(\"not_found\")] private partial B Map(A source);",
             "class A { }",
             "class B { }"
         );
@@ -127,7 +127,7 @@ public class ObjectPropertyIgnoreTest
     public void WithNotFoundIgnoredSourcePropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreSource(\"not_found\")] partial B Map(A source);",
+            "[MapperIgnoreSource(\"not_found\")] private partial B Map(A source);",
             "class A { }",
             "class B { }"
         );
@@ -149,7 +149,7 @@ public class ObjectPropertyIgnoreTest
     public void WithNestedIgnoredSourceAndTargetPropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreSource(\"StringValue.Value\")] [MapperIgnoreTarget(\"StringValue.Value\")] partial B Map(A source);",
+            "[MapperIgnoreSource(\"StringValue.Value\")] [MapperIgnoreTarget(\"StringValue.Value\")] private partial B Map(A source);",
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
         );

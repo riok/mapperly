@@ -8,7 +8,7 @@ public class EnumFallbackValueTest
     public void EnumByNameWithFallbackShouldSwitch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = true, FallbackValue = E2.Unknown)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = true, FallbackValue = E2.Unknown)] private partial E2 ToE1(E1 source);",
             "enum E1 {A, B, C, D}",
             "enum E2 {Unknown = -1, A = 100, B, C, d}"
         );
@@ -34,7 +34,7 @@ public class EnumFallbackValueTest
     public void EnumByValueCheckDefinedWithFallback()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined, FallbackValue = E2.Unknown)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined, FallbackValue = E2.Unknown)] private partial E2 ToE1(E1 source);",
             "enum E1 {A, B, C}",
             "enum E2 {Unknown = -1, A, B, C}"
         );
@@ -51,7 +51,7 @@ public class EnumFallbackValueTest
     public void FlagsEnumByValueCheckDefinedWithFallback()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined, FallbackValue = E2.Unknown)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByValueCheckDefined, FallbackValue = E2.Unknown)] private partial E2 ToE1(E1 source);",
             "enum E1 {A = 1 << 0, B = 1 << 1, C = 1 << 2}",
             "[Flags] enum E2 {Unknown = -1, A = 1 << 0, B = 1 << 1, C = 1 << 2}"
         );
@@ -68,7 +68,7 @@ public class EnumFallbackValueTest
     public void EnumByValueWithFallbackShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByValue, FallbackValue = E2.Unknown)] partial E2 ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByValue, FallbackValue = E2.Unknown)] private partial E2 ToE1(E1 source);",
             "enum E1 {A, B, C, D, E}",
             "enum E2 {Unknown = -1, A, B, C, D, E}"
         );
@@ -90,7 +90,7 @@ public class EnumFallbackValueTest
     public void StringToEnumFallbackValueShouldSwitchIgnoreCase()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = true, FallbackValue = E1.Unknown)] partial E1 ToE1(string source);",
+            "[MapEnum(EnumMappingStrategy.ByName, IgnoreCase = true, FallbackValue = E1.Unknown)] private partial E1 ToE1(string source);",
             "enum E1 {Unknown = -1, A, B, C}"
         );
         TestHelper
@@ -113,7 +113,7 @@ public class EnumFallbackValueTest
     public void StringToEnumShouldSwitch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName, FallbackValue = E1.Unknown)] partial E1 ToE1(string source);",
+            "[MapEnum(EnumMappingStrategy.ByName, FallbackValue = E1.Unknown)] private partial E1 ToE1(string source);",
             "enum E1 {Unknown = -1, A, B, C}"
         );
         TestHelper
@@ -136,7 +136,7 @@ public class EnumFallbackValueTest
     public void EnumToStringFallbackValueShouldSwitch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName, FallbackValue = \"_unknown\")] partial string ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByName, FallbackValue = \"_unknown\")] private partial string ToE1(E1 source);",
             "enum E1 {Unknown = -1, A, B, C}"
         );
         TestHelper
@@ -160,7 +160,7 @@ public class EnumFallbackValueTest
     public void EnumToStringWithNamingStrategyFallbackValueShouldSwitch()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapEnum(EnumMappingStrategy.ByName, NamingStrategy = EnumNamingStrategy.CamelCase, FallbackValue = \"unknown\")] partial string ToE1(E1 source);",
+            "[MapEnum(EnumMappingStrategy.ByName, NamingStrategy = EnumNamingStrategy.CamelCase, FallbackValue = \"unknown\")] private partial string ToE1(E1 source);",
             "enum E1 {Unknown = -1, A, B, C}"
         );
         TestHelper

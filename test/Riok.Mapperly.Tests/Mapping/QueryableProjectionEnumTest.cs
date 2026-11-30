@@ -90,10 +90,10 @@ public class QueryableProjectionEnumTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
+            private partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
 
             [MapEnumValue(C.Value2, D.Value2)]
-            partial D MapEnum(C src);
+            private partial D MapEnum(C src);
             """,
             TestSourceBuilderOptions.Default with
             {
@@ -133,10 +133,10 @@ public class QueryableProjectionEnumTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
+            private partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
 
             [MapperNoExpressionInlining]
-            partial D MapEnum(C src);
+            private partial D MapEnum(C src);
             """,
             TestSourceBuilderOptions.Default with
             {
@@ -171,11 +171,11 @@ public class QueryableProjectionEnumTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<D> Map(System.Linq.IQueryable<C> q);
+            private partial System.Linq.IQueryable<D> Map(System.Linq.IQueryable<C> q);
 
             [MapperNoExpressionInlining]
             [MapEnum(EnumMappingStrategy.ByName)]
-            partial D MapEnum(C source);
+            private partial D MapEnum(C source);
             """,
             "enum C { Value1 = 1, Value2 = 2 }",
             "enum D { Value1 = 10, Value2 = 20 }"
@@ -198,10 +198,10 @@ public class QueryableProjectionEnumTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<D> Map(System.Linq.IQueryable<C> q);
+            private partial System.Linq.IQueryable<D> Map(System.Linq.IQueryable<C> q);
 
             [MapEnum(EnumMappingStrategy.ByName)]
-            partial D MapEnum(C source);
+            private partial D MapEnum(C source);
             """,
             TestSourceBuilderOptions.Default with
             {

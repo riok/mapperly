@@ -12,10 +12,10 @@ public class ObjectPropertyNestedTest
             [MapProperty(new [] {"Value", "IntValue"}, new [] {"Value", "StringValue"})]
             public partial B Map(A source);
             """,
-            "class A { public C Value { get; set; } }",
-            "class B { public D Value { get; set; } }",
-            "class C { public int IntValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public D Value { get; set; } }",
+            "public class C { public int IntValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -38,10 +38,10 @@ public class ObjectPropertyNestedTest
             [MapProperty(new [] {"Value", "IntValue"}, new [] {"Value", "StringValue"})]
             public partial B Map(A source);
             """,
-            "class A { public C? Value { get; set; } }",
-            "class B { public D? Value { get; set; } }",
-            "class C { public int IntValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }"
+            "public class A { public C? Value { get; set; } }",
+            "public class B { public D? Value { get; set; } }",
+            "public class C { public int IntValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -73,10 +73,10 @@ public class ObjectPropertyNestedTest
             [MapProperty(new [] {"Value", "IntValue"}, new [] {"Value", "StringValue"})]
             public partial B Map(A source);
             """,
-            "class A { public C Value { get; set; } }",
-            "class B { public D Value { get; set; } }",
-            "class C { public int IntValue { get; init; } }",
-            "class D { public string StringValue { get; init; } }"
+            "public class A { public C Value { get; set; } }",
+            "public class B { public D Value { get; set; } }",
+            "public class C { public int IntValue { get; init; } }",
+            "public class D { public string StringValue { get; init; } }"
         );
 
         TestHelper

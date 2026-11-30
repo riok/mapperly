@@ -4,7 +4,7 @@
 public partial class Mapper
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-    partial global::B<int> Map(global::A<int> source)
+    private partial global::B<int> Map(global::A<int> source)
     {
         var target = new global::B<int>();
         if (BAccessor<int>.GetNested(target) == null)

@@ -8,7 +8,7 @@ public class ObjectPropertyFromSourceTest
     public void WithManualMappedProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapPropertyFromSource(nameof(B.Value)] partial B Map(A source);",
+            "[MapPropertyFromSource(nameof(B.Value)] private partial B Map(A source);",
             "class A { }",
             "class B { public A Value { get; set; } }"
         );
@@ -29,7 +29,7 @@ public class ObjectPropertyFromSourceTest
     public void WithManualMappedNotFoundTargetPropertyShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapPropertyFromSource(\"Value\")] partial B Map(A source);",
+            "[MapPropertyFromSource(\"Value\")] private partial B Map(A source);",
             "class A { public string StringValue { get; set; } }",
             "class B { public string StringValue { get; set; } }"
         );
@@ -51,7 +51,7 @@ public class ObjectPropertyFromSourceTest
             """
             [MapPropertyFromSource(nameof(B.Time), StringFormat = "HH:mm:ss")]
             [MapPropertyFromSource(nameof(B.Date), StringFormat = "yyyy-MM-dd")]
-            partial B Map(DateTime source);",
+            private partial B Map(DateTime source);",
             """,
             "class B { public string Time { get; set; } public string Date { get; set; } }"
         );
@@ -74,7 +74,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FloatValue), Use = nameof(MakeFloat)]
-            partial B Map(A source);
+            private partial B Map(A source);
 
             [UserMapping(Default = false)]
             float MakeFloat(A x) => 3f * x.IntValue + x.Offset;
@@ -101,7 +101,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.Value)]
-            partial B Map(A source);
+            private partial B Map(A source);
 
             [UserMapping(Default = true)]
             C ConvertAToC(A x) => new C { FloatValue = 3f * x.IntValue + x.Offset };
@@ -127,7 +127,7 @@ public class ObjectPropertyFromSourceTest
     public void ToConstructorParameter()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapPropertyFromSource(\"value\")] partial B Map(A source);",
+            "[MapPropertyFromSource(\"value\")] private partial B Map(A source);",
             "class A { }",
             "class B { public B(A value) {} }"
         );
@@ -147,7 +147,7 @@ public class ObjectPropertyFromSourceTest
     public void ToConstructorParameterWithProperties()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapPropertyFromSource(\"value\")] partial B Map(A source);",
+            "[MapPropertyFromSource(\"value\")] private partial B Map(A source);",
             "class A { public int IntValue { get; set; } public int IntValue2 { get; set;} }",
             "class B { public B(A value, int intValue) { public int IntValue2 { get; set; } } }"
         );
@@ -168,7 +168,7 @@ public class ObjectPropertyFromSourceTest
     public void ToInitOnlyProperty()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapPropertyFromSource(nameof(B.Value))] partial B Map(A source);",
+            "[MapPropertyFromSource(nameof(B.Value))] private partial B Map(A source);",
             "class A { }",
             "class B { public A Value { get; init; } }"
         );
@@ -191,7 +191,7 @@ public class ObjectPropertyFromSourceTest
     public void ToTuple()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapPropertyFromSource(\"Original\")] partial (int IntValue, A Original) Map(A source);",
+            "[MapPropertyFromSource(\"Original\")] private partial (int IntValue, A Original) Map(A source);",
             "class A { public int IntValue { get; set; } }"
         );
 
@@ -210,7 +210,7 @@ public class ObjectPropertyFromSourceTest
     public void NullableNestedPropertyWithMemberNameOfSource()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapPropertyFromSource(nameof(B.Value))] partial B Map(A? source);",
+            "[MapPropertyFromSource(nameof(B.Value))] private partial B Map(A? source);",
             new TestSourceBuilderOptions { ThrowOnMappingNullMismatch = false },
             "class A { }",
             "class B { public A? Value { get; set; } }"
@@ -241,7 +241,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FullName), Use = nameof(@OtherMapper.ToFullName))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
             "class B { public string FullName { get; set; } }",
@@ -262,7 +262,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FullName), Use = nameof(@OtherMapper.ToFullName))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
@@ -286,7 +286,7 @@ public class ObjectPropertyFromSourceTest
             OtherMapper mapper = new();
 
             [MapPropertyFromSource(nameof(B.FullName), Use = nameof(@mapper.ToFullName))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
             "class B { public string FullName { get; set; } }",
@@ -309,7 +309,7 @@ public class ObjectPropertyFromSourceTest
             OtherMapper Mapper { get; } = new();
 
             [MapPropertyFromSource(nameof(B.FullName), Use = nameof(@Mapper.ToFullName))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
             "class B { public string FullName { get; set; } }",
@@ -332,7 +332,7 @@ public class ObjectPropertyFromSourceTest
             OtherMapper Property { get; } = new();
 
             [MapPropertyFromSource(nameof(B.FullName), Use = "Property.ToFullName")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
             "class B { public string FullName { get; set; } }",
@@ -353,7 +353,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FullName), Use = "OtherNamespace.OtherMapper.ToFullName")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.InBlockScopedNamespace,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
@@ -381,7 +381,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FullName), Use = nameof(@OtherMapper.ToFullName))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
             "class B { public string FullName { get; set; } }",
@@ -399,7 +399,7 @@ public class ObjectPropertyFromSourceTest
             OtherMapper mapper = new();
 
             [MapPropertyFromSource(nameof(B.FullName), Use = nameof(@mapper.ToFullName))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
             "class B { public string FullName { get; set; } }",
@@ -415,7 +415,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FullName), Use = nameof(@mapper.ToFullName))]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
             "class B { public string FullName { get; set; } }"
@@ -430,7 +430,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.FullName), Use = "OtherNamespace.OtherMapper.ToFullName")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.InBlockScopedNamespace,
             "class A { public string FirstName { get; set; } public string LastName { get; set; } }",
@@ -446,7 +446,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.Value), Use = nameof(BuildValue))]
-            partial B Map(A source);
+            private partial B Map(A source);
 
             [return: System.Diagnostics.CodeAnalysis.MaybeNull]
             string BuildValue(A a) => a.Name;
@@ -484,7 +484,7 @@ public class ObjectPropertyFromSourceTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapPropertyFromSource(nameof(B.Value), Use = nameof(BuildValue))]
-            partial B Map(A source);
+            private partial B Map(A source);
 
             [return: System.Diagnostics.CodeAnalysis.MaybeNull]
             string BuildValue(A a) => a.Name;

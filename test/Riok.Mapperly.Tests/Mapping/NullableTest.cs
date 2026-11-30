@@ -194,7 +194,7 @@ public class NullableTest
     public void ToTargetShouldNotGenerateEmptyIfStatement()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source)",
+            "private partial B Map(A source)",
             "class A { public C Value { get; set; } }",
             "class B { public D? Value { get; } }",
             "class C { public int Id { get; set; } }",

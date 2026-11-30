@@ -11,7 +11,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -37,7 +37,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -64,7 +64,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private OtherMapper otherMapper { get; } = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -179,7 +179,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -205,7 +205,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -231,7 +231,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -257,7 +257,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             private partial BExternal MapInternal(AExternal source);
             """,
             "record A(AExternal Value);",
@@ -284,7 +284,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             private BExternal MapInternal(AExternal source) => new BExternal();
             """,
             "record A(AExternal Value);",
@@ -311,7 +311,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper? _otherMapper;
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -342,7 +342,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper;
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -370,7 +370,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper;
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
             "record A(AExternal Value);",
@@ -397,7 +397,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper;
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
             "record A(AExternal Value);",
@@ -424,7 +424,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper;
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.WithDisabledAutoUserMappings,
             "record A(AExternal Value);",
@@ -454,10 +454,10 @@ public class UseMapperTest
 
             private readonly ExternalMapper _externalMapper = new();
 
-            partial B Map(A source);
+            private partial B Map(A source);
 
             [MapProperty("Value", "Value", Use = nameof(@_externalMapper.ExplicitMap)]
-            partial B MapOther(A source);
+            private partial B MapOther(A source);
             """,
             "record A(int Value);",
             "record B(int Value);",
@@ -492,10 +492,10 @@ public class UseMapperTest
             $"""
             [UseMapper(NoExpressionInlining = true)]
             {mapperMember}
-            partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
+            private partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
 
             [MapProperty("Value", "Value", Use = nameof(@_other.MapEnum))]
-            partial B MapObject(A source);
+            private partial B MapObject(A source);
             """,
             "class A { public C Value { get; set; } }",
             "class B { public D Value { get; set; } }",
@@ -536,7 +536,7 @@ public class UseMapperTest
             """
             [UseMapper(NoExpressionInlining = true)]
             private readonly OtherMapper _other = new();
-            partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
+            private partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
             """,
             "class A { public string Value { get; set; } }",
             "class B { public string Value { get; set; } }",

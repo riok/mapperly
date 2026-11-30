@@ -10,8 +10,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string stringValue) {} { public int IntValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(string stringValue) {} { public int IntValue { get; set; } }"
         );
 
         TestHelper
@@ -32,8 +32,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string stringValue) {} { }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(string stringValue) {} { }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -45,8 +45,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string stringValue, int intValue = 10) {} }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(string stringValue, int intValue = 10) {} }"
         );
 
         TestHelper
@@ -66,8 +66,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string stringValue, int intValue2 = 10) {} public int IntValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(string stringValue, int intValue2 = 10) {} public int IntValue { get; set; } }"
         );
 
         TestHelper
@@ -88,8 +88,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } public int IntValue3 { get; set; } }",
-            "class B { public B(string stringValue, int intValue2 = 10, int intValue = 20) {} public int IntValue3 { get; set; } }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } public int IntValue3 { get; set; } }",
+            "public class B { public B(string stringValue, int intValue2 = 10, int intValue = 20) {} public int IntValue3 { get; set; } }"
         );
 
         TestHelper
@@ -110,8 +110,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string x) { } public B(string stringValue, int intvalue) { } public B(string stringValue) { } { public int IntValue { get; set; } "
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(string x) { } public B(string stringValue, int intvalue) { } public B(string stringValue) { } { public int IntValue { get; set; } "
         );
 
         TestHelper
@@ -131,8 +131,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { private B(){} }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { private B(){} }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -144,8 +144,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string StringValue9){} public int IntValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(string StringValue9){} public int IntValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -157,8 +157,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { [MapperConstructor] public B(string StringValue9){} public B(string StringValue) {} public int IntValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { [MapperConstructor] public B(string StringValue9){} public B(string StringValue) {} public int IntValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -170,8 +170,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string x) { } [MapperConstructor] public B(string stringValue) { } public B() { } { public string StringValue { get; set; } public int IntValue { get; set; } "
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(int x) { } [MapperConstructor] public B(string stringValue) { } public B() { } public string StringValue { get; set; } public int IntValue { get; set; } }"
         );
 
         TestHelper
@@ -192,8 +192,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string x) { } public B(string stringValue, int intvalue) { } public B() { } { public string StringValue { get; set; } public int IntValue { get; set; } "
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(string x) { } public B(string stringValue, int intvalue) { } public B() { } { public string StringValue { get; set; } public int IntValue { get; set; } "
         );
 
         TestHelper
@@ -215,8 +215,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { [Obsolete] public B(string stringValue, int intValue) { } public B(string stringValue) { } { public string StringValue { get; set; } public int IntValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { [Obsolete] public B(string stringValue, int intValue) { } public B(string stringValue) { } { public string StringValue { get; set; } public int IntValue { get; set; } }"
         );
 
         TestHelper
@@ -260,8 +260,8 @@ public class ObjectPropertyConstructorResolverTest
             "A",
             "B",
             TestSourceBuilderOptions.PreferParameterizedConstructors,
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "class B { public B(string stringValue, int intvalue) { } public B( int intvalue) { } public B() { } { public string StringValue { get; set; } public int IntValue { get; set; } "
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public class B { public B(string stringValue, int intvalue) { } public B( int intvalue) { } public B() { } { public string StringValue { get; set; } public int IntValue { get; set; } "
         );
 
         TestHelper
@@ -281,8 +281,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "record A(string StringValue) { public int IntValue { get; set; } }",
-            "record B(string StringValue) { public int IntValue { get; set; } "
+            "public record A(string StringValue) { public int IntValue { get; set; } }",
+            "public record B(string StringValue) { public int IntValue { get; set; } "
         );
 
         TestHelper
@@ -303,8 +303,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
-            "record B(string StringValue) { public int IntValue { get; set; } "
+            "public class A { public string StringValue { get; set; } public int IntValue { get; set; } }",
+            "public record B(string StringValue) { public int IntValue { get; set; } "
         );
 
         TestHelper
@@ -341,9 +341,9 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "record A(C? Nested);",
-            "record B(string NestedValue);",
-            "record C(string Value);"
+            "public record A(C? Nested);",
+            "public record B(string NestedValue);",
+            "public record C(string Value);"
         );
 
         TestHelper
@@ -368,10 +368,10 @@ public class ObjectPropertyConstructorResolverTest
     public void RecordToFlattenedRecordNullablePathWithCustomMapping()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);" + "string StrConversion(string? s) => s ?? \"\";",
-            "record A(C? Nested);",
-            "record B(string NestedValue);",
-            "record C(string Value);"
+            "private partial B Map(A source);" + "string StrConversion(string? s) => s ?? \"\";",
+            "public record A(C? Nested);",
+            "public record B(string NestedValue);",
+            "public record C(string Value);"
         );
 
         TestHelper
@@ -399,10 +399,10 @@ public class ObjectPropertyConstructorResolverTest
             {
                 Static = true,
             },
-            "record Source(string Value);",
-            "record SourceWrapper(ICollection<Source> Values);",
-            "record Target(string Value);",
-            "record TargetWrapper(IEnumerable<Target> Values);"
+            "public record Source(string Value);",
+            "public record SourceWrapper(ICollection<Source> Values);",
+            "public record Target(string Value);",
+            "public record TargetWrapper(IEnumerable<Target> Values);"
         );
 
         TestHelper
@@ -427,9 +427,9 @@ public class ObjectPropertyConstructorResolverTest
             {
                 ThrowOnMappingNullMismatch = false,
             },
-            "record A(C? Nested);",
-            "record B(string NestedValue);",
-            "record C(string Value);"
+            "public record A(C? Nested);",
+            "public record B(string NestedValue);",
+            "public record C(string Value);"
         );
 
         TestHelper
@@ -537,9 +537,9 @@ public class ObjectPropertyConstructorResolverTest
     public void CanResolveToRecordConstructorWithMapPropertyAttribute()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(A.Id), nameof(B.Id2))] partial B ToRecord(A a);",
-            "class A { public string? Id { get; set; } public bool F { get; set; } }",
-            "record B(string? Id2, bool F);"
+            "[MapProperty(nameof(A.Id), nameof(B.Id2))] private partial B ToRecord(A a);",
+            "public class A { public string? Id { get; set; } public bool F { get; set; } }",
+            "public record B(string? Id2, bool F);"
         );
 
         var result = TestHelper.GenerateMapper(source);
@@ -557,9 +557,9 @@ public class ObjectPropertyConstructorResolverTest
     public void CanResolveToClassConstructorWithMapPropertyAttribute()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapProperty(nameof(A.Id), \"id2\")] partial B ToRecord(A a);",
-            "class A { public string? Id { get; set; } public bool F { get; set; } }",
-            "class B { public B(string? id2, bool f) { Id2 = id2; F = f; } public string? Id2 { get; set; } public bool F { get; set; } }"
+            "[MapProperty(nameof(A.Id), \"id2\")] private partial B ToRecord(A a);",
+            "public class A { public string? Id { get; set; } public bool F { get; set; } }",
+            "public class B { public B(string? id2, bool f) { Id2 = id2; F = f; } public string? Id2 { get; set; } public bool F { get; set; } }"
         );
 
         var result = TestHelper.GenerateMapper(source);
@@ -579,8 +579,8 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "class A(string? id, bool value) { public string? Id => id; public bool Value => value; }",
-            "class B(string? id, bool value) {}"
+            "public class A(string? id, bool value) { public string? Id => id; public bool Value => value; }",
+            "public class B(string? id, bool value) {}"
         );
 
         var result = TestHelper.GenerateMapper(source);
@@ -600,10 +600,10 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "record A(C? EnumValue);",
-            "record B(D? EnumValue);",
-            "enum C { Value1, Value2 }",
-            "enum D { Value1, Value2 }"
+            "public record A(C? EnumValue);",
+            "public record B(D? EnumValue);",
+            "public enum C { Value1, Value2 }",
+            "public enum D { Value1, Value2 }"
         );
 
         TestHelper
@@ -625,10 +625,10 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
-            "record A(C? StructValue);",
-            "record B(D? StructValue);",
-            "struct C { public int Value { get; set; } }",
-            "struct D { public int Value { get; set; } }"
+            "public record A(C? StructValue);",
+            "public record B(D? StructValue);",
+            "public struct C { public int Value { get; set; } }",
+            "public struct D { public int Value { get; set; } }"
         );
 
         TestHelper
@@ -650,10 +650,10 @@ public class ObjectPropertyConstructorResolverTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Value", "value", StringFormat = "C")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
-            "class A { public int Value { get; set; } }",
-            "class B { public B(string value) {} }"
+            "public class A { public int Value { get; set; } }",
+            "public class B { public B(string value) {} }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -674,9 +674,9 @@ public class ObjectPropertyConstructorResolverTest
             [MapProperty("Value1", "ValueC.Value3")]
             private partial B Map(A source);
             """,
-            "class A { public int Value1 { get; set; } public C ValueC { get; set; } }",
-            "class B(int value1, C valueC) { public int Value1 { get; set; } public C ValueC { get; set; } }",
-            "class C { public int Value2 { get; set; } public int Value3 { get; set; } }"
+            "public class A { public int Value1 { get; set; } public C ValueC { get; set; } }",
+            "public class B(int value1, C valueC) { public int Value1 { get; set; } public C ValueC { get; set; } }",
+            "public class C { public int Value2 { get; set; } public int Value3 { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);

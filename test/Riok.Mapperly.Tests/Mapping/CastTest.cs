@@ -817,7 +817,7 @@ public class CastTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Nested.Code", "Code")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             TestSourceBuilderOptions.AllConversions,
             "class A { public Nested? Nested { get; set; } }",

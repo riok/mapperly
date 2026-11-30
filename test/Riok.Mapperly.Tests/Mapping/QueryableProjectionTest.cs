@@ -50,7 +50,7 @@ public class QueryableProjectionTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> source);
+            private partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> source);
             [MapNestedProperties(nameof(A.Value))] private partial B MapToB(A source);
             """,
             "class A { public C Value { get; set; } }",
@@ -87,7 +87,7 @@ public class QueryableProjectionTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> source);
+            private partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> source);
 
             [MapProperty("Value", "Value", StringFormat = "C")]
             private partial B MapPrivate(A source);",
@@ -375,7 +375,7 @@ public class QueryableProjectionTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> source);
+            private partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> source);
 
             private B Map(A source) => new B(10) { Value2 = 11, Value3 = "foo bar" };
             """,

@@ -11,7 +11,7 @@ public class ToStringFormattedTest
             """
             [MapProperty("Value1", "Value1", StringFormat = "dd.MM.yyyy")]
             [MapProperty("Value2", "Value2", StringFormat = "yyyy-MM-dd")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } public DateTime Value1 { get; set; } public DateTime Value2 { get; set; } }",
             "class B { public string Value { get; set; } public string Value1 { get; set; } public string Value2 { get; set; } }"
@@ -37,7 +37,7 @@ public class ToStringFormattedTest
             """
             [MapProperty("Value1", "Value1", StringFormat = "dd.MM.yyyy")]
             [MapProperty("Value2", "Value2", StringFormat = "yyyy-MM-dd")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "record A(DateTime Value, DateTime Value1, DateTime Value2);",
             "record B(string Value, string Value1, string Value2);"
@@ -66,7 +66,7 @@ public class ToStringFormattedTest
             private readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
 
             [MapProperty("Value", "Value", FormatProvider = nameof(_formatter)]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public C Value { get; set; } }",
             "class B { public string Value { get; set; } }",
@@ -90,7 +90,7 @@ public class ToStringFormattedTest
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
             [MapProperty("Value", "Value", StringFormat = "C")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public C Value { get; set; } }",
             "class B { public string Value { get; set; } }",
@@ -116,7 +116,7 @@ public class ToStringFormattedTest
             [FormatProvider(Default = true)]
             private readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
 
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -140,7 +140,7 @@ public class ToStringFormattedTest
             """
             [FormatProvider(Default = true)]
             private readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public C Value { get; set; } }",
             "class B { public string Value { get; set; } }",
@@ -167,7 +167,7 @@ public class ToStringFormattedTest
             private readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
 
             [MapProperty("Value", "Value", FormatProvider = nameof(_formatter)]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public C Value { get; set; } }",
             "class B { public string Value { get; set; } }",
@@ -192,7 +192,7 @@ public class ToStringFormattedTest
             private readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
 
             [MapProperty("Value", "Value", StringFormat = "dd.MM.yyyy")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -218,7 +218,7 @@ public class ToStringFormattedTest
             private readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
 
             [MapProperty("Value", "Value", StringFormat = "C")]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public C Value { get; set; } }",
             "class B { public string Value { get; set; } }",
@@ -248,7 +248,7 @@ public class ToStringFormattedTest
             private readonly IFormatProvider _formatterEN = CultureInfo.GetCultureInfo("en-US");
 
             [MapProperty("Value", "Value", StringFormat = "yyyy-MM-dd", FormatProvider = nameof(_formatterEN))]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -274,7 +274,7 @@ public class ToStringFormattedTest
             private readonly IFormatProvider _formatterEN = CultureInfo.GetCultureInfo("en-US");
 
             [MapProperty("Value", "Value", StringFormat = "yyyy-MM-dd", FormatProvider = nameof(_formatterEN))]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } public DateTime Value2 { get; set; } }",
             "class B { public string Value { get; set; } public string Value2 { get; set; } }"
@@ -300,7 +300,7 @@ public class ToStringFormattedTest
             [FormatProvider(Default = true)]
             private readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
 
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -328,7 +328,7 @@ public class ToStringFormattedTest
             private readonly IFormatProvider? _formatter = CultureInfo.GetCultureInfo("de-CH");
 
             [MapProperty("Value", "Value", StringFormat = "dd.MM.yyyy")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -352,7 +352,7 @@ public class ToStringFormattedTest
             """
             [FormatProvider(Default = true)]
             private static readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
-            static partial B Map(A source);
+            private static partial B Map(A source);
             """,
             TestSourceBuilderOptions.AsStatic,
             "class A { public DateTime Value { get; set; } }",
@@ -377,7 +377,7 @@ public class ToStringFormattedTest
             """
             [FormatProvider(Default = true)]
             private static readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
-            static partial B Map(A source);
+            private static partial B Map(A source);
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -401,7 +401,7 @@ public class ToStringFormattedTest
             """
             [FormatProvider(Default = true)]
             private static readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -422,7 +422,7 @@ public class ToStringFormattedTest
             private static readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
 
             [MapProperty("Value", "Value", StringFormat = "dd.MM.yyyy")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -450,7 +450,7 @@ public class ToStringFormattedTest
             private readonly IFormatProvider _formatter = CultureInfo.GetCultureInfo("de-CH");
 
             [MapProperty("Value", "Value", FormatProvider = "fooBar")]
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"
@@ -476,7 +476,7 @@ public class ToStringFormattedTest
             [FormatProvider(Default = true)]
             private readonly IFormatProvider _formatterDe = CultureInfo.GetCultureInfo("de-DE");
 
-            partial B Map(A source);",
+            private partial B Map(A source);",
             """,
             "class A { public DateTime Value { get; set; } }",
             "class B { public string Value { get; set; } }"

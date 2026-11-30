@@ -157,7 +157,11 @@ public class IgnoreObsoleteTest
     [Fact]
     public void MethodAttributeIgnoreObsoleteBoth()
     {
-        var source = TestSourceBuilder.MapperWithBodyAndTypes("[MapperIgnoreObsoleteMembers] partial B Map(A source);", _classA, _classB);
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            "[MapperIgnoreObsoleteMembers] private partial B Map(A source);",
+            _classA,
+            _classB
+        );
 
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowInfoDiagnostics)
@@ -175,7 +179,7 @@ public class IgnoreObsoleteTest
     public void MethodAttributeIgnoreObsoleteSourceShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreObsoleteMembers(IgnoreObsoleteMembersStrategy.Source)] partial B Map(A source);",
+            "[MapperIgnoreObsoleteMembers(IgnoreObsoleteMembersStrategy.Source)] private partial B Map(A source);",
             _classA,
             _classB
         );
@@ -201,7 +205,7 @@ public class IgnoreObsoleteTest
     public void MethodAttributeIgnoreObsoleteTargetShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreObsoleteMembers(IgnoreObsoleteMembersStrategy.Target)] partial B Map(A source);",
+            "[MapperIgnoreObsoleteMembers(IgnoreObsoleteMembersStrategy.Target)] private partial B Map(A source);",
             _classA,
             _classB
         );
@@ -253,7 +257,7 @@ public class IgnoreObsoleteTest
             """
             [MapProperty("Ignored", "Ignored")]
             [MapperIgnoreObsoleteMembers]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             _classA,
             _classB
@@ -288,7 +292,7 @@ public class IgnoreObsoleteTest
             """
             [MapProperty("Ignored", "Ignored")]
             [MapperIgnoreObsoleteMembers(IgnoreObsoleteMembersStrategy.Source)]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             _classA,
             _classB
@@ -319,7 +323,7 @@ public class IgnoreObsoleteTest
             """
             [MapProperty("Ignored", "Ignored")]
             [MapperIgnoreObsoleteMembers(IgnoreObsoleteMembersStrategy.Target)]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             _classA,
             _classB
@@ -350,7 +354,7 @@ public class IgnoreObsoleteTest
             """
             [MapProperty("Ignored", "Ignored")]
             [MapperIgnoreObsoleteMembers(IgnoreObsoleteMembersStrategy.Target)]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             _classA,
             """
@@ -391,7 +395,7 @@ public class IgnoreObsoleteTest
             """
             [MapProperty("Ignored", "Ignored")]
             [MapperIgnoreObsoleteMembers(IgnoreObsoleteMembersStrategy.Target)]
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             _classA,
             """

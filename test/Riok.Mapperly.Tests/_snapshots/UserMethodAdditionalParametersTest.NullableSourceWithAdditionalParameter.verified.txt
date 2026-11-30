@@ -3,11 +3,11 @@
     {
       Location: /*
 {
-    partial B Map(A? src, int value);
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    private partial B Map(A? src, int value);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (11,4)-(11,37),
+ : (11,4)-(11,45),
       Message: Mapping the nullable source of type A? to target of type B which is not nullable,
       Severity: Info,
       WarningLevel: 1,

@@ -2,12 +2,12 @@
   Diagnostics: [
     {
       Location: /*
-    partial B Map(A src, int value);
-partial E MapNested(D src);
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    private partial B Map(A src, int value);
+private partial E MapNested(D src);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 }
 */
- : (12,0)-(12,27),
+ : (12,0)-(12,35),
       Message: The member Value on the mapping target type B was not found on the mapping source type A,
       Severity: Warning,
       WarningLevel: 1,

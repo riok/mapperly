@@ -14,7 +14,7 @@ public class MapperIgnoreJustificationTests
     public void MapperIgnoreSourceShouldNotReportAttributeWithJustification()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreSource(nameof(A.Value), Justification = \"Justification\")] partial B Map(A source);",
+            "[MapperIgnoreSource(nameof(A.Value), Justification = \"Justification\")] private partial B Map(A source);",
             """
             class A
             {
@@ -33,7 +33,7 @@ public class MapperIgnoreJustificationTests
     public void MapperIgnoreSourceShouldReportMissingJustification()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreSource(nameof(A.Value))] partial B Map(A source);",
+            "[MapperIgnoreSource(nameof(A.Value))] private partial B Map(A source);",
             """
             class A
             {
@@ -59,7 +59,7 @@ public class MapperIgnoreJustificationTests
     public void MapperIgnoreTargetShouldReportMissingJustification()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreTarget(nameof(B.Value))] partial B Map(A source);",
+            "[MapperIgnoreTarget(nameof(B.Value))] private partial B Map(A source);",
             "class A { }",
             "class B { public int Value { get; set; } }"
         );
@@ -78,7 +78,7 @@ public class MapperIgnoreJustificationTests
     public void MapperIgnoreSourceValueShouldReportWhitespaceJustification()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreSourceValue(E1.Value2, Justification = \"   \")] partial E2 Map(E1 source);",
+            "[MapperIgnoreSourceValue(E1.Value2, Justification = \"   \")] private partial E2 Map(E1 source);",
             "enum E1 { Value1, Value2 }",
             "enum E2 { Value1 }"
         );
@@ -97,7 +97,7 @@ public class MapperIgnoreJustificationTests
     public void MapperIgnoreTargetValueShouldNotReportAttributeWithJustification()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "[MapperIgnoreTargetValue(E2.Value2, Justification = \"The legacy enum value is intentionally skipped\")] partial E2 Map(E1 source);",
+            "[MapperIgnoreTargetValue(E2.Value2, Justification = \"The legacy enum value is intentionally skipped\")] private partial E2 Map(E1 source);",
             "enum E1 { Value1 }",
             "enum E2 { Value1, Value2 }"
         );
@@ -109,7 +109,7 @@ public class MapperIgnoreJustificationTests
     public void MapperIgnoreMemberShouldReportMissingJustification()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B Map(A source);",
+            "private partial B Map(A source);",
             """
             class A
             {

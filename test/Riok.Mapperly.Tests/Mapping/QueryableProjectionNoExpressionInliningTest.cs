@@ -7,8 +7,8 @@ public class QueryableProjectionNoExpressionInliningTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
-            partial B MapSingle(A source);
+            private partial System.Linq.IQueryable<B> Map(System.Linq.IQueryable<A> q);
+            private partial B MapSingle(A source);
             private string MapValue(string value) => value.ToUpper();
             """,
             TestSourceBuilderOptions.Default with

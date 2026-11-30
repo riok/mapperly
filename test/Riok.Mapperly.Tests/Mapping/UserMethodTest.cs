@@ -43,7 +43,7 @@ public class UserMethodTest
             private partial B Map(A s);"
             static void MapList(List<int> src, List<string> dst) { }
             """,
-            "class A { public List<int> Value { get; set; } }",
+            "public class A { public List<int> Value { get; set; } }",
             "public class B { public List<string> Value { get; } }"
         );
 
@@ -89,8 +89,8 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "partial void Map(A source, B target)",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("target.StringValue = source.StringValue;");
@@ -101,8 +101,8 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "partial void Map(A? source, B? target)",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -122,8 +122,8 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "private partial void Map(A source, B target)",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source, TestHelperOptions.DisabledNullable);
@@ -134,8 +134,8 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "partial void Map(IEnumerable<A> source, ICollection<B> target)",
-            "record A(string Value);",
-            "record B(string Value);"
+            "public record A(string Value);",
+            "public record B(string Value);"
         );
 
         TestHelper
@@ -156,8 +156,8 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "partial void Map(IReadOnlyDictionary<string, A> source, IDictionary<string, B> target)",
-            "record A(string Value);",
-            "record B(string Value);"
+            "public record A(string Value);",
+            "public record B(string Value);"
         );
 
         TestHelper
@@ -178,8 +178,8 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBody(
             """
-            partial int ToInt(string source);
-            partial int ToInt2(string source);
+            private partial int ToInt(string source);
+            private partial int ToInt2(string source);
             """
         );
 
@@ -190,10 +190,10 @@ public class UserMethodTest
     public void WithSameNamesShouldGenerateUniqueMethodNames()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial B MapToB(A source);",
+            "private partial B MapToB(A source);",
             TestSourceBuilderOptions.WithDeepCloning,
-            "class A { public B? Value { get; set; } }",
-            "class B { public B? Value { get; set; } }"
+            "public class A { public B? Value { get; set; } }",
+            "public class B { public B? Value { get; set; } }"
         );
 
         TestHelper.GenerateMapper(source).Should().HaveOnlyMethods("MapToB", "MapToB1");
@@ -203,9 +203,9 @@ public class UserMethodTest
     public void InvalidSignatureAsyncShouldDiagnostic()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "partial async Task<B> Map(A a);",
-            "class A { public string StringValue { get; set; } }",
-            "class B { public string StringValue { get; set; } }"
+            "private partial async Task<B> Map(A a);",
+            "public class A { public string StringValue { get; set; } }",
+            "public class B { public string StringValue { get; set; } }"
         );
 
         TestHelper
@@ -251,8 +251,8 @@ public class UserMethodTest
                 public partial B Map(A source);
             }
 
-            class A { public int Value { get; set; } public int Value2 { get; set; } public int Value3 { get; set; } public int Value4 { get; set; } }
-            class B { public string Value { get; set; } public long Value2 { get; set; } public decimal Value3 { get; set; } public double Value4 { get; set; } }
+            public class A { public int Value { get; set; } public int Value2 { get; set; } public int Value3 { get; set; } public int Value4 { get; set; } }
+            public class B { public string Value { get; set; } public long Value2 { get; set; } public decimal Value3 { get; set; } public double Value4 { get; set; } }
             """
         );
         return TestHelper.VerifyGenerator(source);
@@ -291,10 +291,10 @@ public class UserMethodTest
                 public partial B Map(A source);
             }
 
-            class A { public List<int> Value { get; set; } public int Value2 { get; set; } public C Value3 { get; set; } public List<int> Value4 { get; set; } }
-            class B { public List<string> Value { get; } public long Value2 { get; } public D Value3 { get; } public List<double> Value4 { get; } },
-            class C { public int Value { get; set; } },
-            class D { public string Value { get; set; } },
+            public class A { public List<int> Value { get; set; } public int Value2 { get; set; } public C Value3 { get; set; } public List<int> Value4 { get; set; } }
+            public class B { public List<string> Value { get; } public long Value2 { get; } public D Value3 { get; } public List<double> Value4 { get; } },
+            public class C { public int Value { get; set; } },
+            public class D { public string Value { get; set; } },
             """
         );
         return TestHelper.VerifyGenerator(source);
@@ -319,8 +319,8 @@ public class UserMethodTest
                 protected abstract string IntToString(int value);
             }
 
-            class A { public int Value { get; set; } public int Value2 { get; set; } }
-            class B { public string Value { get; set; } public double Value2 { get; set; } }
+            public class A { public int Value { get; set; } public int Value2 { get; set; } }
+            public class B { public string Value { get; set; } public double Value2 { get; set; } }
             """
         );
         return TestHelper.VerifyGenerator(source);
@@ -358,8 +358,8 @@ public class UserMethodTest
                 public new partial double IntToDouble(int value);
             }
 
-            class A { public int Value { get; set; } public int Value2 { get; set; } }
-            class B { public string Value { get; set; } public double Value2 { get; set; } }
+            public class A { public int Value { get; set; } public int Value2 { get; set; } }
+            public class B { public string Value { get; set; } public double Value2 { get; set; } }
             """
         );
         return TestHelper.VerifyGenerator(source);
@@ -756,15 +756,15 @@ public class UserMethodTest
             },
             """
             [Mapper]
-            public class BaseMapper
+            public partial class BaseMapper
             {
                 public partial D BaseMapping(C source);
             }
             """,
-            "record A(C NestedValue);",
-            "record B(D NestedValue);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(C NestedValue);",
+            "public record B(D NestedValue);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -786,10 +786,10 @@ public class UserMethodTest
                     => new D(source.Value + 10);
             }
             """,
-            "record A(C NestedValue);",
-            "record B(D NestedValue);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(C NestedValue);",
+            "public record B(D NestedValue);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         return TestHelper.VerifyGenerator(source);
     }
@@ -808,10 +808,10 @@ public class UserMethodTest
                     => new D(source.Value + 10);
             }
             """,
-            "record A(C NestedValue);",
-            "record B(D NestedValue);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(C NestedValue);",
+            "public record B(D NestedValue);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         TestHelper
             .GenerateMapper(source)
@@ -838,10 +838,10 @@ public class UserMethodTest
                     => target.Value = source.Value + 10;
             }
             """,
-            "class A { public C NestedValue { get; set; } }",
-            "class B { public D NestedValue { get; } = new(); }",
-            "class C { public int Value { get; set; } }",
-            "class D { public int Value { get; set; } }"
+            "public class A { public C NestedValue { get; set; } }",
+            "public class B { public D NestedValue { get; } = new(); }",
+            "public class C { public int Value { get; set; } }",
+            "public class D { public int Value { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -868,10 +868,10 @@ public class UserMethodTest
                     => new D(source.Value + 10);
             }
             """,
-            "record A(C NestedValue);",
-            "record B(D NestedValue);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(C NestedValue);",
+            "public record B(D NestedValue);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         TestHelper
             .GenerateMapper(source)
@@ -899,10 +899,10 @@ public class UserMethodTest
                 static abstract D BaseMapping(C source);
             }
             """,
-            "record A(C NestedValue);",
-            "record B(D NestedValue);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(C NestedValue);",
+            "public record B(D NestedValue);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         TestHelper
             .GenerateMapper(source)
@@ -928,10 +928,10 @@ public class UserMethodTest
                 static virtual D BaseMapping(C source) => new D(source.Value + 10);
             }
             """,
-            "record A(C NestedValue);",
-            "record B(D NestedValue);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(C NestedValue);",
+            "public record B(D NestedValue);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         TestHelper
             .GenerateMapper(source)
@@ -960,10 +960,10 @@ public class UserMethodTest
                 static abstract D BaseMapping(C source);
             }
             """,
-            "record A(C NestedValue);",
-            "record B(D NestedValue);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(C NestedValue);",
+            "public record B(D NestedValue);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         TestHelper
             .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
@@ -997,10 +997,10 @@ public class UserMethodTest
                 static abstract D BaseMapping(C source);
             }
             """,
-            "record A(C NestedValue);",
-            "record B(D NestedValue);",
-            "record C(int Value);",
-            "record D(int Value);"
+            "public record A(C NestedValue);",
+            "public record B(D NestedValue);",
+            "public record C(int Value);",
+            "public record D(int Value);"
         );
         TestHelper
             .GenerateMapper(source)
@@ -1029,7 +1029,7 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial To Map(From source);
+            private partial To Map(From source);
 
             public OtherValue PickMe<TSource>(TSource source)
                 where TSource : IValue => new OtherValue { Value = source.Value };
@@ -1059,7 +1059,7 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial DocumentDto Map(Document source);
+            private partial DocumentDto Map(Document source);
 
             private UserDto MapUser(User source) => new UserDto { Id = source.Id };
 
@@ -1123,7 +1123,7 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial To Map(From source);
+            private partial To Map(From source);
 
             public OtherValue PickMeForAAndB<TSource>(TSource source)
                 where TSource : IValue => new OtherValue { Value = source.Value };
@@ -1156,7 +1156,7 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial ADto Map(A source);
+            private partial ADto Map(A source);
 
             private TTarget MapGeneric<TSource, TTarget>(TSource source)
                 where TSource : IMyInterface
@@ -1195,11 +1195,11 @@ public class UserMethodTest
                 => new Optional<TTarget>();
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public Optional<C> Value { get; set; } }",
-            "class B { public B Parent { get; set; } public Optional<D> Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }",
-            "class Optional<T> where T : notnull { public T Value { get; set; } }"
+            "public class A { public A Parent { get; set; } public Optional<C> Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public Optional<D> Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }",
+            "public class Optional<T> where T : notnull { public T Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -1218,11 +1218,11 @@ public class UserMethodTest
                 => new Optional<TTarget>();
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public Optional<C> Value { get; set; } }",
-            "class B { public B Parent { get; set; } public Optional<D> Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }",
-            "class Optional<T> where T : notnull { public T Value { get; set; } }"
+            "public class A { public A Parent { get; set; } public Optional<C> Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public Optional<D> Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }",
+            "public class Optional<T> where T : notnull { public T Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -1233,7 +1233,7 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial ADto Map(A source, int ctx);
+            private partial ADto Map(A source, int ctx);
 
             private TTarget MapGeneric<TSource, TTarget>(TSource source)
                 where TSource : IEntity
@@ -1273,11 +1273,11 @@ public class UserMethodTest
                 => new Wrapper<TTarget>();
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "class A { public A Parent { get; set; } public Wrapper<C> Value { get; set; } }",
-            "class B { public B Parent { get; set; } public Wrapper<D> Value { get; set; } }",
-            "class C { public string StringValue { get; set; } }",
-            "class D { public string StringValue { get; set; } }",
-            "class Wrapper<T> where T : notnull { public T Inner { get; set; } }"
+            "public class A { public A Parent { get; set; } public Wrapper<C> Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public Wrapper<D> Value { get; set; } }",
+            "public class C { public string StringValue { get; set; } }",
+            "public class D { public string StringValue { get; set; } }",
+            "public class Wrapper<T> where T : notnull { public T Inner { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -1288,7 +1288,7 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial ADto Map(A source);
+            private partial ADto Map(A source);
 
             private void MapGeneric<TSource, TTarget>([MappingTarget] TTarget target, TSource source)
                 where TSource : IEntity
@@ -1317,6 +1317,21 @@ public class UserMethodTest
     }
 
     [Fact]
+    public void GenericExistingTargetMappingPreservesNullableValueTypeArgument()
+    {
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            """
+            private partial void Map(A source, B target);
+            private void Copy<T>(List<T> source, [MappingTarget] List<T> target) => target.AddRange(source);
+            """,
+            "class A { public List<int?> Values { get; } = new(); }",
+            "class B { public List<int?> Values { get; } = new(); }"
+        );
+
+        TestHelper.GenerateMapper(source).Should().HaveMapMethodBody("Copy<int?>(source.Values, target.Values);");
+    }
+
+    [Fact]
     public Task WithGenericUserImplementedExistingTargetAndExistingTargetDispatcherShouldWork()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
@@ -1331,8 +1346,8 @@ public class UserMethodTest
             }
             """,
             "public interface IContainer<T> { T Value { get; set; } }",
-            "class A { public int Value { get; set; } }",
-            "class B { public int Value { get; set; } }"
+            "public class A { public int Value { get; set; } }",
+            "public class B { public int Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -1353,12 +1368,12 @@ public class UserMethodTest
             }
             """,
             TestSourceBuilderOptions.WithReferenceHandling,
-            "interface IEntity { public int Id { get; } }",
-            "interface IDto { public int Id { get; set; } }",
-            "class C : IEntity { public int Id { get; set; } public C Parent { get; set; } }",
-            "class D : IDto { public int Id { get; set; } public D Parent { get; set; } }",
-            "class A { public A Parent { get; set; } public C Value { get; set; } }",
-            "class B { public B Parent { get; set; } public D Value { get; set; } }"
+            "public interface IEntity { public int Id { get; } }",
+            "public interface IDto { public int Id { get; set; } }",
+            "public class C : IEntity { public int Id { get; set; } public C Parent { get; set; } }",
+            "public class D : IDto { public int Id { get; set; } public D Parent { get; set; } }",
+            "public class A { public A Parent { get; set; } public C Value { get; set; } }",
+            "public class B { public B Parent { get; set; } public D Value { get; set; } }"
         );
 
         return TestHelper.VerifyGenerator(source);
@@ -1369,7 +1384,7 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial OuterDto Map(Outer source);
+            private partial OuterDto Map(Outer source);
 
             private Pair<TTarget1, TTarget2> MapPair<TSource1, TSource2, TTarget1, TTarget2>(Pair<TSource1, TSource2> source)
                 where TSource1 : notnull
@@ -1378,13 +1393,13 @@ public class UserMethodTest
                 where TTarget2 : notnull
                 => new Pair<TTarget1, TTarget2>();
             """,
-            "class Pair<T1, T2> where T1 : notnull where T2 : notnull { public T1 Left { get; set; } public T2 Right { get; set; } }",
-            "class X { public string Value { get; set; } }",
-            "class XDto { public string Value { get; set; } }",
-            "class Y { public int Value { get; set; } }",
-            "class YDto { public int Value { get; set; } }",
-            "class Outer { public Pair<X, Y> Items { get; set; } }",
-            "class OuterDto { public Pair<XDto, YDto> Items { get; set; } }"
+            "public class Pair<T1, T2> where T1 : notnull where T2 : notnull { public T1 Left { get; set; } public T2 Right { get; set; } }",
+            "public class X { public string Value { get; set; } }",
+            "public class XDto { public string Value { get; set; } }",
+            "public class Y { public int Value { get; set; } }",
+            "public class YDto { public int Value { get; set; } }",
+            "public class Outer { public Pair<X, Y> Items { get; set; } }",
+            "public class OuterDto { public Pair<XDto, YDto> Items { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)
@@ -1435,7 +1450,7 @@ public class UserMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             """
-            partial ADto Map(A source);
+            private partial ADto Map(A source);
 
             private TTarget MapGeneric<TSource, TTarget>(TSource source)
                 where TSource : ISpecialEntity
@@ -1474,7 +1489,7 @@ public class UserMethodTest
             """
             [MapProperty(nameof(A.Value), nameof(B.Value), Use = nameof(MapInt))]
             [MapProperty(nameof(A.Other), nameof(B.Other), Use = nameof(Identity))]
-            partial B Map(A source);
+            private partial B Map(A source);
 
             [UserMapping(Default = false)]
             private T Identity<T>(T value) => value;
@@ -1482,8 +1497,8 @@ public class UserMethodTest
             [UserMapping(Default = false)]
             private int MapInt(int value) => value + 1;
             """,
-            "class A { public int Value { get; set; } public int Other { get; set; } }",
-            "class B { public int Value { get; set; } public int Other { get; set; } }"
+            "public class A { public int Value { get; set; } public int Other { get; set; } }",
+            "public class B { public int Value { get; set; } public int Other { get; set; } }"
         );
         TestHelper
             .GenerateMapper(source)

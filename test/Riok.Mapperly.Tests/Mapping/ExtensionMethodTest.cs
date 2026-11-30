@@ -8,7 +8,8 @@ public class ExtensionMethodTest
     public Task ExtensionMapMethodShouldWork()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
-            "static partial B MapToB(this A source);",
+            "private static partial B MapToB(this A source);",
+            TestSourceBuilderOptions.AsStatic,
             "class A { public int Value { get; set; } }",
             "class B { public int Value { get; set; } }"
         );
@@ -21,6 +22,7 @@ public class ExtensionMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "static partial void MapToB(this A source, B target);",
+            TestSourceBuilderOptions.AsStatic,
             "class A { public int Value { get; set; } }",
             "class B { public int Value { get; set; } }"
         );
@@ -33,6 +35,7 @@ public class ExtensionMethodTest
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(
             "static partial void MapToB([MappingTarget] this B target, A source);",
+            TestSourceBuilderOptions.AsStatic,
             "class A { public int Value { get; set; } }",
             "class B { public int Value { get; set; } }"
         );

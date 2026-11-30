@@ -6,7 +6,7 @@ namespace MapperNamespace
     public partial class Mapper
     {
         [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "0.0.1.0")]
-        partial global::MapperNamespace.B Map(global::MapperNamespace.A source)
+        private partial global::MapperNamespace.B Map(global::MapperNamespace.A source)
         {
             var target = new global::MapperNamespace.B();
             target.FullName = source.ToString() ?? throw new global::System.NullReferenceException("source.ToString returned null");
