@@ -48,7 +48,16 @@ public static class UserMethodMappingExtractor
 
         baseAndInterfaceMethods = baseAndInterfaceMethods.Distinct(SymbolTypeEqualityComparer.MethodDefault);
 
-        foreach (var mapping in BuildUserImplementedMappings(ctx, baseAndInterfaceMethods, null, isStatic: false, isExternal: true))
+        foreach (
+            var mapping in BuildUserImplementedMappings(
+                ctx,
+                baseAndInterfaceMethods,
+                null,
+                targetType: null,
+                isStatic: false,
+                isExternal: true
+            )
+        )
         {
             yield return mapping;
         }
@@ -88,6 +97,7 @@ public static class UserMethodMappingExtractor
             ctx,
             methods,
             target.GetTargetName(ctx),
+            type,
             type.IsStatic,
             isExternal: true,
             noExpressionInlining: noExpressionInlining,
@@ -115,13 +125,14 @@ public static class UserMethodMappingExtractor
             .SymbolAccessor.GetAllMethods(type)
             .Concat(type.AllInterfaces.SelectMany(ctx.SymbolAccessor.GetAllMethods))
             .Distinct(SymbolTypeEqualityComparer.MethodDefault);
-        return BuildUserImplementedMappings(ctx, methods, receiver, isStatic, isExternal, noExpressionInlining);
+        return BuildUserImplementedMappings(ctx, methods, receiver, type, isStatic, isExternal, noExpressionInlining);
     }
 
     private static IEnumerable<IUserMapping> BuildUserImplementedMappings(
         SimpleMappingBuilderContext ctx,
         IEnumerable<IMethodSymbol> methods,
         string? receiver,
+        ITypeSymbol? targetType,
         bool isStatic,
         bool isExternal,
         bool? noExpressionInlining = null,
@@ -134,6 +145,12 @@ public static class UserMethodMappingExtractor
             if (!IsMappingMethodCandidate(ctx, method, requireAttribute))
                 continue;
 
+            // Static methods on external instance mappers cannot be accessed through an instance receiver (CS0176)
+            var methodReceiver =
+                method.IsStatic && !isStatic && receiver != null && targetType != null
+                    ? targetType.FullyQualifiedIdentifierName()
+                    : receiver;
+
             // Partial method declarations are allowed for base classes,
             // but still treated as user implemented methods,
             // since the user should provide an implementation elsewhere.
@@ -141,7 +158,7 @@ public static class UserMethodMappingExtractor
             var mapping = BuildUserImplementedMapping(
                 ctx,
                 method,
-                receiver,
+                methodReceiver,
                 true,
                 isStatic,
                 isExternal,

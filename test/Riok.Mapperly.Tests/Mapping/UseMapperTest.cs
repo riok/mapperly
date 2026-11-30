@@ -90,7 +90,7 @@ public class UseMapperTest
             """
             [UseMapper]
             private readonly OtherMapper _otherMapper = new();
-            partial B Map(A source);
+            private partial B Map(A source);
             """,
             "record A(AExternal Value);",
             "record B(BExternal Value);",
@@ -103,8 +103,33 @@ public class UseMapperTest
             .Should()
             .HaveMapMethodBody(
                 """
-                var target = new global::B(_otherMapper.ToBExternal(source.Value));
+                var target = new global::B(global::OtherMapper.ToBExternal(source.Value));
                 return target;
+                """
+            );
+    }
+
+    [Fact]
+    public void StaticExistingTargetMethod()
+    {
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            """
+            [UseMapper]
+            private readonly OtherMapper _otherMapper = new();
+            private partial void Map(A source, B target);
+            """,
+            "record A(AExternal Value);",
+            "record B(BExternal Value);",
+            "record AExternal();",
+            "record BExternal();",
+            "class OtherMapper { public static void ToBExternal(AExternal source, BExternal target) { } }"
+        );
+        TestHelper
+            .GenerateMapper(source)
+            .Should()
+            .HaveMapMethodBody(
+                """
+                global::OtherMapper.ToBExternal(source.Value, target.Value);
                 """
             );
     }
