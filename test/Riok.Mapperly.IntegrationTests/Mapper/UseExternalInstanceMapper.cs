@@ -14,7 +14,7 @@ namespace Riok.Mapperly.IntegrationTests.Mapper
 
         public partial IdObjectDto Map(IdObject source);
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [MapProperty(nameof(IdObject.IdValue), nameof(IdObjectDto.IdValue), Use = nameof(@_externalMapper.MapInstance))]
         public partial IdObjectDto MapExternal(IdObject source);
 

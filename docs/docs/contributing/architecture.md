@@ -51,8 +51,7 @@ The `DescriptorBuilder` does this by following this process:
 
 ## Roslyn multi targeting
 
-Mapperly targets multiple Roslyn versions by building multiple NuGet packages
-and merging them together into a single one.
+The packaging script can build Mapperly for multiple Roslyn versions and merge the results into a single NuGet package.
 Multi-targeting is needed to support new language features,
 such as required members introduced in C# 11,
 while still supporting older compiler versions.

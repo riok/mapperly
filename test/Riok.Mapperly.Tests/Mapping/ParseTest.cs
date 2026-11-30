@@ -41,6 +41,20 @@ public class ParseTest
     }
 
     [Fact]
+    public void ParseMethodWithNullableAnnotationsDisabled()
+    {
+        var source = TestSourceBuilder.Mapping(
+            "string",
+            "A",
+            """
+            #nullable disable
+            class A { public static A Parse(string value) => new(); }
+            """
+        );
+        TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("return global::A.Parse(source);");
+    }
+
+    [Fact]
     public void IgnoredParseMethodWithAlternativeShouldBeSkipped()
     {
         var source = TestSourceBuilder.Mapping(

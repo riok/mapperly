@@ -20,7 +20,7 @@ namespace Riok.Mapperly.IntegrationTests.Models
             Value = value;
         }
 
-#if NET5_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [MemberNotNullWhen(true, nameof(Value))]
 #endif
         public bool HasValue { get; }

@@ -138,7 +138,7 @@ namespace Riok.Mapperly.IntegrationTests
                 ExistingSortedSet = { "1", "2", "3" },
                 ExistingList = { "1", "2", "3" },
                 ISet = new HashSet<string> { "1", "2", "3" },
-#if NET5_0_OR_GREATER
+#if NET10_0_OR_GREATER
                 IReadOnlySet = new HashSet<string> { "1", "2", "3" },
 #endif
                 HashSet = new HashSet<string> { "1", "2", "3" },
@@ -186,10 +186,6 @@ namespace Riok.Mapperly.IntegrationTests
             return Versions.NET11_0;
 #elif NET10_0_OR_GREATER
             return Versions.NET10_0;
-#elif NET9_0_OR_GREATER
-            return Versions.NET9_0;
-#elif NET8_0_OR_GREATER
-            return Versions.NET8_0;
 #elif NET48_OR_GREATER
             return Versions.NETFRAMEWORK4_8;
 #else

@@ -27,25 +27,34 @@ public static class ParseMappingBuilder
         return (formatProvider, formatProviderIsDefault) switch
         {
             // Parse(string, IFormatProvider)
-            (not null, _) when FindParseMethod(ctx, parseMethods, true) is { } parseMethod => new ParseMethodMapping(
+            (not null, _) when FindParseMethod(ctx, parseMethods, true) is { } parseMethod => BuildMapping(
                 parseMethod,
                 formatProvider.Name
             ),
 
             // Parse(string)
-            (not null, true) when FindParseMethod(ctx, parseMethods, false) is { } parseMethod => new ParseMethodMapping(parseMethod),
+            (not null, true) when FindParseMethod(ctx, parseMethods, false) is { } parseMethod => BuildMapping(parseMethod),
 
             // Parse(string)
-            (null, _) when FindParseMethod(ctx, parseMethods, false) is { } parseMethod => new ParseMethodMapping(parseMethod),
+            (null, _) when FindParseMethod(ctx, parseMethods, false) is { } parseMethod => BuildMapping(parseMethod),
 
             // Parse(string, null)
-            (null, _) when FindParseMethodWithNullableParameter(ctx, parseMethods) is { } parseMethod => new ParseMethodMapping(
+            (null, _) when FindParseMethodWithNullableParameter(ctx, parseMethods) is { } parseMethod => BuildMapping(
                 parseMethod,
                 simpleInvocation: false
             ),
 
             _ => null,
         };
+
+        ParseMethodMapping BuildMapping(IMethodSymbol method, string? formatProviderName = null, bool simpleInvocation = true) =>
+            new(
+                ctx.SymbolAccessor.UpgradeNullable(method.Parameters[0].Type),
+                ctx.SymbolAccessor.UpgradeNullable(method.ReturnType),
+                method,
+                formatProviderName,
+                simpleInvocation
+            );
     }
 
     private static IMethodSymbol? FindParseMethodWithNullableParameter(

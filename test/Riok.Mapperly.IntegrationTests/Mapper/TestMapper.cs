@@ -4,14 +4,14 @@ using System.Globalization;
 using Riok.Mapperly.Abstractions;
 using Riok.Mapperly.IntegrationTests.Dto;
 using Riok.Mapperly.IntegrationTests.Models;
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 using AliasedTupleSource = (int X, int Y);
 using AliasedTupleTarget = (string X, string Y);
 #endif
 
 namespace Riok.Mapperly.IntegrationTests.Mapper
 {
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Mapper(
         IncludedMembers = MemberVisibility.All,
         IncludedConstructors = MemberVisibility.All,
@@ -52,7 +52,7 @@ namespace Riok.Mapperly.IntegrationTests.Mapper
 
         public partial DateTime DirectDateTime(DateTime dateTime);
 
-#if NET5_0_OR_GREATER
+#if NET10_0_OR_GREATER
         public partial byte[] ConvertWithInstanceMethod(Guid id);
 #endif
 
@@ -114,7 +114,7 @@ namespace Riok.Mapperly.IntegrationTests.Mapper
         [IncludeMappingConfiguration(nameof(MapToDtoInternal))]
         private partial TestObjectDto MapToDtoInternalInclude(TestObject testObject);
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
         public partial PrivateCtorDto MapPrivateDto(PrivateCtorObject testObject);
 
         public partial AliasedTupleTarget MapAliasedTuple(AliasedTupleSource source);

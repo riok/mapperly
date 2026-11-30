@@ -34,16 +34,15 @@ Integration tests are implementations of "a bit of everything" mappers.
 The generated code as well as the mapped objects are verified.
 These tests run locally by referencing the source generator as an analyzer.
 In the CI pipeline, the integration tests reference the built NuGet package and
-are run on several supported target frameworks (including .NET 7.0 but also .NET Framework).
+run on .NET Framework 4.8, .NET 10 and .NET 11.
 
 If the content of the snapshot is different depending on the target framework used,
 `[VersionedSnapshot(...)]` can be applied on a test class or method.
 Each target framework version, which introduces snapshot changes compared to the previous supported version,
 should be passed to the `VersionedSnapshotAttribute` constructor.
-E.g., if a snapshot's content is different for .NET 6.0, .NET 7.0 and .NET Framework 4.8 but .NET 8.0 is the same as .NET 7.0,
-`NET6_0` and `NET7_0` introduce changes, therefore `[VersionedSnapshot(Versions.NET6_0 | Versions.NET7_0)]` should be applied.
-The resulting snapshot is then stored three times:
-in `default` for .NET Framework 4.8, in `NET6_0` for .NET 6.0 and in `NET7_0` for .NET 7.0 and later.
+For example, if .NET 10 and .NET 11 produce the same output and it differs from .NET Framework 4.8,
+apply `[VersionedSnapshot(Versions.NET10_0)]`. The snapshot for .NET Framework 4.8 uses the default filename,
+and both .NET 10 and .NET 11 use the snapshot with the `_NET10_0` suffix.
 You may need to manually update older versions.
 The received snapshots of the tests are saved in the GitHub Actions as artifacts
 and can be downloaded.

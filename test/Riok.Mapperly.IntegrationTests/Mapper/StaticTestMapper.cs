@@ -87,7 +87,7 @@ namespace Riok.Mapperly.IntegrationTests.Mapper
 
         private static partial int PrivateDirectInt(int value);
 
-#if NET7_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [MapDerivedType<string, int>]
         [MapDerivedType<int, string>]
 #else
@@ -108,7 +108,7 @@ namespace Riok.Mapperly.IntegrationTests.Mapper
 
         private static partial void MapExistingObjectTypeB(ExistingObjectTypeB source, ExistingObjectTypeB target);
 
-#if NET7_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [MapDerivedType<ExistingObjectTypeA, ExistingObjectTypeA>]
         [MapDerivedType<ExistingObjectTypeB, ExistingObjectTypeB>]
 #else

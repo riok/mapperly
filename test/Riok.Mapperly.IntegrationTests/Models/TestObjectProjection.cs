@@ -13,7 +13,7 @@ namespace Riok.Mapperly.IntegrationTests.Models
 
         public int IntInitOnlyValue { get; init; }
 
-#if NET7_0_OR_GREATER
+#if NET10_0_OR_GREATER
         public required int RequiredValue { get; init; }
 #else
         public int RequiredValue { get; init; }

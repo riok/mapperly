@@ -13,7 +13,7 @@ namespace Riok.Mapperly.IntegrationTests
         private readonly UseExternalInstanceMapper _mapper = new();
 
         [Fact]
-        [VersionedSnapshot(Versions.NET8_0)]
+        [VersionedSnapshot(Versions.NET10_0)]
         public Task SnapshotGeneratedSource()
         {
             var path = GetGeneratedMapperFilePath(nameof(UseExternalInstanceMapper));
@@ -28,7 +28,7 @@ namespace Riok.Mapperly.IntegrationTests
             dto.IdValue.ShouldBe(100);
         }
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [Fact]
         public void RunMapExternalShouldWork()
         {
