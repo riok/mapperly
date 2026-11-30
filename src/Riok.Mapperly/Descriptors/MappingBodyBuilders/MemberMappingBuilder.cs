@@ -168,7 +168,13 @@ internal static class MemberMappingBuilder
                 return mapping;
         }
 
-        return ctx.FindOrBuildLooseNullableMapping(mappingKey, diagnosticLocation: memberMappingInfo.Configuration?.Location);
+        var delegateMapping = ctx.FindOrBuildLooseNullableMapping(
+            mappingKey,
+            diagnosticLocation: memberMappingInfo.Configuration?.Location
+        );
+        return delegateMapping is ToStringMapping toStringMapping && memberMappingInfo.TargetMember.Member.IsWriteNullable
+            ? toStringMapping.WithoutNullFallback()
+            : delegateMapping;
     }
 
     private static MemberPathGetter? GetTargetValueGetterIfNeeded(

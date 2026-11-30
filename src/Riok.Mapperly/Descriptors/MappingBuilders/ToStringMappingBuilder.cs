@@ -19,102 +19,140 @@ public static class ToStringMappingBuilder
         var (formatProvider, formatProviderIsDefault) = ctx.GetFormatProvider(ctx.MappingKey.Configuration.FormatProviderName);
         var stringFormat = ctx.MappingKey.Configuration.StringFormat;
         if (stringFormat == null && formatProvider == null)
-            return new ToStringMapping(ctx.Source, ctx.Target);
+            return BuildToStringMapping(ctx, FindToStringMethod(ctx, ToStringParameters.None));
 
         return (stringFormat, formatProvider, formatProviderIsDefault) switch
         {
             // ToString(string, IFormatProvider)
-            (not null, not null, _) when HasToStringMethod(ctx, true, true) => new ToStringMapping(
-                ctx.Source,
-                ctx.Target,
+            (not null, not null, _) when FindToStringMethod(ctx, ToStringParameters.Both) is { } m => BuildToStringMapping(
+                ctx,
+                m,
                 stringFormat,
                 formatProvider.Name
             ),
 
             // ToString(string)
-            (not null, not null, true) when HasToStringMethod(ctx, true, false) => new ToStringMapping(
-                ctx.Source,
-                ctx.Target,
+            (not null, not null, true) when FindToStringMethod(ctx, ToStringParameters.StringFormat) is { } m => BuildToStringMapping(
+                ctx,
+                m,
                 stringFormat
             ),
 
             // ToString(string)
-            (not null, null, _) when HasToStringMethod(ctx, true, false) => new ToStringMapping(ctx.Source, ctx.Target, stringFormat),
-
-            // ToString(string, null)
-            (not null, null, _) when HasToStringMethodWithNullableParameter(ctx, 1) => new ToStringMapping(
-                ctx.Source,
-                ctx.Target,
-                stringFormat,
-                simpleInvocation: false
+            (not null, null, _) when FindToStringMethod(ctx, ToStringParameters.StringFormat) is { } m => BuildToStringMapping(
+                ctx,
+                m,
+                stringFormat
             ),
 
+            // ToString(string, null)
+            (not null, null, _) when FindToStringMethodWithNullableParameter(ctx, ToStringParameters.FormatProvider) is { } m =>
+                BuildToStringMapping(ctx, m, stringFormat, simpleInvocation: false),
+
             // ToString(IFormatProvider)
-            (null, not null, _) when HasToStringMethod(ctx, false, true) => new ToStringMapping(
-                ctx.Source,
-                ctx.Target,
+            (null, not null, _) when FindToStringMethod(ctx, ToStringParameters.FormatProvider) is { } m => BuildToStringMapping(
+                ctx,
+                m,
                 formatProviderName: formatProvider.Name
             ),
 
             // ToString(null, IFormatProvider)
-            (null, not null, _) when HasToStringMethodWithNullableParameter(ctx, 0) => new ToStringMapping(
-                ctx.Source,
-                ctx.Target,
-                formatProviderName: formatProvider.Name,
-                simpleInvocation: false
-            ),
+            (null, not null, _) when FindToStringMethodWithNullableParameter(ctx, ToStringParameters.StringFormat) is { } m =>
+                BuildToStringMapping(ctx, m, formatProviderName: formatProvider.Name, simpleInvocation: false),
 
             // ToString()
-            (null, not null, true) => new ToStringMapping(ctx.Source, ctx.Target),
+            (null, not null, true) => BuildToStringMapping(ctx, FindToStringMethod(ctx, ToStringParameters.None)),
 
             _ => ReportDiagnosticAndBuildUnformattedMapping(ctx),
         };
     }
 
+    private static ToStringMapping BuildToStringMapping(
+        MappingBuilderContext ctx,
+        IMethodSymbol? method,
+        string? stringFormat = null,
+        string? formatProviderName = null,
+        bool simpleInvocation = true
+    )
+    {
+        NullFallbackValue? nullFallback =
+            !ctx.Target.IsNullable()
+            && !ctx.IgnoreQueryableProjectionNullHandling
+            && method != null
+            && ctx.SymbolAccessor.MayReturnNull(method, treatUnannotatedAsNullable: false)
+                ? ctx.GetNullFallbackValue()
+                : null;
+
+        return new ToStringMapping(ctx.Source, ctx.Target, stringFormat, formatProviderName, simpleInvocation, nullFallback);
+    }
+
     private static ToStringMapping ReportDiagnosticAndBuildUnformattedMapping(MappingBuilderContext ctx)
     {
         ctx.ReportDiagnostic(DiagnosticDescriptors.SourceDoesNotImplementToStringWithFormatParameters, ctx.Source);
-        return new ToStringMapping(ctx.Source, ctx.Target);
+        return BuildToStringMapping(ctx, FindToStringMethod(ctx, ToStringParameters.None));
     }
 
-    private static bool HasToStringMethod(MappingBuilderContext ctx, bool stringFormatParam, bool formatProviderParam) =>
-        FindToStringMethod(ctx, stringFormatParam, formatProviderParam) != null;
-
-    private static bool HasToStringMethodWithNullableParameter(MappingBuilderContext ctx, int nullableParameterIndex) =>
-        FindToStringMethod(ctx, true, true) is { } m && m.Parameters[nullableParameterIndex].NullableAnnotation.IsNullable();
-
-    private static IMethodSymbol? FindToStringMethod(MappingBuilderContext ctx, bool stringFormatParam, bool formatProviderParam)
+    private static IMethodSymbol? FindToStringMethodWithNullableParameter(MappingBuilderContext ctx, ToStringParameters nullableParameters)
     {
-        return ctx
-            .SymbolAccessor.GetAllMethods(ctx.Source, nameof(ToString))
-            .FirstOrDefault(m => IsToStringMethod(ctx, m, stringFormatParam, formatProviderParam));
+        return
+            FindToStringMethod(ctx, ToStringParameters.Both) is { } m
+            && (!nullableParameters.HasFlag(ToStringParameters.StringFormat) || m.Parameters[0].NullableAnnotation.IsNullable())
+            && (!nullableParameters.HasFlag(ToStringParameters.FormatProvider) || m.Parameters[1].NullableAnnotation.IsNullable())
+            ? m
+            : null;
     }
 
-    private static bool IsToStringMethod(MappingBuilderContext ctx, IMethodSymbol method, bool stringFormatParam, bool formatProviderParam)
+    private static IMethodSymbol? FindToStringMethod(MappingBuilderContext ctx, ToStringParameters parameters)
+    {
+        var method = FindToStringMethod(ctx, ctx.Source, parameters);
+        if (method != null)
+        {
+            return method;
+        }
+
+        return parameters == ToStringParameters.None ? FindToStringMethod(ctx, ctx.Compilation.ObjectType, parameters) : null;
+    }
+
+    private static IMethodSymbol? FindToStringMethod(MappingBuilderContext ctx, ITypeSymbol type, ToStringParameters parameters)
+    {
+        return ctx.SymbolAccessor.GetAllMethods(type, nameof(ToString)).FirstOrDefault(m => IsToStringMethod(ctx, m, parameters));
+    }
+
+    private static bool IsToStringMethod(MappingBuilderContext ctx, IMethodSymbol method, ToStringParameters parameters)
     {
         if (
             method
-            is not {
-                MethodKind: MethodKind.Ordinary,
-                IsAsync: false,
-                ReturnType.SpecialType: SpecialType.System_String,
-                Parameters.Length: 1 or 2,
-                IsGenericMethod: false
-            }
+                is not {
+                    MethodKind: MethodKind.Ordinary,
+                    IsStatic: false,
+                    IsAsync: false,
+                    ReturnType.SpecialType: SpecialType.System_String,
+                    IsGenericMethod: false,
+                }
+            || !ctx.SymbolAccessor.IsDirectlyAccessible(method)
         )
         {
             return false;
         }
 
-        return (stringFormatParam, formatProviderParam) switch
+        return parameters switch
         {
-            (true, true) => method.Parameters.Length == 2
-                && method.Parameters[0].Type.SpecialType == SpecialType.System_String
-                && SymbolEqualityComparer.Default.Equals(method.Parameters[1].Type, ctx.Types.Get<IFormatProvider>()),
-            (true, false) => method.Parameters is [{ Type.SpecialType: SpecialType.System_String }],
-            (false, true) => method.Parameters.Length == 1
+            ToStringParameters.None => method.Parameters.Length == 0,
+            ToStringParameters.StringFormat => method.Parameters is [{ Type.SpecialType: SpecialType.System_String }],
+            ToStringParameters.FormatProvider => method.Parameters.Length == 1
                 && SymbolEqualityComparer.Default.Equals(method.Parameters[0].Type, ctx.Types.Get<IFormatProvider>()),
+            ToStringParameters.Both => method.Parameters is [{ Type.SpecialType: SpecialType.System_String }, _]
+                && SymbolEqualityComparer.Default.Equals(method.Parameters[1].Type, ctx.Types.Get<IFormatProvider>()),
             _ => false,
         };
+    }
+
+    [Flags]
+    private enum ToStringParameters
+    {
+        None = 0,
+        StringFormat = 1 << 0,
+        FormatProvider = 1 << 1,
+        Both = StringFormat | FormatProvider,
     }
 }
