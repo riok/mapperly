@@ -349,7 +349,7 @@ public class GenericTest
                 };
                 """
             )
-            .HaveMapMethodWithGenericConstraints("where TSource : class");
+            .HaveMapMethodWithGenericConstraints("where TSource : class?");
     }
 
     [Fact]
@@ -377,12 +377,45 @@ public class GenericTest
                 return source switch
                 {
                     global::C x when typeof(TTarget).IsAssignableFrom(typeof(global::D)) => (TTarget)(object)MapToD(x),
+                    null => throw new global::System.ArgumentNullException(nameof(source)),
+                    _ => throw new global::System.ArgumentException($"Cannot map {source.GetType()} to {typeof(TTarget)} as there is no known type mapping", nameof(source)),
+                };
+                """
+            )
+            .HaveMapMethodWithGenericConstraints("where TSource : class? where TTarget : class?");
+    }
+
+    [Fact]
+    public void WithGenericSourceAndNullableTargetTypeNullableReferenceTypeConstraint()
+    {
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            """
+            partial TTarget? Map<TSource, TTarget>(TSource source)
+                where TSource : class?
+                where TTarget : class?;
+
+            partial B MapToB(A source);
+            partial D MapToD(C source);
+            """,
+            "record struct A(string Value);",
+            "record struct B(string Value);",
+            "record C(string Value1);",
+            "record D(string Value1);"
+        );
+        TestHelper
+            .GenerateMapper(source)
+            .Should()
+            .HaveMapMethodBody(
+                """
+                return source switch
+                {
+                    global::C x when typeof(TTarget).IsAssignableFrom(typeof(global::D)) => (TTarget?)(object)MapToD(x),
                     null => default,
                     _ => throw new global::System.ArgumentException($"Cannot map {source.GetType()} to {typeof(TTarget)} as there is no known type mapping", nameof(source)),
                 };
                 """
             )
-            .HaveMapMethodWithGenericConstraints("where TSource : class where TTarget : class");
+            .HaveMapMethodWithGenericConstraints("where TSource : class? where TTarget : class?");
     }
 
     [Fact]

@@ -38,9 +38,5 @@ public class UserImplementedGenericMethodMapping(
         noExpressionInlining
     )
 {
-    protected override SimpleNameSyntax BuildMethodName()
-    {
-        var typeArgs = typeArguments.Select(TypeSyntax (t) => NonNullableIdentifier(t)).ToArray();
-        return GenericName(Method.Name).WithTypeArgumentList(TypeArgumentList(typeArgs));
-    }
+    protected override SimpleNameSyntax BuildMethodName() => GenericName(Method.Name).WithTypeArgumentList(TypeArgumentList(typeArguments));
 }

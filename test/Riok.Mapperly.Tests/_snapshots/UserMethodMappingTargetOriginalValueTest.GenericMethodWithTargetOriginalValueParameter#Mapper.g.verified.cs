@@ -7,7 +7,7 @@ public partial class Mapper
     partial global::B Map(global::A src)
     {
         var target = new global::B();
-        target.Age = FromOptional<int>(src.Age, target.Age);
+        target.Age = FromOptional<int?>(src.Age, target.Age);
         return target;
     }
 }
