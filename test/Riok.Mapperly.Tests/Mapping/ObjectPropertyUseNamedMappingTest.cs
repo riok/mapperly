@@ -233,7 +233,9 @@ public class ObjectPropertyUseNamedMappingTest
             .HaveAssertedAllDiagnostics()
             .HaveMapMethodBody(
                 """
-                var target = new global::B(source.V.ToString());
+                var target = new global::B(
+                    source.V.ToString() ?? throw new global::System.NullReferenceException("source.V.ToString returned null")
+                );
                 return target;
                 """
             );

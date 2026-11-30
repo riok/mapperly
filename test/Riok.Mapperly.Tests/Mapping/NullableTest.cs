@@ -136,7 +136,7 @@ public class NullableTest
                 "Mapping the nullable source of type A? to target of type string which is not nullable"
             )
             .HaveAssertedAllDiagnostics()
-            .HaveSingleMethodBody("return source == null ? \"\" : source.ToString();");
+            .HaveSingleMethodBody("return source == null ? \"\" : source.ToString() ?? \"\";");
     }
 
     [Fact]

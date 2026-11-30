@@ -30,6 +30,11 @@ public static class NullableMappingBuilder
             return castMapping;
         }
 
+        if (delegateMapping is ToStringMapping toStringMapping && ctx.Target.IsNullable())
+        {
+            delegateMapping = toStringMapping.WithoutNullFallback();
+        }
+
         if (reportNullMismatch)
         {
             ctx.ReportDiagnostic(DiagnosticDescriptors.NullableSourceTypeToNonNullableTargetType, ctx.Source, ctx.Target);

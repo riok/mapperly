@@ -7,7 +7,7 @@ public partial class Mapper
     partial global::B Map(global::A source)
     {
         var target = new global::B();
-        target.FullName = source.ToString();
+        target.FullName = source.ToString() ?? throw new global::System.NullReferenceException("source.ToString returned null");
         return target;
     }
 }

@@ -152,7 +152,7 @@ public class ToStringFormattedTest
             .HaveSingleMethodBody(
                 """
                 var target = new global::B();
-                target.Value = source.Value.ToString();
+                target.Value = source.Value.ToString() ?? throw new global::System.NullReferenceException("source.Value.ToString returned null");
                 return target;
                 """
             );

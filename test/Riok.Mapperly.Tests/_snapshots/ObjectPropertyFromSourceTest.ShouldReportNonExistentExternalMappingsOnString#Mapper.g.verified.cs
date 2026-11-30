@@ -9,7 +9,7 @@ namespace MapperNamespace
         partial global::MapperNamespace.B Map(global::MapperNamespace.A source)
         {
             var target = new global::MapperNamespace.B();
-            target.FullName = source.ToString();
+            target.FullName = source.ToString() ?? throw new global::System.NullReferenceException("source.ToString returned null");
             return target;
         }
     }

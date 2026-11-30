@@ -20,9 +20,19 @@ public class ToStringMapping(
     ITypeSymbol targetType,
     string? stringFormat = null,
     string? formatProviderName = null,
-    bool simpleInvocation = true
+    bool simpleInvocation = true,
+    NullFallbackValue? nullFallback = null
 ) : SourceObjectMethodMapping(sourceType, targetType, nameof(ToString))
 {
+    public ToStringMapping WithoutNullFallback() =>
+        nullFallback == null ? this : new ToStringMapping(SourceType, TargetType, stringFormat, formatProviderName, simpleInvocation);
+
+    public override ExpressionSyntax Build(TypeMappingBuildContext ctx)
+    {
+        var invocation = base.Build(ctx);
+        return nullFallback.HasValue ? Coalesce(invocation, NullSubstitute(TargetType, invocation, nullFallback.Value)) : invocation;
+    }
+
     protected override IEnumerable<ExpressionSyntax?> BuildArguments(TypeMappingBuildContext ctx)
     {
         yield return stringFormat != null ? StringLiteral(stringFormat)
