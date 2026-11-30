@@ -10,6 +10,7 @@ namespace Riok.Mapperly.Descriptors.MappingBuilders;
 public static class SpanMappingBuilder
 {
     private const string ToArrayMethodName = nameof(Enumerable.ToArray);
+    private const string LinqToArrayMethodName = "global::System.Linq.Enumerable.ToArray";
 
     public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
@@ -135,6 +136,9 @@ public static class SpanMappingBuilder
     {
         if (!elementMapping.IsSynthetic)
             return new ArrayForMapping(ctx.Source, ctx.Target, elementMapping, elementMapping.TargetType);
+
+        if (ctx.Source is IArrayTypeSymbol)
+            return new LinqEnumerableMapping(ctx.Source, ctx.Target, elementMapping, null, LinqToArrayMethodName);
 
         return new SourceObjectMethodMapping(ctx.Source, ctx.Target, ToArrayMethodName);
     }
