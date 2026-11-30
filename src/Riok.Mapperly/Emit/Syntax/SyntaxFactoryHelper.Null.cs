@@ -9,6 +9,13 @@ namespace Riok.Mapperly.Emit.Syntax;
 
 public partial struct SyntaxFactoryHelper
 {
+    public enum NullableTarget
+    {
+        All,
+        Annotations,
+        Warnings,
+    }
+
     public static AssignmentExpressionSyntax CoalesceAssignment(ExpressionSyntax target, ExpressionSyntax source)
     {
         return AssignmentExpression(
@@ -19,19 +26,35 @@ public partial struct SyntaxFactoryHelper
         );
     }
 
-    public static SyntaxTrivia Nullable(bool enabled, bool annotationsOnly = false)
+    public static SyntaxTrivia Nullable(bool enabled, NullableTarget target = NullableTarget.All)
     {
         var nullableDirective = NullableDirectiveTrivia(
             LeadingSpacedToken(enabled ? SyntaxKind.EnableKeyword : SyntaxKind.DisableKeyword),
             true
         );
 
-        if (annotationsOnly)
+        nullableDirective = target switch
         {
-            nullableDirective = nullableDirective.WithTargetToken(LeadingSpacedToken(SyntaxKind.AnnotationsKeyword));
-        }
+            NullableTarget.Annotations => nullableDirective.WithTargetToken(LeadingSpacedToken(SyntaxKind.AnnotationsKeyword)),
+            NullableTarget.Warnings => nullableDirective.WithTargetToken(LeadingSpacedToken(SyntaxKind.WarningsKeyword)),
+            _ => nullableDirective,
+        };
 
         return Trivia(nullableDirective);
+    }
+
+    public StatementSyntax DisableNullableWarnings(StatementSyntax statement)
+    {
+        if (!supportedFeatures.NullableAttributes)
+            return statement;
+
+        return statement
+            .WithLeadingTrivia(
+                statement.GetLeadingTrivia().InsertRange(0, [ElasticCarriageReturnLineFeed, Nullable(false, NullableTarget.Warnings)])
+            )
+            .WithTrailingTrivia(
+                statement.GetTrailingTrivia().InsertRange(0, [ElasticCarriageReturnLineFeed, Nullable(true, NullableTarget.Warnings)])
+            );
     }
 
     public static BinaryExpressionSyntax Coalesce(ExpressionSyntax expr, ExpressionSyntax coalesceExpr) =>
