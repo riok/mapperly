@@ -453,11 +453,13 @@ public class SpanTest
             );
     }
 
-    [Fact]
-    public void ArrayToReadOnlySpanDeepCloning()
+    [Theory]
+    [InlineData("ReadOnlySpan<int>")]
+    [InlineData("Span<int>")]
+    public void ArrayToSpanDeepCloning(string targetType)
     {
-        var source = TestSourceBuilder.Mapping("int[]", "ReadOnlySpan<int>", TestSourceBuilderOptions.WithDeepCloning);
-        TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("return source.ToArray();");
+        var source = TestSourceBuilder.Mapping("int[]", targetType, TestSourceBuilderOptions.WithDeepCloning);
+        TestHelper.GenerateMapper(source).Should().HaveSingleMethodBody("return global::System.Linq.Enumerable.ToArray(source);");
     }
 
     [Fact]
