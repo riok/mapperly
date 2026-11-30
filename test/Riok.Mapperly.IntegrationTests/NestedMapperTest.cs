@@ -10,7 +10,7 @@ namespace Riok.Mapperly.IntegrationTests
     public class NestedMapperTest : BaseMapperTest
     {
         [Fact]
-        [VersionedSnapshot(Versions.NET8_0)]
+        [VersionedSnapshot(Versions.NET10_0)]
         public Task SnapshotGeneratedSource()
         {
             var path = GetGeneratedMapperFilePath(

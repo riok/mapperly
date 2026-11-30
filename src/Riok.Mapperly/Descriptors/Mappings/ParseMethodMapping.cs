@@ -15,29 +15,23 @@ namespace Riok.Mapperly.Descriptors.Mappings;
 /// If the Parse method takes an IFormatProvider that is passed across,
 /// respecting the <see cref="Riok.Mapperly.Abstractions.FormatProviderAttribute"/> format provider logic
 /// </summary>
-public class ParseMethodMapping : NewInstanceMapping
+public class ParseMethodMapping(
+    ITypeSymbol sourceType,
+    ITypeSymbol targetType,
+    IMethodSymbol method,
+    string? formatProviderName,
+    bool simpleInvocation
+) : NewInstanceMapping(sourceType, targetType)
 {
-    private readonly IMethodSymbol _method;
-    private readonly string? _formatProviderName;
-    private readonly bool _simpleInvocation;
-
-    public ParseMethodMapping(IMethodSymbol method, string? formatProviderName = null, bool simpleInvocation = true)
-        : base(method.Parameters.First().Type, method.ReturnType)
-    {
-        _method = method;
-        _formatProviderName = formatProviderName;
-        _simpleInvocation = simpleInvocation;
-    }
-
     public override ExpressionSyntax Build(TypeMappingBuildContext ctx)
     {
         ExpressionSyntax? formatProviderArgument =
-            _formatProviderName != null ? IdentifierName(_formatProviderName)
-            : _simpleInvocation ? null
+            formatProviderName != null ? IdentifierName(formatProviderName)
+            : simpleInvocation ? null
             : NullLiteral();
         var arguments = new ExpressionSyntax?[] { ctx.Source, formatProviderArgument }
             .WhereNotNull()
             .ToArray();
-        return ctx.SyntaxFactory.StaticInvocation(_method, arguments);
+        return ctx.SyntaxFactory.StaticInvocation(method, arguments);
     }
 }

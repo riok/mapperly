@@ -23,7 +23,7 @@ namespace Riok.Mapperly.IntegrationTests.Dto
 
         public int IntInitOnlyValue { get; init; }
 
-#if NET7_0_OR_GREATER
+#if NET10_0_OR_GREATER
         public required int RequiredValue { get; init; }
 #else
         public int RequiredValue { get; init; }
@@ -95,7 +95,7 @@ namespace Riok.Mapperly.IntegrationTests.Dto
 
         public ISet<int> ISet { get; set; } = new HashSet<int>();
 
-#if NET5_0_OR_GREATER
+#if NET10_0_OR_GREATER
         public IReadOnlySet<int> IReadOnlySet { get; set; } = new HashSet<int>();
 #endif
 
@@ -131,7 +131,7 @@ namespace Riok.Mapperly.IntegrationTests.Dto
 
         public TimeOnly DateTimeValueTargetTimeOnly { get; set; }
 
-#if NET5_0_OR_GREATER
+#if NET10_0_OR_GREATER
         public byte[]? ToByteArrayWithInstanceMethod { get; set; }
 #endif
 
@@ -158,7 +158,7 @@ namespace Riok.Mapperly.IntegrationTests.Dto
         private int PrivateValue { get; set; }
 
         // generic unsafe accessed members are only supported in .NET 9.0 and later
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [MapperIgnore]
         public TestGenericObjectDto<int, TestGenericValueDto> ExposeGenericPrivateValue => GenericPrivateValue;
 

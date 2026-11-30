@@ -22,7 +22,7 @@ namespace Riok.Mapperly.IntegrationTests.Models
 
         public int IntInitOnlyValue { get; init; }
 
-#if NET7_0_OR_GREATER
+#if NET10_0_OR_GREATER
         public required int RequiredValue { get; init; }
 #else
         public int RequiredValue { get; init; }
@@ -93,7 +93,7 @@ namespace Riok.Mapperly.IntegrationTests.Models
 
         public ISet<string> ISet { get; set; } = new HashSet<string>();
 
-#if NET5_0_OR_GREATER
+#if NET10_0_OR_GREATER
         public IReadOnlySet<string> IReadOnlySet { get; set; } = new HashSet<string>();
 #endif
 
@@ -146,7 +146,7 @@ namespace Riok.Mapperly.IntegrationTests.Models
         private int PrivateValue { get; set; }
 
         // generic unsafe accessed members are only supported in .NET 9.0 and later
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [MapperIgnore]
         public TestGenericObject<int, TestGenericValue> ExposeGenericPrivateValue => GenericPrivateValue;
 

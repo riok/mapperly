@@ -10,10 +10,8 @@ namespace Riok.Mapperly.IntegrationTests.Mapper
     {
         public static partial MyDto Map(this MyClass src);
 
-#if NET7_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [return: NotNullIfNotNull(nameof(src))]
-#elif NET5_0_OR_GREATER
-        [return: NotNullIfNotNull("src")]
 #endif
         private static MyNestedDto MapNested(this MyNestedClass src)
         {

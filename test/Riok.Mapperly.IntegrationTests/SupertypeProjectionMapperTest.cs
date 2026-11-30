@@ -1,4 +1,4 @@
-#if NET7_0_OR_GREATER
+#if NET10_0_OR_GREATER
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
