@@ -46,14 +46,14 @@ will be closed immediately without further explanation.
 
 ## Submission Guidelines
 
-### <a name="submit-issue"></a> Submitting an issue
+### Submitting an issue {#submit-issue}
 
 Before you submit an issue, please search the issue tracker and discussions.
 An issue for your problem might already exist and the discussion might inform you of workarounds readily available.
 
 You can file new issues by filling out the new issue template.
 
-### <a name="submit-pr"></a> Submitting a pull request (PR)
+### Submitting a pull request (PR) {#submit-pr}
 
 Before you submit your Pull Request (PR) consider the following guidelines:
 

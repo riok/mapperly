@@ -1,6 +1,6 @@
 ---
 sidebar_position: 0
-description: Introduction into Mapperly.
+description: Learn what Mapperly is, why compile-time .NET source-generated object mapping beats reflection, and how it compares in performance benchmarks.
 ---
 
 # Introduction
@@ -13,17 +13,17 @@ description: Introduction into Mapperly.
 
 ## What is Mapperly?
 
-Mapperly is a .NET source generator for generating object mappings.
-It drastically simplifies the implementation of object to object mappings.
-One only needs to define the mapping methods signature. The implementation is provided by Mapperly.
+Mapperly (`Riok.Mapperly`) is a .NET Roslyn source generator for compile-time object-to-object mapping in C#.
+Instead of relying on runtime reflection, you declare partial mapping method signatures and Mapperly generates the complete C# mapping implementation at build time.
 
 Because Mapperly creates the mapping code at build time, there is minimal overhead at runtime.
-Even better, the generated code is perfectly readable, allowing you to verify the generated mapping code easily.
+Even better, the generated code is readable and debuggable, allowing you to inspect and verify every mapping easily.
 
-Mapperly works by using .NET Source Generators.
-Since no reflection is used at runtime, the generated code is completely trimming safe and AoT friendly.
+Since no reflection is used at runtime, the generated code is trimming-safe, Native AOT friendly, and requires no runtime package dependency by default.
 
 Mapperly was originally inspired by [MapStruct](https://mapstruct.org/).
+
+Ready to try it? Start with the [installation guide](getting-started/installation.mdx) and [create your first mapper](getting-started/first-mapper.md).
 
 ## Why object mappings?
 
@@ -56,7 +56,7 @@ Whether you need guidance, architecture consultation, or custom feature developm
 
 ## Performance
 
-Mapperly is one of the fastest .NET object mapper out there, surpassing even the naive manual mapping approach!
+Mapperly is one of the fastest .NET object mappers out there, surpassing even the naive manual mapping approach!
 The benchmark was generated with [Benchmark.netCoreMappers](https://github.com/mjebrahimi/Benchmark.netCoreMappers).
 
 | Method        |       Mean |   Error |  StdDev |  Gen 0 | Allocated |

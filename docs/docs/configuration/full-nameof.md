@@ -1,6 +1,6 @@
 ---
 sidebar_position: 19
-description: Nameof references
+description: Reference nested C# property paths safely using the @ full nameof syntax.
 ---
 
 # Full `nameof`

@@ -39,7 +39,11 @@ function hashInlineScripts(html: string): string[] {
   while ((match = scriptRegex.exec(html)) !== null) {
     const [, attributes, body] = match;
 
-    if (/\bsrc\s*=/.test(attributes) || body.length === 0) {
+    if (
+      /\bsrc\s*=/.test(attributes) ||
+      /\btype\s*=\s*['"]application\/ld\+json['"]/i.test(attributes) ||
+      body.length === 0
+    ) {
       continue;
     }
 

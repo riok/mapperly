@@ -1,6 +1,6 @@
 ---
 sidebar_position: 12
-description: Map derived types and interfaces
+description: Map polymorphic class hierarchies and interfaces using [MapDerivedType].
 ---
 
 # Derived types and interfaces
