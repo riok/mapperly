@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-description: Create your first mapper with Mapperly.
+description: Create your first compile-time .NET object mapper in C# using the [Mapper] attribute and partial mapping methods with Mapperly.
 ---
 
 # Create your first mapper

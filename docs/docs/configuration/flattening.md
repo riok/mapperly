@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-description: Flatten properties and fields
+description: Flatten and unflatten nested properties with [MapProperty] and [MapNestedProperties].
 ---
 
 # Flattening and unflattening
@@ -43,7 +43,7 @@ partial CarDto Map(Car car);
 The nested members have a lower priority than all immediate members of the source object.
 E.g. if both the `Car` and the `Engine` classes in the preceding example contained an `Id` property, the `CarDto.Id` property would be mapped from `Car.Id`.
 
-Similarly, the [automatic flattening](#flattening-and-unflattening) has precedence over the nested members:
+Similarly, automatic flattening has precedence over the nested members:
 `CarDto.EngineId` would be mapped from `Car.Engine.Id` rather than `Car.Engine.EngineId` if `Engine` contained both.
 :::
 

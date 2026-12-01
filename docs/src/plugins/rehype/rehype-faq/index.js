@@ -2,8 +2,8 @@ import { SKIP, visit } from 'unist-util-visit';
 import { toHtml } from 'hast-util-to-html';
 
 /*
-  Adds FAQ structured data to the faq page.
-  All pages ending with faq.md are considered.
+  Adds FAQ structured data to FAQ pages.
+  Pages with frontmatter `sidebar_custom_props.structuredDataType: FAQPage` are processed.
   An FAQ page needs the following structure to be transformed correctly:
   H1 with an id 'faq',
   everything that follows this h1 is considered part of the faq until another h1 is encountered.
@@ -16,15 +16,36 @@ import { toHtml } from 'hast-util-to-html';
   Eg. `npm run clear; npm run start`
 */
 
-const faqFileName = 'faq.md';
+const faqStructuredDataType = 'FAQPage';
 const faqStartTagName = 'h1';
 const faqStartId = 'faq';
 const faqQuestionTagName = 'h2';
 
+function extractText(nodes) {
+  if (!Array.isArray(nodes)) {
+    return '';
+  }
+
+  return nodes
+    .map((node) => {
+      if (node.type === 'text') {
+        return node.value;
+      }
+
+      if (Array.isArray(node.children)) {
+        return extractText(node.children);
+      }
+
+      return '';
+    })
+    .join('')
+    .trim();
+}
+
 function addQuestion(faqData, questionData) {
   faqData.mainEntity.push({
     '@type': 'Question',
-    name: toHtml(questionData.question),
+    name: extractText(questionData.question),
     acceptedAnswer: {
       '@type': 'Answer',
       text: toHtml(questionData.answer),
@@ -51,7 +72,9 @@ function addFaqDataToTree(tree, faqData) {
 
 export default function rehypeFaq() {
   return (tree, file) => {
-    if (!file.history[0].endsWith(faqFileName)) {
+    const structuredDataType =
+      file.data?.frontMatter?.sidebar_custom_props?.structuredDataType;
+    if (structuredDataType !== faqStructuredDataType) {
       return;
     }
 

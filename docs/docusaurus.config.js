@@ -21,18 +21,36 @@ async function createConfig() {
   const rehypeFaq = (await import('./src/plugins/rehype/rehype-faq/index.js'))
     .default;
 
+  const url = process.env.DOCUSAURUS_URL || 'https://mapperly.riok.app';
+  const baseUrl = process.env.DOCUSAURUS_BASE_URL || '/';
+  const llmsTxtUrl = new URL(
+    'llms.txt',
+    new URL(baseUrl, url.endsWith('/') ? url : `${url}/`),
+  ).toString();
+
   /** @type {Config} */
   return {
     customFields,
     title: 'Mapperly',
     tagline:
       'A .NET source generator for generating object mappings. No runtime reflection.',
-    url: process.env.DOCUSAURUS_URL || 'https://mapperly.riok.app',
-    baseUrl: process.env.DOCUSAURUS_BASE_URL || '/',
+    url,
+    baseUrl,
     trailingSlash: true,
     favicon: 'img/logo.svg',
     organizationName: 'riok',
     projectName: 'mapperly',
+    headTags: [
+      {
+        tagName: 'link',
+        attributes: {
+          rel: 'alternate',
+          type: 'text/plain',
+          href: llmsTxtUrl,
+          title: 'LLMs.txt',
+        },
+      },
+    ],
     markdown: {
       hooks: {
         onBrokenMarkdownLinks: 'throw',
@@ -48,6 +66,7 @@ async function createConfig() {
         'classic',
         /** @type {import('@docusaurus/preset-classic').Options} */
         ({
+          blog: false,
           docs: {
             sidebarPath: require.resolve('./sidebars.js'),
             rehypePlugins: [rehypeFaq],
@@ -79,7 +98,8 @@ async function createConfig() {
         metadata: [
           {
             name: 'keywords',
-            content: '.NET, SourceGenerator, Mapping, Roslyn, dotnet',
+            content:
+              'Mapperly, .NET, C#, object mapper, source generator, Roslyn, compile-time mapping, Native AOT, AutoMapper alternative, dotnet',
           },
           {
             property: 'og:type',

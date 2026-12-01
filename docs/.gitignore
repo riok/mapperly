@@ -25,3 +25,5 @@ yarn-error.log*
 # generated data files
 /src/data/generated/
 /static/robots.txt
+/static/llms.txt
+/static/llms-full.txt

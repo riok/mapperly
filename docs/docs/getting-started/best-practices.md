@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-description: Best practices for using Mapperly effectively.
+description: Follow best practices for structuring Mapperly mappers in .NET, including static mappers, strict required mapping strategies, and compile-time safety.
 ---
 
 # Best practices

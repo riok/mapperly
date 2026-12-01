@@ -1,6 +1,6 @@
 ---
 sidebar_position: 8
-description: Constructor mappings
+description: Map records and immutable types via constructor parameters and [MapperConstructor].
 ---
 
 # Constructor mappings

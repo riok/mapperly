@@ -1,6 +1,6 @@
 ---
 sidebar_position: 14
-description: Use reference handling to handle reference loops
+description: Handle circular references and preserve object identity with UseReferenceHandling.
 ---
 
 # Reference handling
