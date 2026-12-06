@@ -25,9 +25,29 @@ public partial class CarMapper
 Whenever Mapperly needs a mapping from `TimeSpan` to `int` inside the `CarMapper` implementation, it will use the provided implementation.
 The types of the user-implemented mapping method need to match the types to map exactly, including nullability.
 
-If there are multiple user-implemented mapping methods suiting the given type-pair, by default, the first one is used.
-This can be customized by using [automatic user-implemented mapping method discovery](#automatic-user-implemented-mapping-method-discovery)
-and [default mapping method](#default-mapping-methods).
+### Reusing user-defined mapping methods
+
+Partial mapping methods are discovered and reused for nested mappings in the same way as methods with an implementation.
+For example, `MapCarToDto` uses `MapTireToDto` whenever it maps a `Tire` to a `TireDto`;
+the attributes on `MapTireToDto` apply to that nested mapping:
+
+```csharp
+[Mapper]
+public static partial class CarMapper
+{
+    public static partial CarDto MapCarToDto(Car car);
+
+    [MapperIgnoreSource("Make")]
+    [MapperIgnoreTarget("Make")]
+    private static partial TireDto MapTireToDto(Tire tire);
+}
+```
+
+A mapping method with `Default = true` takes precedence over methods without an explicit default.
+Methods with `Default = false` are not considered as default mappings.
+If no method has `Default = true`, the first remaining method is used and Mapperly reports `RMG060`
+when multiple methods have no explicit default.
+See [default mapping method](#default-mapping-methods) for the complete selection rules and diagnostics.
 
 ## Automatic user-implemented mapping method discovery
 
