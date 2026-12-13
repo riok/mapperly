@@ -15,7 +15,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="NuGet.Frameworks" Version="7.6.0" />
+    <PackageReference Include="NuGet.Frameworks" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup>
     <!-- CVE-2025-6965 (GHSA-2m69-gcr7-jv3q) affects the SQLite engine bundled by the transitive
