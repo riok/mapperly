@@ -857,6 +857,16 @@ public static class DiagnosticDescriptors
         isEnabledByDefault: true
     );
 
+    public static readonly DiagnosticDescriptor MemberConfigurationOnDirectAssignmentMapping = new(
+        "RMG101",
+        "Member configuration has no effect on a direct assignment mapping",
+        "The member configuration of the mapping from {0} to {1} has no effect, because the source is returned as is instead of being mapped to a new instance",
+        DiagnosticCategories.Mapper,
+        DiagnosticSeverity.Warning,
+        true,
+        helpLinkUri: BuildHelpUri("RMG101")
+    );
+
     private static string BuildHelpUri(string id)
     {
 #if ENV_NEXT

@@ -1,3 +1,5 @@
+using Riok.Mapperly.Configuration;
+using Riok.Mapperly.Descriptors.Mappings;
 using Riok.Mapperly.Descriptors.Mappings.UserMappings;
 using Riok.Mapperly.Diagnostics;
 
@@ -39,10 +41,32 @@ public static class UserMethodMappingBodyBuilder
         var delegateMapping = ctx.BuildMapping(new TypeMappingKey(mapping), options);
         if (delegateMapping != null)
         {
+            if (IsDirectAssignment(delegateMapping) && HasMemberConfigurations(ctx.Configuration.Members))
+            {
+                ctx.ReportDiagnostic(
+                    DiagnosticDescriptors.MemberConfigurationOnDirectAssignmentMapping,
+                    mapping.SourceType,
+                    mapping.TargetType
+                );
+            }
+
             mapping.SetDelegateMapping(delegateMapping);
             return;
         }
 
         ctx.ReportDiagnostic(DiagnosticDescriptors.CouldNotCreateMapping, mapping.SourceType, mapping.TargetType);
     }
+
+    // a nullable source or target wraps the direct assignment in a null handling mapping
+    private static bool IsDirectAssignment(INewInstanceMapping mapping) =>
+        mapping is DirectAssignmentMapping or NullDelegateMapping { DelegateMapping: DirectAssignmentMapping };
+
+    // the ignore obsolete and required mapping strategies are not checked,
+    // as they can also be configured on the mapper and apply to other mapping types
+    private static bool HasMemberConfigurations(MembersMappingConfiguration members) =>
+        members.IgnoredSources.Count > 0
+        || members.IgnoredTargets.Count > 0
+        || members.ValueMappings.Count > 0
+        || members.ExplicitMappings.Count > 0
+        || members.NestedMappings.Count > 0;
 }
