@@ -868,6 +868,52 @@ public class ObjectPropertyTest
     }
 
     [Fact]
+    public void SnakeCaseShouldMapSingleWordToPascalCase()
+    {
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            "private partial B Map(A source);",
+            new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.SnakeCase },
+            "public class A { public int FarmId { get; set; } public string Name { get; set; } }",
+            "public class B { public int farm_id { get; set; } public string name { get; set; } }"
+        );
+
+        TestHelper
+            .GenerateMapper(source)
+            .Should()
+            .HaveSingleMethodBody(
+                """
+                var target = new global::B();
+                target.farm_id = source.FarmId;
+                target.name = source.Name;
+                return target;
+                """
+            );
+    }
+
+    [Fact]
+    public void UpperSnakeCaseShouldMapSingleWordToPascalCase()
+    {
+        var source = TestSourceBuilder.MapperWithBodyAndTypes(
+            "private partial B Map(A source);",
+            new TestSourceBuilderOptions { PropertyNameMappingStrategy = PropertyNameMappingStrategy.UpperSnakeCase },
+            "public class A { public int FarmId { get; set; } public string Name { get; set; } }",
+            "public class B { public int FARM_ID { get; set; } public string NAME { get; set; } }"
+        );
+
+        TestHelper
+            .GenerateMapper(source)
+            .Should()
+            .HaveSingleMethodBody(
+                """
+                var target = new global::B();
+                target.FARM_ID = source.FarmId;
+                target.NAME = source.Name;
+                return target;
+                """
+            );
+    }
+
+    [Fact]
     public void SnakeCaseShouldSupportNestedPropertyFlattening()
     {
         var source = TestSourceBuilder.MapperWithBodyAndTypes(

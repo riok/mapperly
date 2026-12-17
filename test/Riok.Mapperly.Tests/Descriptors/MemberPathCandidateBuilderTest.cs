@@ -7,8 +7,8 @@ public class MemberPathCandidateBuilderTest
 {
     [Theory]
     [InlineData("", new string[] { }, new string[] { }, new string[] { })]
-    [InlineData("a", new[] { "a" }, new[] { "a" }, new[] { "a", "A" })]
-    [InlineData("aa", new[] { "aa" }, new[] { "aa" }, new[] { "aa", "AA" })]
+    [InlineData("a", new[] { "a" }, new[] { "a", "A" }, new[] { "a", "A" })]
+    [InlineData("aa", new[] { "aa" }, new[] { "aa", "Aa" }, new[] { "aa", "AA" })]
     [InlineData("A", new[] { "A" }, new[] { "A", "a" }, new[] { "A" })]
     [InlineData("aA", new[] { "aA", "a.A" }, new[] { "aA", "a_a", "a.a", "a.A" }, new[] { "aA", "A_A", "A.A", "a.A" })]
     [InlineData(
@@ -17,7 +17,8 @@ public class MemberPathCandidateBuilderTest
         new[] { "aAA", "a_aa", "a.aa", "a.AA", "aA.A", "a.A.A" },
         new[] { "aAA", "A_AA", "A.AA", "a.AA", "aA.A", "a.A.A" }
     )]
-    [InlineData("AB", new[] { "AB", "A.B" }, new[] { "AB", "ab", "A.B" }, new[] { "AB", "A.B" })]
+    [InlineData("AB", new[] { "AB", "A.B" }, new[] { "AB", "ab", "A.B" }, new[] { "AB", "A.B", "Ab" })]
+    [InlineData("name", new[] { "name" }, new[] { "name", "Name" }, new[] { "name", "NAME" })]
     [InlineData("Value", new[] { "Value" }, new[] { "Value", "value" }, new[] { "Value", "VALUE" })]
     [InlineData(
         "MyValue",
