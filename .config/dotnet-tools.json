@@ -10,7 +10,7 @@
       "rollForward": false
     },
     "meziantou.framework.nugetpackagevalidation.tool": {
-      "version": "2.0.26",
+      "version": "2.0.27",
       "commands": [
         "meziantou.validate-nuget-package"
       ],
@@ -31,7 +31,7 @@
       "rollForward": false
     },
     "csharpier": {
-      "version": "1.4.2",
+      "version": "1.4.3",
       "commands": [
         "csharpier"
       ],
