@@ -67,15 +67,45 @@ Checkout the latest stable version [here](https://mapperly.riok.app).
 
 Mapperly is distributed through two release channels:
 
-- [**Stable Channel**](https://mapperly.riok.app): Production-ready releases with full support for latest release. Install the latest stable version for production use. Subject to semantic versioning (breaking changes only in major version bumps).
+- [**Stable Channel**](https://mapperly.riok.app): Install the latest stable version for production use. Stable releases follow semantic versioning. Only major releases can introduce [breaking changes](#what-counts-as-a-breaking-change).
 - [**Next Channel**](https://next.mapperly.riok.app): Preview releases with upcoming features and improvements. These versions may contain breaking changes and are not subject to semantic versioning. Use for testing and early access to new features.
+
+### What counts as a breaking change?
+
+A change is breaking if upgrading Mapperly alone can cause a previously supported project to stop compiling
+or an existing mapping to behave differently with the same input and configuration.
+
+#### Breaking changes
+
+- Removing a public attribute or changing how an existing configuration option works.
+- Dropping support for a .NET or Roslyn version.
+- Raising a diagnostic's default severity to warning or error.
+- Mapping a member that Mapperly previously skipped, selecting a different constructor, or handling `null` differently.
+
+A bug fix can be breaking even when the mapper still compiles.
+
+:::tip
+Before upgrading, review the breaking changes in the relevant migration guides.
+Changes to Mapperly's API may require you to update your code before your project compiles.
+
+To make changes in mapping behavior easier to spot, save a copy of the [generated source](../configuration/generated-source.mdx) before upgrading.
+After upgrading, rebuild your project and compare the new code with the saved copy.
+:::
+
+#### Backward-compatible changes
+
+Changes to the generated code alone are backward compatible as long as existing mappings still compile and behave the same way.
+For example, Mapperly can generate faster code that allocates fewer objects while preserving mapping behavior.
+
+Adding an opt-in feature or fixing a mapping that previously failed to compile is also backward compatible
+if existing mappings continue to compile and behave the same way.
 
 ## Support policy
 
 Only the latest version released on the stable channel is fully supported.
 We strive to support all .NET versions that are currently supported by Microsoft.
 
-### Preserving the attributes at runtime
+## Preserving the attributes at runtime
 
 Mapperly removes the attribute references at compile time by default (they have the `ConditionalAttribute`).
 If you want to preserve the attribute references at runtime

@@ -6,7 +6,7 @@ description: How Mapperly versions are released and deployed to NuGet
 # Release process
 
 Every time a push to the main branch occurs,
-a GitHub actions workflow creates or updates
+a GitHub Actions workflow creates or updates
 the upcoming next and stable GitHub release drafts by using [release-drafter](https://github.com/release-drafter/release-drafter).
 release-drafter generates a changelog based on the PR titles and commit-messages.
 The upcoming version is determined by looking at the labels of each PR.
@@ -16,6 +16,10 @@ Each merged PR needs to have at least one of the following labels:
 - `breaking-change` (major)
 - `enhancement` (minor)
 - `bug` (patch)
+
+Apply `breaking-change` if the PR introduces a [breaking change](../getting-started/installation.mdx#what-counts-as-a-breaking-change)
+compared with the latest stable release, even if the PR fixes a bug.
+Document the previous behavior, the new behavior and any required migration steps in the upgrade guide for the upcoming major version.
 
 To build and publish a Mapperly version,
 publish the GitHub draft release.
@@ -29,7 +33,7 @@ the changes will be lost.
 
 When the release is published,
 GitHub will create a tag pointing to the latest commit of `main`.
-A GitHub action will export the release notes,
+A GitHub Action will export the release notes,
 strip the Markdown (unfortunately NuGet release notes don't support Markdown),
 build the Mapperly package,
 deploy it on NuGet
