@@ -36,7 +36,7 @@
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@types/react": "19.3.3",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
     "hast-util-to-html": "9.0.7",
     "marked": "18.0.4",
     "prettier": "3.10.2",
