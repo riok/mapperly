@@ -38,19 +38,16 @@ public static class MemberPathCandidateBuilder
 
     private static IEnumerable<StringMemberPath> BuildSnakeCaseCandidates(string originalName, string snakeCaseName)
     {
-        var snakeCasePermutations = BuildPermutations(snakeCaseName, static c => c == '_', skipSeparator: true);
-
-        // PascalCase Fallback
-        var pascalCaseSource = originalName.Contains('_', StringComparison.Ordinal) ? originalName.ToPascalCase() : originalName;
+        var hasSeparator = originalName.Contains('_', StringComparison.Ordinal);
+        var pascalCaseSource = hasSeparator ? originalName.ToPascalCase() : originalName;
         var pascalCasePermutations = BuildCandidates(pascalCaseSource, PropertyNameMappingStrategy.CaseSensitive);
 
-        // A single word that is already in the snake case form (name, NAME) has no '_' to split on,
-        // but it still has a PascalCase form (Name).
-        if (!originalName.Contains('_', StringComparison.Ordinal) && string.Equals(originalName, snakeCaseName, StringComparison.Ordinal))
-        {
-            pascalCasePermutations = pascalCasePermutations.Append(new StringMemberPath([originalName.ToPascalCase()]));
-        }
+        // A single snake case word has no underscores to split.
+        // Keep existing paths before the fallback (AB, A.B, Ab).
+        if (!hasSeparator && string.Equals(originalName, snakeCaseName, StringComparison.Ordinal))
+            return pascalCasePermutations.Append(new StringMemberPath([originalName.ToPascalCase()]));
 
+        var snakeCasePermutations = BuildPermutations(snakeCaseName, static c => c == '_', skipSeparator: true);
         return snakeCasePermutations.Concat(pascalCasePermutations);
     }
 
