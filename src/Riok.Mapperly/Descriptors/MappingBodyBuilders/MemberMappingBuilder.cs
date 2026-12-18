@@ -89,6 +89,7 @@ internal static class MemberMappingBuilder
 
         if (
             memberMappingInfo.Configuration?.SuppressNullMismatchDiagnostic != true
+            && !memberMappingInfo.IsSourceOblivious
             && !ctx.BuilderContext.IgnoreQueryableProjectionNullHandling
             && memberSourceNullable
             && !memberTargetAcceptsNull
