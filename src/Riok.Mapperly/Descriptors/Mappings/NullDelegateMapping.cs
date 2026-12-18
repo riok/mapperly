@@ -14,7 +14,6 @@ public class NullDelegateMapping : NewInstanceMapping
 {
     private const string NullableValueProperty = nameof(Nullable<>.Value);
 
-    private readonly INewInstanceMapping _delegateMapping;
     private readonly NullFallbackValue _nullFallbackValue;
 
     public NullDelegateMapping(
@@ -25,7 +24,7 @@ public class NullDelegateMapping : NewInstanceMapping
     )
         : base(nullableSourceType, nullableTargetType)
     {
-        _delegateMapping = delegateMapping;
+        DelegateMapping = delegateMapping;
         _nullFallbackValue = nullFallbackValue;
 
         // the mapping is synthetic (produces no code)
@@ -34,24 +33,29 @@ public class NullDelegateMapping : NewInstanceMapping
         // (this is the case if the delegate mapping source type accepts nulls
         // or the source type is not nullable and the target type is not a nullable value type (otherwise a conversion is needed)).
         IsSynthetic =
-            _delegateMapping.IsSynthetic
-            && (_delegateMapping.SourceType.IsNullable() || !SourceType.IsNullable() && !TargetType.IsNullableValueType());
+            DelegateMapping.IsSynthetic
+            && (DelegateMapping.SourceType.IsNullable() || !SourceType.IsNullable() && !TargetType.IsNullableValueType());
     }
 
     public override bool IsSynthetic { get; }
 
+    /// <summary>
+    /// The mapping used for non-null source values.
+    /// </summary>
+    public INewInstanceMapping DelegateMapping { get; }
+
     public override ExpressionSyntax Build(TypeMappingBuildContext ctx)
     {
-        if (_delegateMapping.SourceType.IsNullable())
-            return _delegateMapping.Build(ctx);
+        if (DelegateMapping.SourceType.IsNullable())
+            return DelegateMapping.Build(ctx);
 
         if (!SourceType.IsNullable())
         {
             // if the target type is a nullable value type, there needs to be an additional cast in some cases
             // (e.g. in a linq expression, int => int?)
             return TargetType.IsNullableValueType()
-                ? CastExpression(FullyQualifiedIdentifier(TargetType), _delegateMapping.Build(ctx))
-                : _delegateMapping.Build(ctx);
+                ? CastExpression(FullyQualifiedIdentifier(TargetType), DelegateMapping.Build(ctx))
+                : DelegateMapping.Build(ctx);
         }
 
         // source is nullable and the mapping method cannot handle nulls,
@@ -71,11 +75,11 @@ public class NullDelegateMapping : NewInstanceMapping
         // This simplifies the generated source code.
         if (
             _nullFallbackValue == NullFallbackValue.ThrowArgumentNullException
-            && (_delegateMapping.IsSynthetic || _delegateMapping is MethodMapping)
+            && (DelegateMapping.IsSynthetic || DelegateMapping is MethodMapping)
         )
         {
             ctx = ctx.WithSource(Coalesce(ctx.Source, nullSubstitute));
-            return _delegateMapping.Build(ctx);
+            return DelegateMapping.Build(ctx);
         }
 
         var nonNullableSourceValue = ctx.Source;
@@ -92,6 +96,6 @@ public class NullDelegateMapping : NewInstanceMapping
             nonNullableSourceValue = MemberAccess(nonNullableSourceValue, NullableValueProperty);
         }
 
-        return Conditional(IsNull(ctx.Source, SourceType), nullSubstitute, _delegateMapping.Build(ctx.WithSource(nonNullableSourceValue)));
+        return Conditional(IsNull(ctx.Source, SourceType), nullSubstitute, DelegateMapping.Build(ctx.WithSource(nonNullableSourceValue)));
     }
 }

@@ -1,0 +1,55 @@
+---
+sidebar_label: RMG101
+description: 'Mapperly analyzer diagnostic RMG101 — Member configuration has no effect on a direct assignment mapping'
+---
+
+# RMG101 — Member configuration has no effect on a direct assignment mapping
+
+If the source and the target type of a mapping method are the same,
+Mapperly returns the source as is instead of creating a new instance
+if deep cloning is disabled or if the type is immutable (e.g. `string` or an unmanaged struct).
+Member configurations of such a mapping method have no effect and `RMG101` is emitted.
+
+The following attributes may raise this diagnostic:
+
+- `MapperIgnoreSource`
+- `MapperIgnoreTarget`
+- `MapProperty`
+- `MapPropertyFromSource`
+- `MapValue`
+- `MapNestedProperties`
+
+```csharp
+[Mapper]
+public partial class Mapper
+{
+    // highlight-start
+    [MapperIgnoreSource(nameof(Car.Id))]
+    [MapperIgnoreTarget(nameof(Car.Id))]
+    // highlight-end
+    public partial Car CloneWithoutId(Car source);
+}
+
+public class Car
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+}
+```
+
+To create a new instance of a mutable type and apply the member configurations,
+enable [deep cloning](../mapper.mdx#copy-behavior):
+
+```csharp
+// highlight-next-line
+[Mapper(UseDeepCloning = true)]
+public partial class Mapper
+{
+    [MapperIgnoreSource(nameof(Car.Id))]
+    [MapperIgnoreTarget(nameof(Car.Id))]
+    public partial Car CloneWithoutId(Car source);
+}
+```
+
+Deep cloning does not help for immutable types, as they are always returned as is.
+If returning the source as is was intended, remove the member configuration attributes.
