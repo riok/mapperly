@@ -424,6 +424,9 @@ public class ObjectPropertyNullableTest
     [Fact]
     public void DisabledNullableClassPropertyToNonNullableProperty()
     {
+        // The source type is compiled with nullable disabled, so its property is oblivious.
+        // Keep the defensive null check, but do not report RMG089 for an unknown nullability.
+        // See https://github.com/riok/mapperly/issues/1942
         var source = TestSourceBuilder.Mapping(
             "A",
             "B",
@@ -434,13 +437,8 @@ public class ObjectPropertyNullableTest
         );
 
         TestHelper
-            .GenerateMapper(source, TestHelperOptions.AllowDiagnostics)
+            .GenerateMapper(source)
             .Should()
-            .HaveDiagnostic(
-                DiagnosticDescriptors.NullableSourceValueToNonNullableTargetValue,
-                "Mapping the nullable source property Value of A to the target property Value of B which is not nullable"
-            )
-            .HaveAssertedAllDiagnostics()
             .HaveMapMethodBody(
                 """
                 var target = new global::B();

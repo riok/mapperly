@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.CodeAnalysis;
 using Riok.Mapperly.Configuration;
 using Riok.Mapperly.Symbols.Members;
 
@@ -19,6 +20,24 @@ public record MemberMappingInfo(
         : this(null, targetMember, configuration) { }
 
     public bool IsSourceNullable => SourceMember?.MemberPath.IsAnyReadNullable() ?? ValueConfiguration?.Value?.ConstantValue.IsNull ?? true;
+
+    /// <summary>
+    /// Whether any source path segment is declared in a nullable-oblivious context.
+    /// Oblivious members carry no nullability information; Mapperly still guards them defensively,
+    /// but must not report RMG089 as if the source were explicitly nullable.
+    /// </summary>
+    internal bool IsSourceOblivious => SourceMember?.MemberPath.Path.Any(IsReadOblivious) ?? false;
+
+    private static bool IsReadOblivious(IMappableMember member) =>
+        member switch
+        {
+            PropertyMember property => property.Symbol.Type.NullableAnnotation == NullableAnnotation.None
+                && !property.Symbol.Type.IsValueType,
+            FieldMember field => field.Symbol.Type.NullableAnnotation == NullableAnnotation.None && !field.Symbol.Type.IsValueType,
+            ConstructorParameterMember parameter => parameter.Symbol.Type.NullableAnnotation == NullableAnnotation.None
+                && !parameter.Symbol.Type.IsValueType,
+            _ => false,
+        };
 
     private string DebuggerDisplay =>
         $"{SourceMember?.MemberPath.FullName ?? ValueConfiguration?.DescribeValue()} => {TargetMember.FullName}";
